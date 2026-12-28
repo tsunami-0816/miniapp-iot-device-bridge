@@ -8,6 +8,8 @@
 .checkpoint/
 .gate_observations/
 05_代码/data/
+08.5_安全扫描/evidence/backup_*.jar
+08_测试/evidence/jmeter/*.jtl
 05_代码/backend/data/
 05_代码/backend/logs/
 logs/
