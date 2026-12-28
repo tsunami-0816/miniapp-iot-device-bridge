@@ -1,0 +1,73 @@
+# step6 本地运行与冒烟输入卡
+step: "6"
+project: miniapp-iot-device-bridge
+updated_at: 2026-12-25 10:58
+sources:
+  - 04_任务拆解与开发规范.md
+  - _设计实施映射表.md
+  - 05.5_代码Review/代码Review报告_R2复核.md
+  - 05_代码/README.md
+  - 01_项目基线说明书.md
+code_dirs:
+  backend: 05_代码/backend/
+  frontend: 05_代码/frontend/
+  simulator: 05_代码/simulator/
+  infra: 05_代码/docker-compose.yml
+start_commands:
+  - desc: 基础设施 4 容器（MySQL 3310 / Redis 6381 / RabbitMQ 5674+15674 / Mosquitto 1883）
+    cwd: 05_代码/
+    cmd: docker compose up -d iot-bridge-mysql iot-bridge-redis iot-bridge-rabbitmq iot-bridge-mosquitto
+  - desc: 后端 Spring Boot（端口 8098）
+    cwd: 05_代码/
+    cmd: D:\java\jdk-17\bin\java.exe -Xms256m -Xmx768m -jar backend\target\device-bridge-service.jar --server.port=8098 --app.data-dir=<05_代码>\data
+  - desc: 模拟设备（MQTT 1883，需先 POST /api/devices/device-001/credential/issue 取 secret）
+    cwd: 05_代码/simulator/
+    cmd: py -3.11 -X utf8 sim_device.py --sn device-001 --secret <secret>
+  - desc: 前端 H5 预览运行时（自研 tools/serve.mjs，仅走查用，端口 5188）
+    cwd: 05_代码/frontend/
+    cmd: node tools/serve.mjs --port 5188
+probe_urls:
+  - http://127.0.0.1:8098/api/health
+  - http://127.0.0.1:5188/
+p0_ref: 04_任务拆解与开发规范.md#2.1（T01~T25 中 P0 共 18 条：T01/T02/T03/T06/T07/T08/T10/T11/T12/T13/T14/T15/T16/T17/T18/T19/T20/T21/T22/T24/T25）
+ports:
+  backend: 8098
+  preview: 5188
+  mysql: 3310
+  redis: 6381
+  rabbitmq: 5674
+  rabbitmq_mgmt: 15674
+  mqtt: 1883
+mock_policy: >-
+  后端业务接口全部真实实现（MySQL/Redis/RabbitMQ/Mosquitto 真容器）；
+  仅外部依赖 Mock 且代码内 `# MOCK:` 标注：① 微信 code2session → 确定性 mock openid（AUTH_MOCK_LOGIN=true）；
+  ② 设备侧为 05_代码/simulator/sim_device.py（MQTT 模拟设备）；③ 前端验证走自研 H5 预览运行时（tools/runtime.js），
+  无微信开发者工具/真机走查（Q-005 诚实边界）。
+scope:
+  files_in_scope:
+    - "06_冒烟/**"
+    - "_设计实施映射表.md"
+    - "_问题台账.md"
+    - "_项目状态.md"
+    - "05_代码/**"
+  out_of_scope:
+    - "02_架构设计/**"
+    - "03_评审报告/**"
+    - "04_任务拆解与开发规范.md"
+    - "00_原始项目描述.md"
+    - "00_JD对账表.md"
+    - "07_联调/**"
+    - "08_测试/**"
+    - "08.5_安全扫描/**"
+    - "09_验收/**"
+    - "10_交付/**"
+    - "prompts/**"
+    - "scripts/**"
+    - "WORKFLOW_*.md"
+limits:
+  max_files: 15
+  max_attempts: 5
+  timeout_min: 120
+notes: >-
+  本轮（2026-12-25 白天40轮）承接 5.5 复核 R2 通过后的第 6 步：阶段一（Agent 自启动 + 全路径探活，复用本轮已重跑的
+  e2e_bridge 62/62 + H5 e2e 15/15 证据）→ 阶段二（Agent 代走主流程 + 截图留证，默认放行）。

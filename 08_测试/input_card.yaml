@@ -1,0 +1,50 @@
+# step8 全量测试输入卡
+step: "8"
+project: miniapp-iot-device-bridge
+updated_at: 2026-12-27 06:36
+sources:
+  - 01_项目基线说明书.md
+  - 06.5_契约/openapi.json
+  - 07_联调/联调检查清单.md
+  - 07_联调/scripts/reset_test_data.py
+  - 08_测试/_本目录说明.md
+  - _问题台账.md
+  - _设计实施映射表.md
+  - 05_代码/docker-compose.yml
+  - 05_代码/simulator/test_sim_device.py
+  - 05_代码/docs/openapi.json
+baseline_ref: 01_项目基线说明书.md
+cases_ref: 08_测试/全量测试用例清单.md
+ledger_ref: _问题台账.md
+contract_ref: 06.5_契约/openapi.json
+scope:
+  files_in_scope:
+    - "08_测试/**"
+    - ".github/workflows/**"
+    - "_问题台账.md"
+    - "_项目状态.md"
+  out_of_scope:
+    - "02_架构设计/**"
+    - "03_评审报告/**"
+    - "04_任务拆解与开发规范.md"
+    - "05_代码/**"
+    - "05.5_代码Review/**"
+    - "06_冒烟/**"
+    - "06.5_契约/**"
+    - "07_联调/**"
+    - "08.5_安全扫描/**"
+    - "09_验收/**"
+    - "10_交付/**"
+    - "prompts/**"
+    - "scripts/**"
+    - "WORKFLOW_*.md"
+limits:
+  max_files: 40
+  max_attempts: 3
+  timeout_min: 150
+notes: >-
+  本轮（2026-12-27 夜间05 轮）收口第 8 步全量测试：QA 自动化工程 qa-automation（132 条四层用例）一键全量
+  131 passed + 1 xfailed + 0 failed（25.04s）→ perf_test.py 与 JMeter 交叉压测（10/20/50 并发×10s×2 读接口，
+  0 错误）→ Allure HTML + 截图 → 全量测试用例清单 / 测试报告 / perf-report / p0_cases.json（独立回归 8/8）/
+  基线指标验证表 / CI workflow（本地 collect-only 绿，远程 Actions 留 10.5）。0 产品代码改动，无 P0/P1；
+  新记录 Q-025（P2 deferred：/api/assets 非 multipart 返回 500/5002）。测试库跑完已复位 RESET_OK。

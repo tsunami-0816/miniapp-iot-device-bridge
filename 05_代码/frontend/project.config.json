@@ -1,0 +1,16 @@
+{
+  "description": "miniapp-iot-device-bridge 小程序前端（微信原生）",
+  "setting": {
+    "urlCheck": false,
+    "es6": true,
+    "postcss": true,
+    "minified": true,
+    "newFeature": true
+  },
+  "compileType": "miniprogram",
+  "libVersion": "3.4.0",
+  "appid": "touristappid",
+  "projectname": "miniapp-iot-device-bridge",
+  "miniprogramRoot": "./",
+  "condition": {}
+}

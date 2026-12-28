@@ -1,0 +1,29 @@
+<view class="device-card {{ (device.online === 1 || device.online === true) ? 'device-card--online' : '' }}" bindtap="onTap">
+  <view class="device-card__head">
+    <view class="grow">
+      <view class="device-card__sn mono">{{device.sn || '未知设备'}}</view>
+      <view class="device-card__model">{{device.model || '模拟设备（ESP32 软件模拟）'}}</view>
+    </view>
+    <status-badge online="{{device.online}}" />
+  </view>
+  <view class="device-card__metrics">
+    <view class="metric">
+      <text class="metric__k">信号</text>
+      <text class="metric__v">{{ device.signal != null ? device.signal + ' dBm' : '—' }}</text>
+    </view>
+    <view class="metric">
+      <text class="metric__k">电量</text>
+      <text class="metric__v">{{ device.battery != null ? device.battery + '%' : '—' }}</text>
+    </view>
+    <view class="metric">
+      <text class="metric__k">固件</text>
+      <text class="metric__v">{{ device.firmwareVer || '—' }}</text>
+    </view>
+  </view>
+  <view class="device-card__foot">
+    <text class="faint">最近上报：{{ device.lastSeenText || device.lastSeen || '—' }}</text>
+    <view class="device-card__actions" catchtap="noop">
+      <slot></slot>
+    </view>
+  </view>
+</view>

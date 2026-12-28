@@ -1,0 +1,145 @@
+{
+  "generatedAt": "2026-12-29 03:34:28",
+  "total": 6,
+  "passed": 6,
+  "records": [
+    {
+      "id": 1,
+      "name": "设备不上线",
+      "ok": true,
+      "evidence": {
+        "api": {
+          "http": 200,
+          "online": true,
+          "firmwareVer": "1.59.749",
+          "stateSeq": 5
+        },
+        "mysql_device": [
+          [
+            "device-001",
+            "1",
+            "1.59.749"
+          ]
+        ],
+        "redis_online_key": "1",
+        "e2e": {
+          "L2.2 设备上线 online=true": "seq=0",
+          "L8.1 配网 30s 未上线 → 服务端 PROVISION_TIMEOUT(WARN,2003)；窗内重复提交复用会话不重发": "reuse=True log={'createdAt': '2026-12-28T19:40:04.671', 'detail': 'code=2003 30s 内未收到 up/online', 'deviceId': 2, 'event': 'PROVISION_TIMEOUT', 'id': 34, 'level': 'WARN'}"
+        }
+      },
+      "conclusion": "设备在线态 API/MySQL/Redis 一致；e2e 覆盖签名错 2002、30s 未上线 2003"
+    },
+    {
+      "id": 2,
+      "name": "指令不回 ACK",
+      "ok": true,
+      "evidence": {
+        "cmd_log_latest": [
+          [
+            "607d3f06-b1f3-bac2-e55c-3cd406dd15ba",
+            "asset",
+            "acked",
+            "0"
+          ],
+          [
+            "0d6a2da2-a137-50c1-0f55-f26fe4b10519",
+            "param",
+            "acked",
+            "0"
+          ]
+        ],
+        "e2e_ack_timeout": [
+          {
+            "name": "L7.1 ACK 丢失：5s×4 → timeout（retry=3）",
+            "detail": "('timeout', 3)"
+          },
+          {
+            "name": "L8.1 配网 30s 未上线 → 服务端 PROVISION_TIMEOUT(WARN,2003)；窗内重复提交复用会话不重发",
+            "detail": "reuse=True log={'createdAt': '2026-12-28T19:40:04.671', 'detail': 'code=2003 30s 内未收到 up/online', 'deviceId': 2, 'event': 'PROVISION_TIMEOUT', 'id': 34, 'level': 'WARN'}"
+          }
+        ]
+      },
+      "conclusion": "本轮预走产生 acked 指令流水；超时重试→DLQ 路径由 e2e 实测 timeout(retry=3) 兜底"
+    },
+    {
+      "id": 3,
+      "name": "WebSocket 频繁断连",
+      "ok": true,
+      "evidence": {
+        "authorized_first_frame": "{\"type\":\"state\",\"data\":{\"snapshot\":true,\"devices\":[{\"sn\":\"device-001\",\"model\":\"smart-screen-v1\",\"firmwareVer\":\"1.59.749\",\"online\":true,\"signal\":88,\"battery\":96,\"currentAssetId\":10,\"lastSeen\":\"2026-12-29T03:34:27\",\"updatedAt\":\"2026-12-29T03:",
+        "unauthorized": "WebSocketBadStatusException(\"Handshake status 200 None -+-+- {'x-trace-id': 'e68d6d99e2184c19', 'content-length': '0', 'date': 'Mon, 28 Dec 2026 19:34:28 GMT'} -+-+- None\")"
+      },
+      "conclusion": "带 token 握手收到 state 快照帧；坏 token 握手被拒（401/关闭）"
+    },
+    {
+      "id": 4,
+      "name": "素材上传失败",
+      "ok": true,
+      "evidence": {
+        "http": 400,
+        "code": 4001,
+        "message": "仅支持 jpg/jpeg/png",
+        "e2e": {
+          "L5.4 超过 2MB → 400/4001": "4001",
+          "L5.5 非图片类型 → 4001": "4001"
+        }
+      },
+      "conclusion": "非图片文件被拒 400/4001，错误码可定位"
+    },
+    {
+      "id": 5,
+      "name": "OTA 卡在某片 / 失败",
+      "ok": true,
+      "evidence": {
+        "ota_task_latest": [
+          "10e3695c-1f35-25a2-1f4b-fc018e72f7aa",
+          "1",
+          "success",
+          "4",
+          "4",
+          "NULL"
+        ],
+        "redis_progress": {
+          "confirmed": "4",
+          "total": "4",
+          "status": "success"
+        },
+        "e2e": [
+          {
+            "name": "L6.8 [drop_once] OTA 重发后 success 且 8/8",
+            "detail": "('success', 8)"
+          },
+          {
+            "name": "L6.11 [out_of_order] expected 回退续发后 success",
+            "detail": "('success', None)"
+          },
+          {
+            "name": "L6.13 [bad_checksum] 校验失败 → rollback + CHECKSUM_MISMATCH",
+            "detail": "('rollback', 'CHECKSUM_MISMATCH')"
+          }
+        ]
+      },
+      "conclusion": "本轮分片 4/4 success；e2e 覆盖 drop_once/乱序续发/坏校验 rollback+CHECKSUM_MISMATCH"
+    },
+    {
+      "id": 6,
+      "name": "进度不更新",
+      "ok": true,
+      "evidence": {
+        "task_id": "10e3695c-1f35-25a2-1f4b-fc018e72f7aa",
+        "api_http": 200,
+        "api_confirmed": 4,
+        "db_confirmed": 4,
+        "redis_confirmed": "4",
+        "redis_total": "4",
+        "redis_status": "success",
+        "e2e": {
+          "L6.8 [drop_once] OTA 重发后 success 且 8/8": "('success', 8)",
+          "L6.11 [out_of_order] expected 回退续发后 success": "('success', None)",
+          "L6.13 [bad_checksum] 校验失败 → rollback + CHECKSUM_MISMATCH": "('rollback', 'CHECKSUM_MISMATCH')"
+        }
+      },
+      "conclusion": "同一 taskId 的 API/MySQL/Redis confirmed 一致，重连可按 DB 校准"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+.slider-row { display: flex; align-items: center; gap: 16rpx; margin-top: 12rpx; }
+.slider-row__k { width: 88rpx; margin-bottom: 0; flex: none; }
+.preview-box {
+  margin-top: 20rpx; height: 360rpx; background: #0b1220; border-radius: 16rpx;
+  display: flex; align-items: center; justify-content: center; overflow: hidden;
+}
+.preview-img { width: 100%; height: 100%; opacity: 1; }
+.preview-img--fade { animation-name: preview-fade; animation-timing-function: ease-out; animation-fill-mode: both; }
+.preview-img--translate { animation-name: preview-slide; animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1); animation-fill-mode: both; }
+@keyframes preview-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes preview-slide { from { opacity: 0; transform: translateX(-120rpx); } to { opacity: 1; transform: translateX(0); } }
+.asset-row { display: flex; align-items: center; gap: 18rpx; padding: 14rpx 0; border-bottom: 1rpx solid #f1f2f4; }
+.asset-row:last-child { border-bottom: none; }
+.asset-thumb { width: 104rpx; height: 104rpx; border-radius: 12rpx; background: #e5e7eb; flex: none; }

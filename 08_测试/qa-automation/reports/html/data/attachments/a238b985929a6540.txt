@@ -1,0 +1,1 @@
+INFO     qa.http:request_util.py:47 POST http://127.0.0.1:8098/api/devices/device-001/commands -> HTTP 400 code=1001 7.7ms

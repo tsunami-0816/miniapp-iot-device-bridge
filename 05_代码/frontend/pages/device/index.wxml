@@ -1,0 +1,89 @@
+<view class="page device-page">
+  <view class="banner banner--info" wx:if="{{standalone}}">
+    <button class="btn btn--ghost btn--sm" bindtap="goHome">← 返回设备列表</button>
+  </view>
+  <view class="banner banner--error" wx:if="{{error}}">
+    <view class="strong">加载失败</view>
+    <view class="mt-8">{{error}}</view>
+    <view class="mt-16"><button class="btn btn--sm btn--ghost" bindtap="onRetry">重试</button></view>
+  </view>
+
+  <view class="card center" wx:if="{{loading && !error}}">
+    <view class="row gap-12" style="justify-content:center"><view class="spinner"></view><text class="muted">正在读取设备状态…</text></view>
+  </view>
+
+  <block wx:elif="{{!error}}">
+    <view class="card device-head">
+      <view class="between">
+        <view class="grow">
+          <view class="device-head__sn mono">{{device.sn || sn}}</view>
+          <view class="faint">{{device.model || 'ESP32 模拟设备'}}</view>
+        </view>
+        <status-badge online="{{device.online}}" status="{{device.firmwareStatus}}" />
+      </view>
+      <view class="device-ws">
+        <view class="device-ws__dot device-ws__dot--{{wsState}}"></view>
+        <text class="faint">实时推送：{{wsLabel}}</text>
+        <text class="faint"> · seq {{lastSeqText || '0'}}</text>
+      </view>
+      <view class="banner banner--info mt-16" wx:if="{{gapNotice}}">{{gapNotice}}</view>
+      <view class="kv"><text class="kv__k">信号强度</text><text class="kv__v">{{ device.signal != null ? device.signal + ' dBm' : '—' }}</text></view>
+      <view class="kv"><text class="kv__k">电量</text><text class="kv__v">{{ device.battery != null ? device.battery + '%' : '—' }}</text></view>
+      <view class="kv"><text class="kv__k">固件版本</text><text class="kv__v">{{device.firmwareVer || '—'}}</text></view>
+      <view class="kv"><text class="kv__k">当前素材 ID</text><text class="kv__v">{{ device.currentAssetId != null ? device.currentAssetId : '未设置' }}</text></view>
+      <view class="kv"><text class="kv__k">最近上报</text><text class="kv__v">{{device.lastSeenText || '—'}}</text></view>
+      <view class="kv"><text class="kv__k">最近状态</text><text class="kv__v small">{{device.stateText || '暂无上报'}}</text></view>
+    </view>
+
+    <view class="row gap-12 device-links">
+      <button class="btn btn--ghost btn--sm grow" bindtap="goProvision">配网</button>
+      <button class="btn btn--ghost btn--sm grow" bindtap="goEditor">素材编辑</button>
+      <button class="btn btn--ghost btn--sm grow" bindtap="goOta">OTA 升级</button>
+      <button class="btn btn--ghost btn--sm" bindtap="onRetry">刷新</button>
+    </view>
+
+    <view class="card">
+      <view class="section-title">参数下发 <text class="faint">messageId 幂等 · ACK 5s×3 重试</text></view>
+      <view class="banner banner--warn" wx:if="{{!online}}">设备当前离线（2001），参数下发已禁用；请先在设备上电/启动模拟设备后再试。</view>
+      <view class="field">
+        <text class="label">亮度 brightness（0–100）</text>
+        <input class="input {{formErrors.brightness ? 'input--error' : ''}}" type="number" value="{{form.brightness}}" data-field="brightness" bindinput="onFieldInput" placeholder="输入 0-100 的整数" />
+        <view class="field-error" wx:if="{{formErrors.brightness}}">{{formErrors.brightness}}</view>
+      </view>
+      <view class="field">
+        <text class="label">刷新间隔 refreshInterval（10–3600 秒）</text>
+        <input class="input {{formErrors.refreshInterval ? 'input--error' : ''}}" type="number" value="{{form.refreshInterval}}" data-field="refreshInterval" bindinput="onFieldInput" placeholder="输入 10-3600 的整数" />
+        <view class="field-error" wx:if="{{formErrors.refreshInterval}}">{{formErrors.refreshInterval}}</view>
+      </view>
+      <view class="field row between">
+        <text class="label" style="margin-bottom:0">轮播开关 carousel</text>
+        <switch checked="{{form.carousel}}" bindchange="onCarouselChange" color="#0f766e" />
+      </view>
+      <button class="btn btn--primary btn-block" disabled="{{!online || submitting}}" bindtap="submitParam">{{submitting ? '下发中…' : '下发参数'}}</button>
+      <view class="banner banner--{{lastCmd.cls}} mt-16" wx:if="{{lastCmd}}">
+        <view class="strong">{{lastCmd.statusText}}</view>
+        <view class="faint mt-8">messageId: {{lastCmd.messageId}}</view>
+        <view class="faint">payload: {{lastCmd.payloadText}}</view>
+      </view>
+    </view>
+
+    <view class="card">
+      <view class="section-title">指令日志 <text class="faint" wx:if="{{cmdLogs.length > 0}}">最近 {{cmdLogs.length}} 条</text></view>
+      <view class="banner banner--error" wx:if="{{logsError}}">{{logsError}}</view>
+      <view class="empty" wx:if="{{!logsLoading && !logsError && cmdLogs.length === 0}}">
+        <view class="muted">还没有下发记录。填好参数点「下发参数」后会出现在这里。</view>
+      </view>
+      <view class="cmd-log" wx:for="{{cmdLogs}}" wx:key="messageId">
+        <view class="between">
+          <text class="tag tag--info">{{item.type}}</text>
+          <text class="tag tag--{{item.statusCls}}">{{item.status}}</text>
+        </view>
+        <view class="faint mono mt-8">{{item.shortId}}</view>
+        <view class="row between mt-8">
+          <text class="faint">重试 {{item.retry}} 次 · {{item.timeText}}</text>
+        </view>
+        <view class="faint mono">{{item.payloadText}}</view>
+      </view>
+    </view>
+  </block>
+</view>

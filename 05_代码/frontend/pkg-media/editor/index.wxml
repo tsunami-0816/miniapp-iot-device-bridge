@@ -1,0 +1,95 @@
+<view class="page editor-page">
+  <view class="banner banner--info" wx:if="{{standalone}}">
+    <button class="btn btn--ghost btn--sm" bindtap="goHome">← 返回设备列表</button>
+  </view>
+  <view class="banner banner--error" wx:if="{{error}}">{{error}}</view>
+
+  <view class="card">
+    <view class="section-title">目标设备 <text class="mono faint">{{sn}}</text><button class="btn btn--ghost btn--sm" bindtap="goDevice">查看设备</button></view>
+    <view class="row gap-12">
+      <button class="btn btn--primary grow" bindtap="chooseImage">{{source ? '重新选图' : '选择图片'}}</button>
+    </view>
+    <view class="faint mt-8" wx:if="{{source}}">原图 {{source.originWidth}}×{{source.originHeight}} → 采用 {{source.width}}×{{source.height}}（{{source.sizeBytes}}B）；{{source.note}}</view>
+    <view class="faint mt-8" wx:if="{{!source}}">仅支持 jpg/png，单边 ≤4000px、≤2MB；选图后自动两档压缩（尺寸档 1080px / 质量档 65）。</view>
+  </view>
+
+  <block wx:if="{{source}}">
+    <view class="card">
+      <view class="section-title">裁切 <text class="faint">比例 {{ratio}} · 缩放 {{scale}} · 位移 {{ox}}, {{oy}}</text></view>
+      <crop-canvas id="crop" src="{{source.path}}" ratio="{{ratio}}" scale="{{scale}}" ox="{{ox}}" oy="{{oy}}" bind:change="onCropChange"></crop-canvas>
+      <view class="row gap-12 mt-16">
+        <button class="btn btn--sm grow {{ratio === '16:9' ? 'btn--primary' : 'btn--ghost'}}" data-ratio="16:9" bindtap="onRatioTap">16:9</button>
+        <button class="btn btn--sm grow {{ratio === '4:3' ? 'btn--primary' : 'btn--ghost'}}" data-ratio="4:3" bindtap="onRatioTap">4:3</button>
+      </view>
+      <view class="slider-row">
+        <text class="label slider-row__k">缩放</text>
+        <slider class="grow" min="100" max="300" step="5" value="{{scale * 100}}" show-value="{{true}}" bindchange="onScaleSlider" />
+      </view>
+      <view class="slider-row">
+        <text class="label slider-row__k">水平</text>
+        <slider class="grow" min="-100" max="100" step="5" value="{{ox * 100}}" bindchange="onOxSlider" />
+      </view>
+      <view class="slider-row">
+        <text class="label slider-row__k">垂直</text>
+        <slider class="grow" min="-100" max="100" step="5" value="{{oy * 100}}" bindchange="onOySlider" />
+      </view>
+    </view>
+
+    <view class="card">
+      <view class="section-title">动画与预览</view>
+      <view class="row gap-12">
+        <button class="btn btn--sm grow {{animType === 'fade' ? 'btn--primary' : 'btn--ghost'}}" data-type="fade" bindtap="onAnimType">淡入 fade</button>
+        <button class="btn btn--sm grow {{animType === 'translate' ? 'btn--primary' : 'btn--ghost'}}" data-type="translate" bindtap="onAnimType">位移 translate</button>
+      </view>
+      <view class="slider-row">
+        <text class="label slider-row__k">时长</text>
+        <slider class="grow" min="200" max="2000" step="100" value="{{durationMs}}" show-value="{{true}}" bindchange="onDurationChange" />
+      </view>
+      <view class="preview-box">
+        <image class="preview-img {{animPlaying ? 'preview-img--' + animType : ''}}" style="animation-duration: {{durationMs}}ms;" src="{{previewPath}}" mode="aspectFit" />
+      </view>
+      <view class="faint center">当前预览：{{previewMode === 'after' ? '导出后' : '导出前'}} · {{animType === 'translate' ? '位移动画' : '淡入动画'}} {{durationMs}}ms</view>
+      <view class="row gap-12 mt-16">
+        <button class="btn btn--ghost btn--sm grow" bindtap="playAnim" data-mode="before">导出前预览</button>
+        <button class="btn btn--ghost btn--sm grow" bindtap="playAnim" data-mode="after" disabled="{{!exported}}">导出后预览</button>
+      </view>
+      <view class="banner banner--warn mt-16" wx:if="{{previewMode === 'before' && exported}}">
+        <text>画布预览已切回「导出前」；点「导出」或「导出后预览」可切回导出结果。</text>
+      </view>
+    </view>
+
+    <view class="card">
+      <view class="section-title">导出与保存 <text class="faint">≤1080px · ≤200KB</text></view>
+      <view class="banner banner--error" wx:if="{{exportError}}">{{exportError}}</view>
+      <view class="banner banner--ok" wx:if="{{exported}}">
+        <view class="strong">导出成功（第 {{exported.attempts}} 次尝试，质量 {{exported.quality}}）</view>
+        <view class="mt-8">尺寸 {{exported.width}}×{{exported.height}} · 体积 {{exported.sizeBytes}}B（{{exported.sizeKB}}KB）</view>
+      </view>
+      <view class="row gap-12">
+        <button class="btn btn--primary grow" bindtap="doExport" disabled="{{exporting}}">{{exporting ? '导出中…' : '导出（校验尺寸与体积）'}}</button>
+      </view>
+      <view class="row gap-12 mt-16">
+        <button class="btn btn--ghost grow" bindtap="onSave" disabled="{{saving || !exported}}">{{saving ? '保存中…' : '仅保存到素材库'}}</button>
+        <button class="btn btn--primary grow" bindtap="onSaveAndDeploy" disabled="{{saving || deployBusy || !exported}}">{{deployBusy ? '下发中…' : '保存并下发'}}</button>
+      </view>
+      <view class="banner banner--ok mt-16" wx:if="{{saved}}">已保存：素材 #{{saved.id}} · {{saved.width}}×{{saved.height}} · {{saved.ratio}} · 动画 {{saved.anim.type}} {{saved.anim.durationMs}}ms</view>
+      <view class="banner banner--{{deployResult.cls}} mt-16" wx:if="{{deployResult}}">
+        <view class="strong">{{deployResult.text}}</view>
+        <view class="faint mono mt-8">messageId: {{deployResult.messageId}}</view>
+      </view>
+    </view>
+  </block>
+
+  <view class="card">
+    <view class="section-title">最近素材 <button class="btn btn--ghost btn--sm" bindtap="loadAssets">刷新</button></view>
+    <view class="banner banner--error" wx:if="{{assetsError}}">{{assetsError}}</view>
+    <view class="empty" wx:if="{{assets.length === 0 && !assetsError}}"><view class="muted">素材库为空，选一张图导出保存后会出现。</view></view>
+    <view class="asset-row" wx:for="{{assets}}" wx:key="id">
+      <image class="asset-thumb" src="{{item.thumbFull}}" mode="aspectFill" />
+      <view class="grow">
+        <view class="strong">#{{item.id}} · {{item.width}}×{{item.height}} · {{item.ratio}}</view>
+        <view class="faint">{{item.sizeBytes}}B · {{item.animType}} {{item.durationMs}}ms · {{item.createdText}}</view>
+      </view>
+    </view>
+  </view>
+</view>

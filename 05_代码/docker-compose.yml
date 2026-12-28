@@ -1,0 +1,127 @@
+# miniapp-iot-device-bridge · 5 组件全专属容器（本机单机演示）
+# 端口已登记 WORKFLOW_端口分配表.md：8098 / 3310 / 6381 / 5674 / 15674 / 1883
+services:
+  iot-bridge-mysql:
+    image: mysql:8.0
+    container_name: iot-bridge-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-iot_bridge_root}
+      MYSQL_DATABASE: miniapp_iot
+      MYSQL_USER: ${MYSQL_USER:-iot}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:-iot_bridge_pwd}
+      TZ: Asia/Shanghai
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_0900_ai_ci
+    ports:
+      - "3310:3306"
+    volumes:
+      - iot_bridge_mysql_data:/var/lib/mysql
+      - ./backend/sql/init.sql:/docker-entrypoint-initdb.d/01-init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -uroot -p$${MYSQL_ROOT_PASSWORD} --silent"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 30s
+
+  iot-bridge-redis:
+    image: redis:7
+    container_name: iot-bridge-redis
+    restart: unless-stopped
+    command: ["redis-server", "--requirepass", "${REDIS_PASSWORD:-iot_bridge_pwd}", "--appendonly", "no"]
+    ports:
+      - "6381:6379"
+    healthcheck:
+      test: ["CMD-SHELL", "redis-cli -a $${REDIS_PASSWORD:-iot_bridge_pwd} ping | grep PONG"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+    environment:
+      REDIS_PASSWORD: ${REDIS_PASSWORD:-iot_bridge_pwd}
+
+  iot-bridge-rabbitmq:
+    image: rabbitmq:3.13-management-alpine
+    container_name: iot-bridge-rabbitmq
+    restart: unless-stopped
+    environment:
+      RABBITMQ_DEFAULT_USER: ${RABBITMQ_USER:-iot}
+      RABBITMQ_DEFAULT_PASS: ${RABBITMQ_PASSWORD:-iot_bridge_pwd}
+    ports:
+      - "5674:5672"
+      - "15674:15672"
+    volumes:
+      - iot_bridge_rabbitmq_data:/var/lib/rabbitmq
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+      interval: 10s
+      timeout: 8s
+      retries: 12
+      start_period: 20s
+
+  iot-bridge-mosquitto:
+    image: eclipse-mosquitto:2.0
+    container_name: iot-bridge-mosquitto
+    restart: unless-stopped
+    ports:
+      - "1883:1883"
+    volumes:
+      - ./docker/mosquitto.conf:/mosquitto/config/mosquitto.conf:ro
+    healthcheck:
+      test: ["CMD", "mosquitto_pub", "-h", "127.0.0.1", "-t", "iot/hc", "-m", "ok"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+
+  iot-bridge-api:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    image: iot-bridge-api:local
+    container_name: iot-bridge-api
+    restart: unless-stopped
+    mem_limit: 1g
+    environment:
+      SPRING_PROFILES_ACTIVE: ${SPRING_PROFILES_ACTIVE:-demo}
+      APP_PORT: 8098
+      MYSQL_HOST: iot-bridge-mysql
+      MYSQL_PORT: 3306
+      MYSQL_DB: miniapp_iot
+      MYSQL_USER: ${MYSQL_USER:-iot}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:-iot_bridge_pwd}
+      REDIS_HOST: iot-bridge-redis
+      REDIS_PORT: 6379
+      REDIS_PASSWORD: ${REDIS_PASSWORD:-iot_bridge_pwd}
+      RABBITMQ_HOST: iot-bridge-rabbitmq
+      RABBITMQ_PORT: 5672
+      RABBITMQ_USER: ${RABBITMQ_USER:-iot}
+      RABBITMQ_PASSWORD: ${RABBITMQ_PASSWORD:-iot_bridge_pwd}
+      MQTT_HOST: iot-bridge-mosquitto
+      MQTT_PORT: 1883
+      AUTH_MOCK_LOGIN: "true"
+    ports:
+      - "8098:8098"
+    volumes:
+      - ./data/assets:/app/data/assets
+      - ./data/firmware:/app/data/firmware
+      - ./data/logs:/app/data/logs
+    depends_on:
+      iot-bridge-mysql:
+        condition: service_healthy
+      iot-bridge-redis:
+        condition: service_healthy
+      iot-bridge-rabbitmq:
+        condition: service_healthy
+      iot-bridge-mosquitto:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "bash -c 'exec 3<>/dev/tcp/127.0.0.1/8098'"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 30s
+
+volumes:
+  iot_bridge_mysql_data:
+  iot_bridge_rabbitmq_data:

@@ -1,0 +1,1005 @@
+{
+  "finishedAt": "2026-12-29 03:27:46",
+  "base": "http://127.0.0.1:5188",
+  "summary": {
+    "total": 57,
+    "pass": 42,
+    "fail": 14,
+    "na": 1
+  },
+  "cases": [
+    {
+      "id": "PRE-01",
+      "page": "全局",
+      "state": "前置条件",
+      "title": "第 8.5 安全闸 pass 且测试数据已重置",
+      "channel": "node",
+      "layers": "文件读取",
+      "expected": "8.5=pass；reset log 含 RESET_OK",
+      "actual": {
+        "gate_8.5": "pass",
+        "reset_ok": true
+      },
+      "ok": true,
+      "status": "pass",
+      "evidence": "09_验收/evidence/reset_before_acceptance.log"
+    },
+    {
+      "id": "PRE-02",
+      "page": "全局",
+      "state": "前置条件",
+      "title": "验收起跑基线为干净种子数据",
+      "channel": "node",
+      "layers": "SQL",
+      "expected": "device=3 aura_version=3 asset=2 cmd_log=0 ota_task=0",
+      "actual": {
+        "device": "3",
+        "ota_version": "3",
+        "asset": "2",
+        "cmd_log": "0",
+        "ota_task": "0"
+      },
+      "ok": true,
+      "status": "pass",
+      "evidence": ""
+    },
+    {
+      "id": "U-01",
+      "page": "index",
+      "state": "正常入口",
+      "title": "首页正常加载 3 台设备",
+      "channel": "browser",
+      "layers": "可见+加载+交互",
+      "expected": "",
+      "actual": {
+        "cards": 3,
+        "route": "pages/index/index",
+        "_evidence": "09_验收/evidence/acceptance/index_normal.png"
+      },
+      "ok": true,
+      "status": "pass",
+      "evidence": ""
+    },
+    {
+      "id": "U-02",
+      "page": "index",
+      "state": "已登录",
+      "title": "首页已登录显示脱敏账号与设备",
+      "channel": "browser",
+      "layers": "可见+加载+交互",
+      "expected": "",
+      "actual": {
+        "token_present": true,
+        "masked_account_visible": true
+      },
+      "ok": true,
+      "status": "pass",
+      "evidence": ""
+    },
+    {
+      "id": "U-03",
+      "page": "index",
+      "state": "未登录",
+      "title": "公开页登录失败落错误态+重新登录",
+      "channel": "browser",
+      "layers": "可见+加载+交互",
+      "expected": "",
+      "actual": {
+        "error_visible": true,
+        "reLogin_btn": true,
+        "_evidence": "09_验收/evidence/acceptance/index_unauth.png"
+      },
+      "ok": true,
+      "status": "pass",
+      "evidence": ""
+    },
+    {
+      "id": "U-04",
+      "page": "index",
+      "state": "token 过期",
+      "title": "过期 token 触发可见失败提示并清除 token",
+      "channel": "browser",
+      "layers": "可见+加载+交互",
+      "expected": "",
+      "actual": {
+        "prompt": "设备 | 账号 mock_o••••1c92 · 共 0 台 | 刷新 | 配网 | 加载失败 | token 无效或已过期 | 重试",
+        "token_cleared": true,
+        "_evidence": "09_验收/evidence/acceptance/index_token_expired.png"
+      },
+      "ok": true,
+      "status": "pass",
+      "evidence": ""
+    },
+    {
+      "id": "U-05",
+      "page": "index",
+      "state": "直链(栈=1)",
+      "title": "首页直链有底部 tab 返回/切换入口",
+      "channel": "browser",
+      "layers": "可见+加载+交互",
+      "expected": "",
+      "actual": {
+        "mp_back_visible": false,
+        "tabbar_visible": true,
+        "home_buttons": []
+      },
+      "ok": true,
+      "status": "pass",
+      "evidence": ""
+    },
+    {
+      "id": "U-06",
+      "page": "index",
+      "state": "缺参数直链",
+      "title": "首页无必填参数，无参数打开正常",
+      "channel": "browser",
+      "layers": "可见+加载+交互",
+      "expected": "",
+      "actual": {
+        "required_params": "无",
+        "cards": 3
+      },
+      "ok": true,
+      "status": "pass",
+      "evidence": ""
+    },
+    {
+      "id": "U-07",
+      "page": "device",
+      "state": "正常入口",
+      "title": "首页卡片点查看详情进入设备页",
+      "channel": "browser",
+      "layers": "可见+加载+交互",
+      "expected": "",
+      "actual": {
+        "route": "pages/device/index",
+        "stack": [
+          "pages/index/index",
+          "pages/device/index"
+        ],
+        "_evidence": "09_验收/evidence/acceptance/device_normal.png"
+      },
+      "ok": true,
+      "status": "pass",
+      "evidence": ""
+    },
+    {
+      "id": "U-08",
+      "page": "device",
+      "state": "已登录",
+      "title": "已登录设备页有在线徽标与 WS 连接",
+      "channel": "browser",
+      "layers": "可见+加载+交互",
+      "expected": "",
+      "actual": {
+        "badge": "在线",
+        "ws": "实时已连接"
+      },
+      "ok": true,
+      "status": "pass",
+      "evidence": ""
+    },
+    {
+      "id": "U-09",
+      "page": "device",
+      "state": "未登录",
+      "title": "受保护设备页未登录被守卫拦回首页",
+      "channel": "browser",
+      "layers": "可见+加载+交互",
+      "expected": "",
+      "actual": {
+        "route": "pages/index/index",
+        "guard_notice": true,
+        "_evidence": "09_验收/evidence/acceptance/device_unauth_guard.png"
+      },
+      "ok": true,
+      "status": "pass",
+      "evidence": ""
+    },
+    {
+      "id": "U-10",
+      "page": "device",
+      "state": "token 过期",
+      "title": "过期 token 设备页给出错误提示并清 token",
+      "channel": "browser",
+      "layers": "可见+加载+交互",
+      "expected": "",
+      "actual": {
+        "error": "token 无效或已过期",
+        "token_cleared": true,
+        "_evidence": "09_验收/evidence/acceptance/device_token_expired.png"
+      },
+      "ok": true,
+      "status": "pass",
+      "evidence": ""
+    },
+    {
+      "id": "U-11",
+      "page": "device",
+      "state": "直链(栈=1)",
+      "title": "设备页直链有可见返回入口",
+      "channel": "browser",
+      "layers": "可见+加载+交互",
+      "expected": "",
+      "actual": {
+        "error": "直链设备页无可见返回入口: {'mp_back_visible': False, 'tabbar_visible': False, 'home_buttons': []}"
+      },
+      "ok": false,
+      "status": "fail",
+      "evidence": "09_验收/evidence/acceptance/device_direct_stack1.png"
+    },
+    {
+      "id": "U-12",
+      "page": "device",
+      "state": "缺参数直链",
+      "title": "设备页缺 sn 显示错误与重试不空白",
+      "channel": "browser",
+      "layers": "可见+加载+交互",
+      "expected": "",
+      "actual": {
+        "text": "加载失败 | 缺少设备 SN 参数 | 重试",
+        "retry_btn": true,
+        "_evidence": "09_验收/evidence/acceptance/device_missing_sn.png"
+      },
+      "ok": true,
+      "status": "pass",
+      "evidence": ""
+    },
+    {
+      "id": "U-13",
+      "page": "provision",
+      "state": "正常入口",
+      "title": "首页点配网进入配网表单",
+      "channel": "browser",
+      "layers": "可见+加载+交互",
+      "expected": "",
+      "actual": {
+        "route": "pages/provision/index",
+        "form_visible": true,
+        "_evidence": "09_验收/evidence/acceptance/provision_normal.png"
+      },
+      "ok": true,
+      "status": "pass",
+      "evidence": ""
+    },
+    {
+      "id": "U-14",
+      "page": "provision",
+      "state": "已登录",
+      "title": "已登录打开配网页表单可用",
+      "channel": "browser",
+      "layers": "可见+加载+交互",
+      "expected": "",
+      "actual": {
+        "token_present": true,
+        "form_visible": true
+      },
+      "ok": true,
+      "status": "pass",
+      "evidence": ""
+    },
+    {
+      "id": "U-15",
+      "page": "provision",
+      "state": "未登录",
+      "title": "未登录打开配网页被守卫拦回首页",
+      "channel": "browser",
+      "layers": "可见+加载+交互",
+      "expected": "",
+      "actual": {
+        "route": "pages/index/index",
+        "guard_notice": true
+      },
+      "ok": true,
+      "status": "pass",
+      "evidence": ""
+    },
+    {
+      "id": "U-16",
+      "page": "provision",
+      "state": "token 过期",
+      "title": "配网页不依赖用户 token，过期仍可展示表单",
+      "channel": "browser",
+      "layers": "可见+加载+交互",
+      "expected": "",
+      "actual": {
+        "note": "配网接口按设备签名鉴权(auth:false)，不依赖用户 token；页面正常可用",
+        "_evidence": "09_验收/evidence/acceptance/provision_token_expired.png"
+      },
+      "ok": true,
+      "status": "pass",
+      "evidence": ""
+    },
+    {
+      "id": "U-17",
+      "page": "provision",
+      "state": "直链(栈=1)",
+      "title": "配网页直链有可见返回入口",
+      "channel": "browser",
+      "layers": "可见+加载+交互",
+      "expected": "",
+      "actual": {
+        "error": "配网直链无可见返回入口: {'mp_back_visible': False, 'tabbar_visible': False, 'home_buttons': []}"
+      },
+      "ok": false,
+      "status": "fail",
+      "evidence": "09_验收/evidence/acceptance/provision_direct_stack1.png"
+    },
+    {
+      "id": "U-18",
+      "page": "provision",
+      "state": "缺参数直链",
+      "title": "配网页无 sn 显示占位提示不空白",
+      "channel": "browser",
+      "layers": "可见+加载+交互",
+      "expected": "",
+      "actual": {
+        "placeholder": "device-001",
+        "form_visible": true,
+        "_evidence": "09_验收/evidence/acceptance/provision_missing_sn.png"
+      },
+      "ok": true,
+      "status": "pass",
+      "evidence": ""
+    },
+    {
+      "id": "U-19",
+      "page": "editor",
+      "state": "正常入口",
+      "title": "设备页点素材编辑进入编辑页",
+      "channel": "browser",
+      "layers": "可见+加载+交互",
+      "expected": "",
+      "actual": {
+        "route": "pkg-media/editor/index",
+        "choose_visible": true,
+        "_evidence": "09_验收/evidence/acceptance/editor_normal.png"
+      },
+      "ok": true,
+      "status": "pass",
+      "evidence": ""
+    },
+    {
+      "id": "U-20",
+      "page": "editor",
+      "state": "已登录",
+      "title": "已登录编辑页显示素材库 2 条种子",
+      "channel": "browser",
+      "layers": "可见+加载+交互",
+      "expected": "",
+      "actual": {
+        "assets": 2,
+        "token_present": true
+      },
+      "ok": true,
+      "status": "pass",
+      "evidence": ""
+    },
+    {
+      "id": "U-21",
+      "page": "editor",
+      "state": "未登录",
+      "title": "未登录打开编辑页被守卫拦回首页",
+      "channel": "browser",
+      "layers": "可见+加载+交互",
+      "expected": "",
+      "actual": {
+        "route": "pages/index/index",
+        "guard_notice": true
+      },
+      "ok": true,
+      "status": "pass",
+      "evidence": ""
+    },
+    {
+      "id": "U-22",
+      "page": "editor",
+      "state": "token 过期",
+      "title": "过期 token 编辑页显示错误并清 token",
+      "channel": "browser",
+      "layers": "可见+加载+交互",
+      "expected": "",
+      "actual": {
+        "error": "token 无效或已过期",
+        "token_cleared": true,
+        "_evidence": "09_验收/evidence/acceptance/editor_token_expired.png"
+      },
+      "ok": true,
+      "status": "pass",
+      "evidence": ""
+    },
+    {
+      "id": "U-23",
+      "page": "editor",
+      "state": "直链(栈=1)",
+      "title": "编辑页直链有可见返回入口",
+      "channel": "browser",
+      "layers": "可见+加载+交互",
+      "expected": "",
+      "actual": {
+        "error": "编辑页直链无可见返回入口: {'mp_back_visible': False, 'tabbar_visible': False, 'home_buttons': []}"
+      },
+      "ok": false,
+      "status": "fail",
+      "evidence": "09_验收/evidence/acceptance/editor_direct_stack1.png"
+    },
+    {
+      "id": "U-24",
+      "page": "editor",
+      "state": "缺参数直链",
+      "title": "编辑页缺 sn 兜底 device-001 不空白",
+      "channel": "browser",
+      "layers": "可见+加载+交互",
+      "expected": "",
+      "actual": {
+        "fallback_sn": "device-001",
+        "_evidence": "09_验收/evidence/acceptance/editor_missing_sn.png"
+      },
+      "ok": true,
+      "status": "pass",
+      "evidence": ""
+    },
+    {
+      "id": "U-25",
+      "page": "ota",
+      "state": "正常入口",
+      "title": "设备页点 OTA 升级进入升级页并发现新版本",
+      "channel": "browser",
+      "layers": "可见+加载+交互",
+      "expected": "",
+      "actual": {
+        "target": "1.59.749",
+        "route": "pkg-media/ota/index",
+        "_evidence": "09_验收/evidence/acceptance/ota_normal.png"
+      },
+      "ok": true,
+      "status": "pass",
+      "evidence": ""
+    },
+    {
+      "id": "U-26",
+      "page": "ota",
+      "state": "已登录",
+      "title": "已登录 OTA 页显示当前固件 1.58.748",
+      "channel": "browser",
+      "layers": "可见+加载+交互",
+      "expected": "",
+      "actual": {
+        "current": "1.58.748",
+        "token_present": true
+      },
+      "ok": true,
+      "status": "pass",
+      "evidence": ""
+    },
+    {
+      "id": "U-27",
+      "page": "ota",
+      "state": "未登录",
+      "title": "未登录打开 OTA 页被守卫拦回首页",
+      "channel": "browser",
+      "layers": "可见+加载+交互",
+      "expected": "",
+      "actual": {
+        "route": "pages/index/index",
+        "guard_notice": true
+      },
+      "ok": true,
+      "status": "pass",
+      "evidence": ""
+    },
+    {
+      "id": "U-28",
+      "page": "ota",
+      "state": "token 过期",
+      "title": "过期 token OTA 页显示错误并清 token",
+      "channel": "browser",
+      "layers": "可见+加载+交互",
+      "expected": "",
+      "actual": {
+        "error": "token 无效或已过期",
+        "token_cleared": true,
+        "_evidence": "09_验收/evidence/acceptance/ota_token_expired.png"
+      },
+      "ok": true,
+      "status": "pass",
+      "evidence": ""
+    },
+    {
+      "id": "U-29",
+      "page": "ota",
+      "state": "直链(栈=1)",
+      "title": "OTA 页直链有可见返回入口",
+      "channel": "browser",
+      "layers": "可见+加载+交互",
+      "expected": "",
+      "actual": {
+        "error": "OTA 直链无可见返回入口: {'mp_back_visible': False, 'tabbar_visible': False, 'home_buttons': []}"
+      },
+      "ok": false,
+      "status": "fail",
+      "evidence": "09_验收/evidence/acceptance/ota_direct_stack1.png"
+    },
+    {
+      "id": "U-30",
+      "page": "ota",
+      "state": "缺参数直链",
+      "title": "OTA 页缺 sn 兜底 device-001 不空白",
+      "channel": "browser",
+      "layers": "可见+加载+交互",
+      "expected": "",
+      "actual": {
+        "fallback": "device-001",
+        "text": "设备 | 实时：实时已连接 | device-001 | 当前固件版本 | 1.58.748 | 在线 | 版本检查 | 重新检查 | 发现新版本 1.59.749 | 更新说明：e2e | 目标版本 | 1.59.749 | ",
+        "_evidence": "09_验收/evidence/acceptance/ota_missing_sn.png"
+      },
+      "ok": true,
+      "status": "pass",
+      "evidence": ""
+    },
+    {
+      "id": "U-31",
+      "page": "mine",
+      "state": "正常入口",
+      "title": "首页底部 tab 点我的进入我的页",
+      "channel": "browser",
+      "layers": "可见+加载+交互",
+      "expected": "",
+      "actual": {
+        "route": "pages/mine/index",
+        "openid": "mock_o••••1c92",
+        "_evidence": "09_验收/evidence/acceptance/mine_normal.png"
+      },
+      "ok": true,
+      "status": "pass",
+      "evidence": ""
+    },
+    {
+      "id": "U-32",
+      "page": "mine",
+      "state": "已登录",
+      "title": "已登录我的页脱敏账号与统计 3/1/2",
+      "channel": "browser",
+      "layers": "可见+加载+交互",
+      "expected": "",
+      "actual": {
+        "stats": [
+          "3",
+          "1",
+          "2"
+        ],
+        "masked": true
+      },
+      "ok": true,
+      "status": "pass",
+      "evidence": ""
+    },
+    {
+      "id": "U-33",
+      "page": "mine",
+      "state": "未登录",
+      "title": "未登录打开我的页被守卫拦回首页",
+      "channel": "browser",
+      "layers": "可见+加载+交互",
+      "expected": "",
+      "actual": {
+        "route": "pages/index/index",
+        "guard_notice": true
+      },
+      "ok": true,
+      "status": "pass",
+      "evidence": ""
+    },
+    {
+      "id": "U-34",
+      "page": "mine",
+      "state": "token 过期",
+      "title": "过期 token 我的页可见错误并清 token",
+      "channel": "browser",
+      "layers": "可见+加载+交互",
+      "expected": "",
+      "actual": {
+        "error": "无法加载账号信息：token 无效或已过期",
+        "token_cleared": true,
+        "_evidence": "09_验收/evidence/acceptance/mine_token_expired.png"
+      },
+      "ok": true,
+      "status": "pass",
+      "evidence": ""
+    },
+    {
+      "id": "U-35",
+      "page": "mine",
+      "state": "直链(栈=1)",
+      "title": "我的页直链有底部 tab 切换入口",
+      "channel": "browser",
+      "layers": "可见+加载+交互",
+      "expected": "",
+      "actual": {
+        "mp_back_visible": false,
+        "tabbar_visible": true,
+        "home_buttons": [
+          "返回设备列表"
+        ]
+      },
+      "ok": true,
+      "status": "pass",
+      "evidence": ""
+    },
+    {
+      "id": "U-36",
+      "page": "mine",
+      "state": "缺参数直链",
+      "title": "我的页无必填参数，无参数打开正常",
+      "channel": "browser",
+      "layers": "可见+加载+交互",
+      "expected": "",
+      "actual": {
+        "required_params": "无",
+        "page_visible": true
+      },
+      "ok": true,
+      "status": "pass",
+      "evidence": ""
+    },
+    {
+      "id": "NA-01",
+      "page": "全局",
+      "state": "未登录填表→登录→回跳草稿",
+      "title": "Q-043 草稿回跳场景",
+      "channel": "browser",
+      "layers": "N/A",
+      "expected": "填写草稿后登录回跳草稿仍在",
+      "actual": {
+        "note": "不适用：小程序无独立登录表单，wx.login 静默登录；开填前 requireLogin 已拦截，不存在未登录填表草稿"
+      },
+      "ok": true,
+      "status": "na",
+      "evidence": ""
+    },
+    {
+      "id": "F-01",
+      "page": "index/device",
+      "state": "Q-042",
+      "title": "首屏第一个可交互项点击后路由真实变化",
+      "channel": "browser",
+      "layers": "可见+加载+交互",
+      "expected": "",
+      "actual": {
+        "route": "pages/device/index",
+        "stack_len": 2
+      },
+      "ok": true,
+      "status": "pass",
+      "evidence": ""
+    },
+    {
+      "id": "F-02",
+      "page": "device",
+      "state": "核心链路",
+      "title": "设备详情实时推送连接+状态指标可见",
+      "channel": "browser",
+      "layers": "可见+加载+交互",
+      "expected": "",
+      "actual": {
+        "error": "设备详情指标缺失"
+      },
+      "ok": false,
+      "status": "fail",
+      "evidence": ""
+    },
+    {
+      "id": "F-03",
+      "page": "device",
+      "state": "异常输入",
+      "title": "参数越界前端拦截不下发",
+      "channel": "browser",
+      "layers": "可见+加载+交互",
+      "expected": "",
+      "actual": {
+        "error": "Locator.click: Timeout 10000ms exceeded.\nCall log:\nwaiting for locator(\"button\").filter(has_text=\"下发参数\")\n  -   locator resolved to <button disabled type=\"button\" class=\"btn btn--primary btn-block mp-button\">下发参数</button>\n  - attempting click action\n  -   waiting for element to be visible, enabled and stable\n  -   element is not enabled\n  - retrying click action, attempt #1\n  -   waiting for element to be visible, enabled and stable\n  -   element is not enabled\n  - retrying click action, attempt "
+      },
+      "ok": false,
+      "status": "fail",
+      "evidence": ""
+    },
+    {
+      "id": "F-04",
+      "page": "device",
+      "state": "核心链路",
+      "title": "参数下发→设备 ACK→WS/日志三层可见",
+      "channel": "browser",
+      "layers": "可见+加载+交互",
+      "expected": "",
+      "actual": {
+        "error": "Locator.click: Timeout 10000ms exceeded.\nCall log:\nwaiting for locator(\"button\").filter(has_text=\"下发参数\")\n  -   locator resolved to <button disabled type=\"button\" class=\"btn btn--primary btn-block mp-button\">下发参数</button>\n  - attempting click action\n  -   waiting for element to be visible, enabled and stable\n  -   element is not enabled\n  - retrying click action, attempt #1\n  -   waiting for element to be visible, enabled and stable\n  -   element is not enabled\n  - retrying click action, attempt "
+      },
+      "ok": false,
+      "status": "fail",
+      "evidence": ""
+    },
+    {
+      "id": "F-05",
+      "page": "editor",
+      "state": "核心链路",
+      "title": "上传图片自动两档压缩并绘制裁剪画布",
+      "channel": "browser",
+      "layers": "可见+加载+交互",
+      "expected": "",
+      "actual": {
+        "origin": "1600×1200",
+        "compressed": true,
+        "canvas": true
+      },
+      "ok": true,
+      "status": "pass",
+      "evidence": ""
+    },
+    {
+      "id": "F-06",
+      "page": "editor",
+      "state": "C05",
+      "title": "16:9 导出边长≤1080 且体积≤200KB",
+      "channel": "browser",
+      "layers": "可见+加载+交互",
+      "expected": "",
+      "actual": {
+        "width": 1080,
+        "height": 608,
+        "sizeBytes": 82319,
+        "limit": "1080px/204800B",
+        "_evidence": "09_验收/evidence/acceptance/core_export_169.png"
+      },
+      "ok": true,
+      "status": "pass",
+      "evidence": ""
+    },
+    {
+      "id": "F-07",
+      "page": "editor",
+      "state": "C05",
+      "title": "淡入 fade 动画预览可见且图片 naturalWidth>0",
+      "channel": "browser",
+      "layers": "可见+加载+交互",
+      "expected": "",
+      "actual": {
+        "class": "preview-img--fade",
+        "naturalWidth": 1080,
+        "_evidence": "09_验收/evidence/acceptance/core_preview_fade.png"
+      },
+      "ok": true,
+      "status": "pass",
+      "evidence": ""
+    },
+    {
+      "id": "F-08",
+      "page": "editor",
+      "state": "C05",
+      "title": "4:3 导出 1080×810 且体积≤200KB",
+      "channel": "browser",
+      "layers": "可见+加载+交互",
+      "expected": "",
+      "actual": {
+        "width": 1080,
+        "height": 810,
+        "sizeBytes": 117502,
+        "_evidence": "09_验收/evidence/acceptance/core_export_43.png"
+      },
+      "ok": true,
+      "status": "pass",
+      "evidence": ""
+    },
+    {
+      "id": "F-09",
+      "page": "editor",
+      "state": "C05",
+      "title": "位移 translate 动画预览可见且图片 naturalWidth>0",
+      "channel": "browser",
+      "layers": "可见+加载+交互",
+      "expected": "",
+      "actual": {
+        "class": "preview-img--translate",
+        "naturalWidth": 1080,
+        "_evidence": "09_验收/evidence/acceptance/core_preview_translate.png"
+      },
+      "ok": true,
+      "status": "pass",
+      "evidence": ""
+    },
+    {
+      "id": "F-10",
+      "page": "editor",
+      "state": "Q-039",
+      "title": "页面所有可见 img naturalWidth>0 无 404",
+      "channel": "browser",
+      "layers": "可见+加载+交互",
+      "expected": "",
+      "actual": {
+        "img_total": 3,
+        "all_visible_naturalWidth_gt0": true,
+        "sample": [
+          {
+            "src": "blob:http://127.0.0.1:5188/514b0f37-afb9-4c8c-8b56-45e18e3ac86c",
+            "ok": true,
+            "nw": 1080,
+            "nh": 810,
+            "vis": true
+          },
+          {
+            "src": "http://127.0.0.1:8098/files/assets/5ffc9268a1994214b1dcc683043b1062_thumb.jpg",
+            "ok": true,
+            "nw": 320,
+            "nh": 240,
+            "vis": true
+          },
+          {
+            "src": "http://127.0.0.1:8098/files/assets/b630f0fc228243c09c723bd7256ed0cd_thumb.jpg",
+            "ok": true,
+            "nw": 320,
+            "nh": 240,
+            "vis": true
+          }
+        ]
+      },
+      "ok": true,
+      "status": "pass",
+      "evidence": ""
+    },
+    {
+      "id": "F-11",
+      "page": "editor/device",
+      "state": "核心链路",
+      "title": "保存素材并下发→设备 ACK→当前素材更新",
+      "channel": "browser",
+      "layers": "可见+加载+交互",
+      "expected": "",
+      "actual": {
+        "error": "Page.wait_for_function: Timeout 25000ms exceeded."
+      },
+      "ok": false,
+      "status": "fail",
+      "evidence": ""
+    },
+    {
+      "id": "F-12",
+      "page": "ota",
+      "state": "核心链路",
+      "title": "OTA 成功链路：升级到 1.59.749，进度100%",
+      "channel": "browser",
+      "layers": "可见+加载+交互",
+      "expected": "",
+      "actual": {
+        "error": "无新版本"
+      },
+      "ok": false,
+      "status": "fail",
+      "evidence": ""
+    },
+    {
+      "id": "F-13",
+      "page": "mine",
+      "state": "基础可用性",
+      "title": "退出登录→自动重登后设备/素材数据仍在（3/1/3）",
+      "channel": "browser",
+      "layers": "可见+加载+交互",
+      "expected": "",
+      "actual": {
+        "error": "退出前统计异常: ['3', '1', '3']"
+      },
+      "ok": false,
+      "status": "fail",
+      "evidence": ""
+    },
+    {
+      "id": "F-14",
+      "page": "全局",
+      "state": "Q-037",
+      "title": "浏览器内 401/403 响应带 CORS 且前端可读错误",
+      "channel": "browser",
+      "layers": "加载+交互",
+      "expected": "",
+      "actual": {
+        "error": "401 缺 CORS/状态异常: {'status': 401, 'acao': None, 'code': 1002, 'message': 'token 无效或已过期'}"
+      },
+      "ok": false,
+      "status": "fail",
+      "evidence": ""
+    },
+    {
+      "id": "SQL-01",
+      "page": "MySQL",
+      "state": "N3",
+      "title": "核心业务表存在且行数 >0（device/asset/cmd_log/ota_task 有真实数据）",
+      "channel": "node",
+      "layers": "SQL反射",
+      "expected": "device=3 asset>=3 ota_version=3 cmd_log>=2 ota_task>=1",
+      "actual": {
+        "error": "核心表行数异常: {'device': 3, 'device_credential': 1, 'cmd_log': 0, 'asset': 3, 'asset_anim': 3, 'ota_version': 3, 'ota_task': 0, 'state_event': 2, 'device_log': 6}"
+      },
+      "ok": false,
+      "status": "fail",
+      "evidence": ""
+    },
+    {
+      "id": "SQL-02",
+      "page": "MySQL",
+      "state": "N3",
+      "title": "关键指标聚合行数与本次预走观测一致（幂等/OTA 100%/素材3/固件1.59.749）",
+      "channel": "node",
+      "layers": "SQL反射",
+      "expected": "cmd_log 计数=去重数；ota success=1；asset=3；firmware=1.59.749",
+      "actual": {
+        "error": "mysql failed: mysql: [Warning] Using a password on the command line interface can be insecure.\nERROR 1054 (42S22) at line 1: Unknown column 'total_chunk' in 'where clause'\n"
+      },
+      "ok": false,
+      "status": "fail",
+      "evidence": ""
+    },
+    {
+      "id": "SQL-03",
+      "page": "MySQL",
+      "state": "N3",
+      "title": "数据日期范围覆盖基线观察区间（2026-12-29 当日）",
+      "channel": "node",
+      "layers": "SQL反射",
+      "expected": "cmd_log/ota_task created_at min=max=2026-12-29",
+      "actual": {
+        "error": "时间范围未覆盖今日: NULL\tNULL / NULL\tNULL"
+      },
+      "ok": false,
+      "status": "fail",
+      "evidence": ""
+    },
+    {
+      "id": "OBS-01",
+      "page": "全局",
+      "state": "运行期",
+      "title": "运行期零 pageerror/业务控制台错误（预期 401 除外）",
+      "channel": "browser",
+      "layers": "页面错误",
+      "expected": "runtimeErrors=0；无 pageerror",
+      "actual": {
+        "runtimeErrors": [],
+        "pageErrors": [],
+        "consoleErrors": [
+          "WebSocket connection to 'ws://127.0.0.1:8098/ws/device?token=bad.token.expired' failed: Error during WebSocket handshake: Unexpected response code: 200",
+          "WebSocket connection to 'ws://127.0.0.1:8098/ws/device?token=bad.token.expired' failed: Error during WebSocket handshake: Unexpected response code: 200",
+          "WebSocket connection to 'ws://127.0.0.1:8098/ws/device?token=bad.token.expired' failed: Error during WebSocket handshake: Unexpected response code: 200"
+        ]
+      },
+      "ok": true,
+      "status": "pass",
+      "evidence": ""
+    }
+  ],
+  "pageErrors": [],
+  "consoleErrors": [
+    "Failed to load resource: net::ERR_FAILED",
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "Failed to load resource: net::ERR_FAILED",
+    "Failed to load resource: net::ERR_FAILED",
+    "WebSocket connection to 'ws://127.0.0.1:8098/ws/device?token=bad.token.expired' failed: Error during WebSocket handshake: Unexpected response code: 200",
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "Failed to load resource: net::ERR_FAILED",
+    "Failed to load resource: net::ERR_FAILED",
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "Failed to load resource: net::ERR_FAILED",
+    "Failed to load resource: net::ERR_FAILED",
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "Failed to load resource: net::ERR_FAILED",
+    "Failed to load resource: net::ERR_FAILED",
+    "WebSocket connection to 'ws://127.0.0.1:8098/ws/device?token=bad.token.expired' failed: Error during WebSocket handshake: Unexpected response code: 200",
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "WebSocket connection to 'ws://127.0.0.1:8098/ws/device?token=bad.token.expired' failed: Error during WebSocket handshake: Unexpected response code: 200",
+    "Failed to load resource: net::ERR_FAILED",
+    "Failed to load resource: net::ERR_FAILED",
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "Failed to load resource: the server responded with a status of 401 ()",
+    "Failed to load resource: the server responded with a status of 403 ()"
+  ]
+}

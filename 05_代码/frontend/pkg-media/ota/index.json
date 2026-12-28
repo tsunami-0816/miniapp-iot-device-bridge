@@ -1,0 +1,7 @@
+{
+  "navigationBarTitleText": "固件 OTA 升级",
+  "usingComponents": {
+    "progress-bar": "../../components/progress-bar/index",
+    "status-badge": "../../components/status-badge/index"
+  }
+}

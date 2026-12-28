@@ -1,0 +1,3 @@
+INFO     qa.http:request_util.py:47 POST http://127.0.0.1:8098/api/assets -> HTTP 200 code=0 43.2ms
+INFO     qa.http:request_util.py:47 GET http://127.0.0.1:8098/api/assets/11 -> HTTP 200 code=0 9.6ms
+INFO     qa.http:request_util.py:47 DELETE http://127.0.0.1:8098/api/assets/11 -> HTTP 200 code=0 10.6ms

@@ -1,0 +1,141 @@
+name: qa-full-test
+
+# 第 8 步全量测试 CI：四层 pytest（L1 单元 / L2 接口 / L3 中间件 / L4 端到端）
+# 说明：本地已用 `py -3.11 -m pytest --collect-only` 验证可收集 132 条（rc=0）；
+#       远程 GitHub Actions 实跑与 badge 待第 10.5 步 push 后确认（README 不先写 badge 假绿）。
+
+on:
+  push:
+    branches: [main, master]
+    paths:
+      - "05_代码/**"
+      - "08_测试/**"
+      - ".github/workflows/test.yml"
+  pull_request:
+    branches: [main, master]
+    paths:
+      - "05_代码/**"
+      - "08_测试/**"
+      - ".github/workflows/test.yml"
+  workflow_dispatch:
+
+jobs:
+  full-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    services:
+      mysql:
+        image: mysql:8.0
+        env:
+          MYSQL_ROOT_PASSWORD: iot_bridge_root
+          MYSQL_DATABASE: miniapp_iot
+          MYSQL_USER: iot
+          MYSQL_PASSWORD: iot_bridge_pwd
+        ports:
+          - 3310:3306
+        options: >-
+          --health-cmd="mysqladmin ping -h 127.0.0.1 -uroot -piot_bridge_root --silent"
+          --health-interval=10s --health-timeout=5s --health-retries=12
+      redis:
+        image: redis:7
+        ports:
+          - 6381:6379
+        options: >-
+          --health-cmd="redis-cli -a iot_bridge_pwd ping" --health-interval=10s --health-timeout=5s --health-retries=12
+      rabbitmq:
+        image: rabbitmq:3.13-management-alpine
+        env:
+          RABBITMQ_DEFAULT_USER: iot
+          RABBITMQ_DEFAULT_PASS: iot_bridge_pwd
+        ports:
+          - 5674:5672
+          - 15674:15672
+        options: >-
+          --health-cmd="rabbitmq-diagnostics -q ping" --health-interval=10s --health-timeout=8s --health-retries=12
+
+    env:
+      MYSQL_HOST: 127.0.0.1
+      MYSQL_PORT: "3310"
+      MYSQL_DB: miniapp_iot
+      MYSQL_USER: iot
+      MYSQL_PASSWORD: iot_bridge_pwd
+      REDIS_HOST: 127.0.0.1
+      REDIS_PORT: "6381"
+      REDIS_PASSWORD: iot_bridge_pwd
+      RABBITMQ_HOST: 127.0.0.1
+      RABBITMQ_PORT: "5674"
+      RABBITMQ_USER: iot
+      RABBITMQ_PASSWORD: iot_bridge_pwd
+      MQTT_HOST: 127.0.0.1
+      MQTT_PORT: "1883"
+      APP_PORT: "8098"
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Start Mosquitto (4th middleware; GitHub services 不支持 mosquitto 健康检查，用 docker run)
+        run: |
+          docker run -d --name iot-bridge-mosquitto -p 1883:1883 eclipse-mosquitto:2.0
+          # 等端口就绪（mosquitto 默认允许匿名；本地 compose 挂载的配置见 05_代码/docker-compose.yml）
+          for i in $(seq 1 20); do (echo > /dev/tcp/127.0.0.1/1883) 2>/dev/null && break; sleep 1; done
+
+      - name: Setup Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+          cache: maven
+
+      - name: Build backend (skip tests; 单元/接口测试由 pytest + mvn test 各自负责)
+        working-directory: 05_代码/backend
+        run: mvn -B -q -DskipTests package
+
+      - name: Setup Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: 08_测试/qa-automation/requirements.txt
+
+      - name: Install QA dependencies
+        working-directory: 08_测试/qa-automation
+        run: pip install -r requirements.txt
+
+      - name: Init schema + seed + reset test data（与本地 07_联调/scripts/reset_test_data.py 同口径）
+        working-directory: 05_代码
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq mysql-client >/dev/null
+          mysql -h127.0.0.1 -P3310 -uroot -piot_bridge_root --default-character-set=utf8mb4 miniapp_iot < backend/sql/init.sql
+          for f in ../07_联调/scripts/seed/*.sql; do mysql -h127.0.0.1 -P3310 -uroot -piot_bridge_root --default-character-set=utf8mb4 miniapp_iot < "$f"; done
+          python -X utf8 ../07_联调/scripts/reset_test_data.py
+
+      - name: Start backend (device-bridge-service.jar)
+        working-directory: 05_代码
+        run: |
+          nohup java -Xms128m -Xmx384m -XX:MaxMetaspaceSize=192m -XX:+UseSerialGC \
+            -jar backend/target/device-bridge-service.jar \
+            --server.port=8098 --app.data-dir=./data > ../08_测试/evidence/logs/api.ci.log 2>&1 &
+          for i in $(seq 1 40); do curl -sf http://127.0.0.1:8098/api/health >/dev/null && break; sleep 2; done
+          curl -sf http://127.0.0.1:8098/api/health | head -c 400; echo
+
+      - name: Collect-only gate（本地同款：132 条可收集）
+        working-directory: 08_测试/qa-automation
+        run: py -3.11 -m pytest --collect-only -q 2>/dev/null || python -m pytest --collect-only -q
+
+      - name: Run full pytest (L1+L2+L3+L4, Allure results)
+        working-directory: 08_测试/qa-automation
+        run: python -m pytest -s | tee ../evidence/pytest/full_run.ci.log
+
+      - name: P0 JSON regression（8 条 HTTP P0 独立回归）
+        run: python -X utf8 scripts/p0_regression_test.py 08_测试/p0_cases.json
+
+      - name: Upload test evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: qa-evidence
+          path: |
+            08_测试/evidence/
+            08_测试/qa-automation/reports/allure-results/
+          retention-days: 14

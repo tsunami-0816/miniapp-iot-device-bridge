@@ -1,0 +1,55 @@
+step: "5B"
+project: miniapp-iot-device-bridge
+updated_at: 2026-12-25 06:55
+sources:
+  - 02_架构设计/第一轮技术架构设计文档.md
+  - 04_任务拆解与开发规范.md
+  - _设计实施映射表.md
+  - 05_代码/docs/openapi.json
+arch_ref: 02_架构设计/第一轮技术架构设计文档.md#2
+mock_ref: 05_代码/docs/openapi.json + 05_代码/backend 真实接口（127.0.0.1:8098）+ 05_代码/simulator/sim_device.py（模拟设备）；06.5_契约/openapi.json 缺失，D4 适配用 05_代码/docs/openapi.json（见 _问题台账.md P2）
+tasks:
+  - {task_id: T03, desc: "小程序工程骨架 app.json/app.js/app.wxss/project.config.json（6 页 + pkg-media 分包 + tabBar）", risk: 中, criterion_ref: C01}
+  - {task_id: T05, desc: "前端文档：native-vs-uniapp.md / ble-protocol.md / perf-compat.md + utils/ble.js 降级骨架", risk: 低, criterion_ref: "—"}
+  - {task_id: T08, desc: "通用组件 device-card / status-badge / progress-bar / crop-canvas 四件套 + components/README.md", risk: 中, criterion_ref: C01}
+  - {task_id: T09, desc: "性能与兼容：分包、setData 点路径、WS 优先+轮询兜底、选图两档压缩、基础库/双端兼容清单", risk: 中, criterion_ref: C01}
+  - {task_id: T13, desc: "配网页 pages/provision：凭证签发、HMAC 签名头、轮询上线、2002/2003/1004 文案、重试", risk: 高, criterion_ref: "C01,C02"}
+  - {task_id: T15, desc: "素材编辑页 pkg-media/editor：选图压缩、canvas 裁切、16:9/4:3 导出 ≤200KB、动画预览、保存并下发", risk: 高, criterion_ref: "C01,C05"}
+  - {task_id: T20, desc: "OTA 页 pkg-media/ota：版本检查、立即升级防重、WS/轮询进度、成功/回滚展示与重试", risk: 高, criterion_ref: "C01,C06"}
+mock_policy: >-
+  前端不 Mock 项目自身业务接口：全部对接 5A 真实后端 127.0.0.1:8098（openapi.json 18 paths / 23 operations）。
+  仅外部平台能力走 Mock 且代码内 `# MOCK:` / 注释标注：① wx.login code → 本机固定返回
+  `dev001`（对齐后端 mock code2session，真机需 AppID/Secret）；② 设备侧为 05_代码/simulator/sim_device.py
+  MQTT 模拟设备；③ BLE 仅 utils/ble.js 降级骨架（提示「开发者工具不支持真机蓝牙，走 MQTT 模拟」）。
+  另：本机无微信开发者工具，验证使用自研 H5 预览运行时 tools/runtime.js（仅走查用，不进原生包），
+  其与微信真机的差异已在《前端开发实现文档》诚实边界列明。
+ports:
+  backend: 8098
+  preview: 5188   # 未登记 WORKFLOW_端口分配表.md，已记 _问题台账.md P2
+scope:
+  files_in_scope:
+    - "05_代码/frontend/**"
+    - "_设计实施映射表.md"
+    - "_项目状态.md"
+    - "_问题台账.md"
+  out_of_scope:
+    - "05_代码/backend/**"
+    - "05_代码/simulator/**"
+    - "05_代码/docs/**"
+    - "02_架构设计/**"
+    - "03_评审报告/**"
+    - "07_联调/**"
+    - "08_测试/**"
+    - "08.5_安全扫描/**"
+    - "09_验收/**"
+    - "10_交付/**"
+    - "prompts/**"
+    - "scripts/**"
+    - "WORKFLOW_*.md"
+limits:
+  max_files: 45
+  max_attempts: 3
+  timeout_min: 540
+notes: >-
+  诚实记录：本轮 frontend/ 下新增文件数超过 limits.max_files=45（源码约 50+，含 docs/tests/evidence/tools 更多），
+  build 产物 dist/ 可由 `npm run build` 复现；T05/T09 文档落 frontend/docs/ 而非 05_代码/docs/（G2 out_of_scope 冲突，见 _问题台账.md P2）。

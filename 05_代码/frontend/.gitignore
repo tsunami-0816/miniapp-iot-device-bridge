@@ -1,0 +1,16 @@
+# 前端：依赖 / 构建产物 / 本地环境 / 测试缓存不入库
+node_modules/
+miniprogram_npm/
+dist/
+build/
+.env
+.env.local
+.env.*.local
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+*.log
+.idea/
+.vscode/
+*.iml

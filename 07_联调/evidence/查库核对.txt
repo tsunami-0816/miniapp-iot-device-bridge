@@ -1,0 +1,44 @@
+=== 查库核对（e2e_bridge 62/62 之后，2026-12-26 20:24:58）===
+库: iot-bridge-mysql/miniapp_iot（--default-character-set=utf8mb4）
+
+SQL> SELECT sn, firmware_ver, current_asset_id, online FROM device ORDER BY id;
+sn	firmware_ver	current_asset_id	online
+device-001	1.36.726	23	0
+device-002	1.0.0	NULL	0
+device-003	1.0.0	NULL	0
+
+
+SQL> SELECT status, COUNT(*) c FROM ota_task GROUP BY status ORDER BY status;
+status	c
+rollback	6
+success	20
+
+
+SQL> SELECT COUNT(*) assets_total, SUM(status='deleted') deleted, SUM(status='active') active FROM asset;
+assets_total	deleted	active
+24	14	10
+
+
+SQL> SELECT status, COUNT(*) c FROM cmd_log GROUP BY status ORDER BY status;
+status	c
+acked	37
+failed	10
+
+
+SQL> SELECT level, COUNT(*) c FROM device_log GROUP BY level;
+level	c
+INFO	386
+WARN	38
+ERROR	5
+
+
+SQL> SELECT COUNT(*) device_log_total FROM device_log;
+device_log_total
+429
+
+
+SQL> SELECT id, task_id, sn, ver, status, error_msg FROM ota_task ORDER BY id DESC LIMIT 6;
+
+
+=== Redis 键（iot-bridge-redis，DB0）===
+

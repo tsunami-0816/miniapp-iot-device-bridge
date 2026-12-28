@@ -1,0 +1,2 @@
+INFO     qa.http:request_util.py:47 POST http://127.0.0.1:8098/api/auth/login -> HTTP 200 code=0 5.4ms
+INFO     qa.http:request_util.py:47 GET http://127.0.0.1:8098/api/devices -> HTTP 200 code=0 22.4ms

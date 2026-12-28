@@ -1,0 +1,1 @@
+INFO     qa.http:request_util.py:47 GET http://127.0.0.1:8098/api/devices?page=0&size=10 -> HTTP 400 code=1001 4.7ms

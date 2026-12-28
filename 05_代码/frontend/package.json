@@ -1,0 +1,14 @@
+{
+  "name": "iot-bridge-miniprogram",
+  "version": "1.0.0",
+  "private": true,
+  "description": "miniapp-iot-device-bridge 微信小程序原生前端（6 页面 + 4 组件）+ 零依赖本地预览/构建工具链",
+  "scripts": {
+    "dev": "node tools/serve.mjs",
+    "build": "node tools/build.mjs",
+    "check": "node tools/build.mjs --check-only"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

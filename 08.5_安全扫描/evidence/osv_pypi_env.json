@@ -1,0 +1,924 @@
+{
+  "dependencies": [
+    {
+      "name": "allure-pytest",
+      "version": "2.13.5"
+    },
+    {
+      "name": "paho-mqtt",
+      "version": "2.1.0"
+    },
+    {
+      "name": "pika",
+      "version": "1.5.2"
+    },
+    {
+      "name": "pillow",
+      "version": "10.4.0"
+    },
+    {
+      "name": "pymysql",
+      "version": "1.1.1"
+    },
+    {
+      "name": "pytest",
+      "version": "8.3.3"
+    },
+    {
+      "name": "pyyaml",
+      "version": "6.0.2"
+    },
+    {
+      "name": "redis",
+      "version": "5.1.0"
+    },
+    {
+      "name": "requests",
+      "version": "2.34.2"
+    },
+    {
+      "name": "websocket-client",
+      "version": "1.9.2"
+    }
+  ],
+  "findings": [
+    {
+      "name": "pillow",
+      "version": "10.4.0",
+      "id": "GHSA-22hg-r758-rrw9",
+      "db_severity": "HIGH",
+      "fixed_in": [
+        "13.0.0"
+      ],
+      "summary": "Pillow: Infinite loop in MIC n_frames when the embedded TIFF"
+    },
+    {
+      "name": "pillow",
+      "version": "10.4.0",
+      "id": "GHSA-24rc-8hj2-v98c",
+      "db_severity": "MODERATE",
+      "fixed_in": [
+        "13.0.0"
+      ],
+      "summary": "Pillow: BMP RLE decoder memory-amplification DoS via unbounded delta escape / absolute mode"
+    },
+    {
+      "name": "pillow",
+      "version": "10.4.0",
+      "id": "GHSA-254f-3936-288h",
+      "db_severity": "MODERATE",
+      "fixed_in": [
+        "13.0.0"
+      ],
+      "summary": "Pillow: PdfParser can recurse without limit in get_value() and linearize_page_tree()"
+    },
+    {
+      "name": "pillow",
+      "version": "10.4.0",
+      "id": "GHSA-27h8-gf7j-v5hc",
+      "db_severity": "HIGH",
+      "fixed_in": [
+        "13.0.0"
+      ],
+      "summary": "Pillow: NULL dereference in ImagingExpand via rank filters on zero-size images"
+    },
+    {
+      "name": "pillow",
+      "version": "10.4.0",
+      "id": "GHSA-332p-7hrc-92wf",
+      "db_severity": "CRITICAL",
+      "fixed_in": [
+        "13.0.0"
+      ],
+      "summary": "Pillow: Heap buffer overflow in _tiffWriteProc when saving TIFF to BytesIO"
+    },
+    {
+      "name": "pillow",
+      "version": "10.4.0",
+      "id": "GHSA-3j72-p6qg-6xp7",
+      "db_severity": "HIGH",
+      "fixed_in": [
+        "13.0.0"
+      ],
+      "summary": "Pillow: TarIO negative size field causes infinite CPU-spin loop"
+    },
+    {
+      "name": "pillow",
+      "version": "10.4.0",
+      "id": "GHSA-4558-3h8r-v8xp",
+      "db_severity": "MODERATE",
+      "fixed_in": [
+        "13.0.0"
+      ],
+      "summary": "Pillow: P;2L and P;4L decoders may read 1 to 3 bytes past the passed buffer size"
+    },
+    {
+      "name": "pillow",
+      "version": "10.4.0",
+      "id": "GHSA-45hq-cxwh-f6vc",
+      "db_severity": "HIGH",
+      "fixed_in": [
+        "12.3.0"
+      ],
+      "summary": "Pillow `BdfFontFile`: `Image.new()` called without `_decompression_bomb_check()` — bomb protection bypass via font loading"
+    },
+    {
+      "name": "pillow",
+      "version": "10.4.0",
+      "id": "GHSA-462x-pgg6-55fp",
+      "db_severity": "MODERATE",
+      "fixed_in": [
+        "13.0.0"
+      ],
+      "summary": "Pillow tiled-TIFF decoder reads past tile buffer in copy4 (Unpack.c:1290)"
+    },
+    {
+      "name": "pillow",
+      "version": "10.4.0",
+      "id": "GHSA-4rm8-3hmm-39fg",
+      "db_severity": "MODERATE",
+      "fixed_in": [
+        "13.0.0"
+      ],
+      "summary": "Pillow: Reachable undefined behavior in native integer operations, potentially leading to denial of service or logic integrity compromise"
+    },
+    {
+      "name": "pillow",
+      "version": "10.4.0",
+      "id": "GHSA-4x4j-2g7c-83w6",
+      "db_severity": "MODERATE",
+      "fixed_in": [
+        "12.3.0"
+      ],
+      "summary": "Pillow: WindowsViewer.get_command() OS command injection via unescaped shell path"
+    },
+    {
+      "name": "pillow",
+      "version": "10.4.0",
+      "id": "GHSA-58r4-6rv3-gfh8",
+      "db_severity": "HIGH",
+      "fixed_in": [
+        "13.0.0"
+      ],
+      "summary": "Pillow: Out-of-bounds access in _imagingmorph on a zero-width image"
+    },
+    {
+      "name": "pillow",
+      "version": "10.4.0",
+      "id": "GHSA-5x8w-8jj5-q52h",
+      "db_severity": "CRITICAL",
+      "fixed_in": [
+        "13.0.0"
+      ],
+      "summary": "Pillow: Heap buffer overflow in FlashPix (FPX) JPEG decoding leads to code execution"
+    },
+    {
+      "name": "pillow",
+      "version": "10.4.0",
+      "id": "GHSA-5x94-69rx-g8h2",
+      "db_severity": "HIGH",
+      "fixed_in": [
+        "12.3.0"
+      ],
+      "summary": "Pillow: `FontFile.compile()`: `Image.new()` called without `_decompression_bomb_check()`"
+    },
+    {
+      "name": "pillow",
+      "version": "10.4.0",
+      "id": "GHSA-5xm2-6676-qcp9",
+      "db_severity": "HIGH",
+      "fixed_in": [
+        "13.0.0"
+      ],
+      "summary": "Pillow: APNG background disposal allocates full canvas before decompression bomb check"
+    },
+    {
+      "name": "pillow",
+      "version": "10.4.0",
+      "id": "GHSA-62p4-gmf7-7g93",
+      "db_severity": "HIGH",
+      "fixed_in": [
+        "12.3.0"
+      ],
+      "summary": "Pillow: Out-of-bounds read via attacker-controlled row stride on Pillow's mmap path (McIdas AREA files)"
+    },
+    {
+      "name": "pillow",
+      "version": "10.4.0",
+      "id": "GHSA-65qm-jvmh-6pqg",
+      "db_severity": "HIGH",
+      "fixed_in": [
+        "13.0.0"
+      ],
+      "summary": "Pillow: GIF seek keeps rejected size after DecompressionBombError, allowing DoS"
+    },
+    {
+      "name": "pillow",
+      "version": "10.4.0",
+      "id": "GHSA-6r8x-57c9-28j4",
+      "db_severity": "HIGH",
+      "fixed_in": [
+        "12.3.0"
+      ],
+      "summary": "Pillow: Heap out-of-bounds write `Image.paste()` / `Image.crop()` via signed coordinate overflow"
+    },
+    {
+      "name": "pillow",
+      "version": "10.4.0",
+      "id": "GHSA-74r2-7ff9-mjj2",
+      "db_severity": "MODERATE",
+      "fixed_in": [
+        "13.0.0"
+      ],
+      "summary": "Pillow: Quadratic GIF comment concatenation allows DoS in Image.open()"
+    },
+    {
+      "name": "pillow",
+      "version": "10.4.0",
+      "id": "GHSA-7mwm-ghpf-9vrm",
+      "db_severity": "HIGH",
+      "fixed_in": [
+        "13.0.0"
+      ],
+      "summary": "Pillow: Double free in ImagingScaleAffine on calloc failure via Image.transform"
+    },
+    {
+      "name": "pillow",
+      "version": "10.4.0",
+      "id": "GHSA-8g5g-8vmr-9782",
+      "db_severity": "CRITICAL",
+      "fixed_in": [
+        "13.0.0"
+      ],
+      "summary": "Pillow: Heap buffer overflow in ImagingJpegDecode"
+    },
+    {
+      "name": "pillow",
+      "version": "10.4.0",
+      "id": "GHSA-8v84-f9pq-wr9x",
+      "db_severity": "HIGH",
+      "fixed_in": [
+        "12.3.0"
+      ],
+      "summary": "Pillow `PcfFontFile._load_bitmaps()`: `Image.frombytes()` called without `_decompression_bomb_check()` — bomb protection bypass via PCF font loading"
+    },
+    {
+      "name": "pillow",
+      "version": "10.4.0",
+      "id": "GHSA-9hw9-ch79-4vh6",
+      "db_severity": "HIGH",
+      "fixed_in": [
+        "12.3.0"
+      ],
+      "summary": "Pillow: Controlled heap out-of-bounds write in Pillow `ImageCmsTransform.apply()` via output mode mismatch"
+    },
+    {
+      "name": "pillow",
+      "version": "10.4.0",
+      "id": "GHSA-9v9v-9qvf-h2hj",
+      "db_severity": "HIGH",
+      "fixed_in": [
+        "13.0.0"
+      ],
+      "summary": "Pillow: Heap over-read in WMF/EMF rendering via 16-bit dimension truncation (Windows builds)"
+    },
+    {
+      "name": "pillow",
+      "version": "10.4.0",
+      "id": "GHSA-c6hw-5grf-ff96",
+      "db_severity": "HIGH",
+      "fixed_in": [
+        "13.0.0"
+      ],
+      "summary": "Pillow: OOB read in TiffDecode.c tile and RGBA paths leaks heap memory into pixels"
+    },
+    {
+      "name": "pillow",
+      "version": "10.4.0",
+      "id": "GHSA-cfh3-3jmp-rvhc",
+      "db_severity": "HIGH",
+      "fixed_in": [
+        "12.1.1"
+      ],
+      "summary": "Pillow affected by out-of-bounds write when loading PSD images"
+    },
+    {
+      "name": "pillow",
+      "version": "10.4.0",
+      "id": "GHSA-f2g6-542v-9j58",
+      "db_severity": "HIGH",
+      "fixed_in": [
+        "13.0.0"
+      ],
+      "summary": "Pillow: Infinite loop in PdfParser.rewrite_pages on page tree Parent cycle"
+    },
+    {
+      "name": "pillow",
+      "version": "10.4.0",
+      "id": "GHSA-fc9g-5qg7-mf45",
+      "db_severity": "MODERATE",
+      "fixed_in": [
+        "13.0.0"
+      ],
+      "summary": "Pillow: Quadratic GIF comment copying during save"
+    },
+    {
+      "name": "pillow",
+      "version": "10.4.0",
+      "id": "GHSA-fj7v-r99m-22gq",
+      "db_severity": "MODERATE",
+      "fixed_in": [
+        "12.3.0"
+      ],
+      "summary": "Pillow TGA RLE encoder can serialize up to ~57 KB of adjacent heap data into generated images"
+    },
+    {
+      "name": "pillow",
+      "version": "10.4.0",
+      "id": "GHSA-g7cr-3p24-7wf7",
+      "db_severity": "HIGH",
+      "fixed_in": [
+        "13.0.0"
+      ],
+      "summary": "Pillow: Heap buffer overflow writing JPEG comment after ICC profile fills buffer"
+    },
+    {
+      "name": "pillow",
+      "version": "10.4.0",
+      "id": "GHSA-g842-9rc4-69pw",
+      "db_severity": "HIGH",
+      "fixed_in": [
+        "13.0.0"
+      ],
+      "summary": "Pillow: Decompression bomb check bypass in SpiderImagePlugin.seek() leads to unbounded allocation DoS"
+    },
+    {
+      "name": "pillow",
+      "version": "10.4.0",
+      "id": "GHSA-gg2r-wvfm-q9rx",
+      "db_severity": "HIGH",
+      "fixed_in": [
+        "13.0.0"
+      ],
+      "summary": "Pillow: MSP RLE decoder expands a tiny file into unbounded memory"
+    },
+    {
+      "name": "pillow",
+      "version": "10.4.0",
+      "id": "GHSA-j4m9-6w36-pw47",
+      "db_severity": "HIGH",
+      "fixed_in": [
+        "13.0.0"
+      ],
+      "summary": "Pillow: Invalid free in FreeType glyph rendering when a stroker is active"
+    },
+    {
+      "name": "pillow",
+      "version": "10.4.0",
+      "id": "GHSA-jg86-v3jv-hrpm",
+      "db_severity": "HIGH",
+      "fixed_in": [
+        "13.0.0"
+      ],
+      "summary": "Pillow: Quadratic-time DoS in PDF save_all (PdfParser.next_object_id)"
+    },
+    {
+      "name": "pillow",
+      "version": "10.4.0",
+      "id": "GHSA-jjj6-mw9f-p565",
+      "db_severity": "HIGH",
+      "fixed_in": [
+        "12.3.0"
+      ],
+      "summary": "Pillow: Decompression Bomb DoS via PdfParser.PdfStream.decode()"
+    },
+    {
+      "name": "pillow",
+      "version": "10.4.0",
+      "id": "GHSA-mrfp-p49p-3hf2",
+      "db_severity": "HIGH",
+      "fixed_in": [
+        "13.0.0"
+      ],
+      "summary": "Pillow PDF append accepts malformed shared page-tree DAG causing resource exhaustion"
+    },
+    {
+      "name": "pillow",
+      "version": "10.4.0",
+      "id": "GHSA-p4wg-p73j-c528",
+      "db_severity": "HIGH",
+      "fixed_in": [
+        "13.0.0"
+      ],
+      "summary": "Pillow: Unbounded recursion parsing a PDF page tree or trailer chain (incomplete fix for CVE-2026-42310)"
+    },
+    {
+      "name": "pillow",
+      "version": "10.4.0",
+      "id": "GHSA-p8hx-v2p6-rp84",
+      "db_severity": "MODERATE",
+      "fixed_in": [
+        "13.0.0"
+      ],
+      "summary": "Pillow: Decompression-bomb protection bypass via multi-frame seek() in MPO and DCX (MpoImageFile.seek / DcxImageFile.seek)"
+    },
+    {
+      "name": "pillow",
+      "version": "10.4.0",
+      "id": "GHSA-pchr-8j38-3x4p",
+      "db_severity": "HIGH",
+      "fixed_in": [
+        "13.0.0"
+      ],
+      "summary": "Pillow: TIFF encoder ColorMap plane-size mismatch causes a heap out-of-bounds read"
+    },
+    {
+      "name": "pillow",
+      "version": "10.4.0",
+      "id": "GHSA-phj9-mv4w-65pm",
+      "db_severity": "HIGH",
+      "fixed_in": [
+        "12.3.0"
+      ],
+      "summary": "Pillow `GdImageFile._open()`: image dimensions accepted without `_decompression_bomb_check()`"
+    },
+    {
+      "name": "pillow",
+      "version": "10.4.0",
+      "id": "GHSA-pwv6-vv43-88gr",
+      "db_severity": "HIGH",
+      "fixed_in": [
+        "12.2.0"
+      ],
+      "summary": "Pillow has an OOB Write with Invalid PSD Tile Extents (Integer Overflow)"
+    },
+    {
+      "name": "pillow",
+      "version": "10.4.0",
+      "id": "GHSA-q45j-58j2-45rg",
+      "db_severity": "HIGH",
+      "fixed_in": [
+        "13.0.0"
+      ],
+      "summary": "Pillow: TiffDecode returns uninitialized memory as pixels for short JPEG strips"
+    },
+    {
+      "name": "pillow",
+      "version": "10.4.0",
+      "id": "GHSA-r73j-pqj5-w3x7",
+      "db_severity": "MODERATE",
+      "fixed_in": [
+        "12.2.0"
+      ],
+      "summary": "Pillow has a PDF Parsing Trailer Infinite Loop (DoS)"
+    },
+    {
+      "name": "pillow",
+      "version": "10.4.0",
+      "id": "GHSA-rfgq-q3w2-pmv2",
+      "db_severity": "MODERATE",
+      "fixed_in": [
+        "13.0.0"
+      ],
+      "summary": "Pillow: Image.quantize() with empty palette leaks uninitialized stack memory"
+    },
+    {
+      "name": "pillow",
+      "version": "10.4.0",
+      "id": "GHSA-rr9w-vmjp-9cg9",
+      "db_severity": "MODERATE",
+      "fixed_in": [],
+      "summary": "Pillow: ImageMath integer division and modulo can trigger a hardware exception"
+    },
+    {
+      "name": "pillow",
+      "version": "10.4.0",
+      "id": "GHSA-vjc4-5qp5-m44j",
+      "db_severity": "HIGH",
+      "fixed_in": [
+        "12.3.0"
+      ],
+      "summary": "Pillow JPEG2000 tiled decode retains a growing scratch buffer and can be used for denial of service"
+    },
+    {
+      "name": "pillow",
+      "version": "10.4.0",
+      "id": "GHSA-vx6w-vv9f-6gvg",
+      "db_severity": "MODERATE",
+      "fixed_in": [
+        "13.0.0"
+      ],
+      "summary": "Pillow: EPS load(scale) lets Ghostscript render past the decompression bomb limit"
+    },
+    {
+      "name": "pillow",
+      "version": "10.4.0",
+      "id": "GHSA-w889-685w-c8fh",
+      "db_severity": "CRITICAL",
+      "fixed_in": [
+        "13.0.0"
+      ],
+      "summary": "Pillow: Argument Injection in Ghostscript call, potentially leading into RCE"
+    },
+    {
+      "name": "pillow",
+      "version": "10.4.0",
+      "id": "GHSA-whj4-6x5x-4v2j",
+      "db_severity": "HIGH",
+      "fixed_in": [
+        "12.2.0"
+      ],
+      "summary": "FITS GZIP decompression bomb in Pillow"
+    },
+    {
+      "name": "pillow",
+      "version": "10.4.0",
+      "id": "GHSA-wjx4-4jcj-g98j",
+      "db_severity": "MODERATE",
+      "fixed_in": [
+        "12.2.0"
+      ],
+      "summary": "Pillow has an integer overflow when processing fonts"
+    },
+    {
+      "name": "pillow",
+      "version": "10.4.0",
+      "id": "GHSA-wqgw-9xfh-qf2g",
+      "db_severity": "MODERATE",
+      "fixed_in": [
+        "13.0.0"
+      ],
+      "summary": "Pillow: Memory DoS in TIFF and EXIF IFD parsing via overlapping tag data"
+    },
+    {
+      "name": "pillow",
+      "version": "10.4.0",
+      "id": "GHSA-xcvg-w56q-r89m",
+      "db_severity": "HIGH",
+      "fixed_in": [
+        "13.0.0"
+      ],
+      "summary": "Pillow: Heap buffer overflow saving TIFF with libtiff when tags override image size"
+    },
+    {
+      "name": "pillow",
+      "version": "10.4.0",
+      "id": "GHSA-xgh8-jp6q-p5x8",
+      "db_severity": "MODERATE",
+      "fixed_in": [
+        "13.0.0"
+      ],
+      "summary": "Pillow: ReDoS in XbmImagePlugin: 512-byte file stalls Image.open() for minutes"
+    },
+    {
+      "name": "pillow",
+      "version": "10.4.0",
+      "id": "GHSA-xj96-63gp-2gmr",
+      "db_severity": "HIGH",
+      "fixed_in": [
+        "12.3.0"
+      ],
+      "summary": "Pillow: Heap out-of-bounds write in `ImageFilter.RankFilter` via integer overflow in `ImagingExpand`"
+    },
+    {
+      "name": "pillow",
+      "version": "10.4.0",
+      "id": "GHSA-xvh5-g6gv-559v",
+      "db_severity": "HIGH",
+      "fixed_in": [
+        "13.0.0"
+      ],
+      "summary": " Pillow: Memory disclosure and segfault in libtiff encoder via crafted TIFF tags"
+    },
+    {
+      "name": "pillow",
+      "version": "10.4.0",
+      "id": "PYSEC-2026-165",
+      "db_severity": null,
+      "fixed_in": [
+        "12.2.0"
+      ],
+      "summary": ""
+    },
+    {
+      "name": "pillow",
+      "version": "10.4.0",
+      "id": "PYSEC-2026-2249",
+      "db_severity": null,
+      "fixed_in": [
+        "12.1.1"
+      ],
+      "summary": ""
+    },
+    {
+      "name": "pillow",
+      "version": "10.4.0",
+      "id": "PYSEC-2026-2250",
+      "db_severity": null,
+      "fixed_in": [
+        "12.2.0"
+      ],
+      "summary": ""
+    },
+    {
+      "name": "pillow",
+      "version": "10.4.0",
+      "id": "PYSEC-2026-2252",
+      "db_severity": null,
+      "fixed_in": [
+        "12.2.0"
+      ],
+      "summary": ""
+    },
+    {
+      "name": "pillow",
+      "version": "10.4.0",
+      "id": "PYSEC-2026-2253",
+      "db_severity": null,
+      "fixed_in": [
+        "12.3.0"
+      ],
+      "summary": ""
+    },
+    {
+      "name": "pillow",
+      "version": "10.4.0",
+      "id": "PYSEC-2026-2254",
+      "db_severity": null,
+      "fixed_in": [
+        "12.3.0"
+      ],
+      "summary": ""
+    },
+    {
+      "name": "pillow",
+      "version": "10.4.0",
+      "id": "PYSEC-2026-2255",
+      "db_severity": null,
+      "fixed_in": [
+        "12.3.0"
+      ],
+      "summary": ""
+    },
+    {
+      "name": "pillow",
+      "version": "10.4.0",
+      "id": "PYSEC-2026-2256",
+      "db_severity": null,
+      "fixed_in": [
+        "12.3.0"
+      ],
+      "summary": ""
+    },
+    {
+      "name": "pillow",
+      "version": "10.4.0",
+      "id": "PYSEC-2026-2257",
+      "db_severity": null,
+      "fixed_in": [
+        "12.3.0"
+      ],
+      "summary": ""
+    },
+    {
+      "name": "pillow",
+      "version": "10.4.0",
+      "id": "PYSEC-2026-2874",
+      "db_severity": null,
+      "fixed_in": [
+        "12.2.0"
+      ],
+      "summary": "Pillow has a PDF Parsing Trailer Infinite Loop (DoS)"
+    },
+    {
+      "name": "pillow",
+      "version": "10.4.0",
+      "id": "PYSEC-2026-3451",
+      "db_severity": null,
+      "fixed_in": [
+        "12.3.0"
+      ],
+      "summary": ""
+    },
+    {
+      "name": "pillow",
+      "version": "10.4.0",
+      "id": "PYSEC-2026-3453",
+      "db_severity": null,
+      "fixed_in": [
+        "12.3.0"
+      ],
+      "summary": ""
+    },
+    {
+      "name": "pillow",
+      "version": "10.4.0",
+      "id": "PYSEC-2026-3454",
+      "db_severity": null,
+      "fixed_in": [
+        "12.3.0"
+      ],
+      "summary": ""
+    },
+    {
+      "name": "pillow",
+      "version": "10.4.0",
+      "id": "PYSEC-2026-3493",
+      "db_severity": null,
+      "fixed_in": [
+        "12.3.0"
+      ],
+      "summary": "Pillow: Out-of-bounds read via attacker-controlled row stride on Pillow's mmap path (McIdas AREA files)"
+    },
+    {
+      "name": "pillow",
+      "version": "10.4.0",
+      "id": "PYSEC-2026-3494",
+      "db_severity": null,
+      "fixed_in": [
+        "12.3.0"
+      ],
+      "summary": "Pillow TGA RLE encoder can serialize up to ~57 KB of adjacent heap data into generated images"
+    },
+    {
+      "name": "pillow",
+      "version": "10.4.0",
+      "id": "PYSEC-2026-3495",
+      "db_severity": null,
+      "fixed_in": [
+        "12.3.0"
+      ],
+      "summary": "Pillow: Decompression Bomb DoS via PdfParser.PdfStream.decode()"
+    },
+    {
+      "name": "pillow",
+      "version": "10.4.0",
+      "id": "PYSEC-2026-3496",
+      "db_severity": null,
+      "fixed_in": [
+        "12.3.0"
+      ],
+      "summary": "Pillow JPEG2000 tiled decode retains a growing scratch buffer and can be used for denial of service"
+    },
+    {
+      "name": "pillow",
+      "version": "10.4.0",
+      "id": "PYSEC-2026-4326",
+      "db_severity": null,
+      "fixed_in": [
+        "13.0.0"
+      ],
+      "summary": ""
+    },
+    {
+      "name": "pillow",
+      "version": "10.4.0",
+      "id": "PYSEC-2026-4327",
+      "db_severity": null,
+      "fixed_in": [
+        "13.0.0"
+      ],
+      "summary": ""
+    },
+    {
+      "name": "pillow",
+      "version": "10.4.0",
+      "id": "PYSEC-2026-4329",
+      "db_severity": null,
+      "fixed_in": [
+        "13.0.0"
+      ],
+      "summary": ""
+    },
+    {
+      "name": "pillow",
+      "version": "10.4.0",
+      "id": "PYSEC-2026-4330",
+      "db_severity": null,
+      "fixed_in": [
+        "13.0.0"
+      ],
+      "summary": ""
+    },
+    {
+      "name": "pillow",
+      "version": "10.4.0",
+      "id": "PYSEC-2026-4331",
+      "db_severity": null,
+      "fixed_in": [
+        "13.0.0"
+      ],
+      "summary": ""
+    },
+    {
+      "name": "pillow",
+      "version": "10.4.0",
+      "id": "PYSEC-2026-4332",
+      "db_severity": null,
+      "fixed_in": [
+        "13.0.0"
+      ],
+      "summary": ""
+    },
+    {
+      "name": "pillow",
+      "version": "10.4.0",
+      "id": "PYSEC-2026-4334",
+      "db_severity": null,
+      "fixed_in": [
+        "13.0.0"
+      ],
+      "summary": ""
+    },
+    {
+      "name": "pillow",
+      "version": "10.4.0",
+      "id": "PYSEC-2026-4335",
+      "db_severity": null,
+      "fixed_in": [
+        "13.0.0"
+      ],
+      "summary": ""
+    },
+    {
+      "name": "pillow",
+      "version": "10.4.0",
+      "id": "PYSEC-2026-4337",
+      "db_severity": null,
+      "fixed_in": [
+        "13.0.0"
+      ],
+      "summary": ""
+    },
+    {
+      "name": "pillow",
+      "version": "10.4.0",
+      "id": "PYSEC-2026-4338",
+      "db_severity": null,
+      "fixed_in": [
+        "13.0.0"
+      ],
+      "summary": ""
+    },
+    {
+      "name": "pillow",
+      "version": "10.4.0",
+      "id": "PYSEC-2026-4340",
+      "db_severity": null,
+      "fixed_in": [
+        "13.0.0"
+      ],
+      "summary": ""
+    },
+    {
+      "name": "pillow",
+      "version": "10.4.0",
+      "id": "PYSEC-2026-4341",
+      "db_severity": null,
+      "fixed_in": [
+        "13.0.0"
+      ],
+      "summary": ""
+    },
+    {
+      "name": "pillow",
+      "version": "10.4.0",
+      "id": "PYSEC-2026-4343",
+      "db_severity": null,
+      "fixed_in": [
+        "13.0.0"
+      ],
+      "summary": ""
+    },
+    {
+      "name": "pillow",
+      "version": "10.4.0",
+      "id": "PYSEC-2026-4363",
+      "db_severity": null,
+      "fixed_in": [
+        "13.0.0"
+      ],
+      "summary": ""
+    },
+    {
+      "name": "pytest",
+      "version": "8.3.3",
+      "id": "GHSA-6w46-j5rx-g56g",
+      "db_severity": "MODERATE",
+      "fixed_in": [
+        "9.0.3"
+      ],
+      "summary": "pytest has vulnerable tmpdir handling"
+    },
+    {
+      "name": "pytest",
+      "version": "8.3.3",
+      "id": "PYSEC-2026-1845",
+      "db_severity": null,
+      "fixed_in": [
+        "9.0.3"
+      ],
+      "summary": "pytest has vulnerable tmpdir handling"
+    }
+  ]
+}

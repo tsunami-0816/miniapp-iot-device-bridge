@@ -1,0 +1,50 @@
+<view class="page mine-page">
+  <view class="banner banner--error" wx:if="{{error}}">
+    <view class="strong">无法加载账号信息</view>
+    <view class="mt-8">{{error}}</view>
+    <view class="mt-16"><button class="btn btn--sm btn--ghost" bindtap="bootstrap">重试</button></view>
+  </view>
+
+  <view class="card mine-account">
+    <view class="mine-avatar">MQ</view>
+    <view class="grow">
+      <view class="mine-openid-label faint">脱敏账号（openid）</view>
+      <view class="mine-openid mono" wx:if="{{openidMasked}}">{{openidMasked}}</view>
+      <view class="mine-openid muted" wx:elif="{{loading}}">正在登录…</view>
+      <view class="mine-openid muted" wx:else>未登录</view>
+    </view>
+  </view>
+
+  <view class="mine-stats">
+    <view class="card mine-stat">
+      <view class="mine-stat__num">{{deviceCount}}</view>
+      <view class="mine-stat__k">设备总数</view>
+    </view>
+    <view class="card mine-stat">
+      <view class="mine-stat__num">{{onlineCount}}</view>
+      <view class="mine-stat__k">当前在线</view>
+    </view>
+    <view class="card mine-stat">
+      <view class="mine-stat__num">{{assetCount}}</view>
+      <view class="mine-stat__k">素材数</view>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="section-title">关于</view>
+    <view class="kv"><text class="kv__k">版本号</text><text class="kv__v">v{{version}}</text></view>
+    <view class="kv"><text class="kv__k">接口地址</text><text class="kv__v mono">{{'http://127.0.0.1:8098'}}</text></view>
+    <view class="kv"><text class="kv__k">设备来源</text><text class="kv__v">ESP32 软件模拟设备（非真机）</text></view>
+    <view class="kv"><text class="kv__k">蓝牙 BLE</text><text class="kv__v">仅协议骨架，开发者工具不支持真机蓝牙</text></view>
+    <view class="kv"><text class="kv__k">登录方式</text><text class="kv__v">本地 mock code2session</text></view>
+  </view>
+
+  <view class="banner banner--info">
+    诚实边界：本演示的「设备」为 Python 模拟设备；BLE 仅协议文档与降级骨架；小程序提审与发布不在本轮范围。
+  </view>
+
+  <view class="row gap-12">
+    <button class="btn btn--ghost grow" bindtap="goIndex">返回设备列表</button>
+    <button class="btn btn--danger grow" bindtap="logout">退出登录</button>
+  </view>
+</view>

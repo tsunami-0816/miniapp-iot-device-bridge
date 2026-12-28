@@ -1,0 +1,19 @@
+﻿node.exe : npm error code ENOLOCK
+所在位置 行:1 字符: 1
++ & "C:\Users\25399\AppData\Local\Doubao\User Data\sandbox_runtime\base ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (npm error code ENOLOCK:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+npm error audit This command requires an existing lockfile.
+npm error audit Try creating one first with: npm i --package-lock-only
+npm error audit Original error: loadVirtual requires existing shrinkwrap file
+{
+  "error": {
+    "code": "ENOLOCK",
+    "summary": "This command requires an existing lockfile.",
+    "detail": "Try creating one first with: npm i --package-lock-only\nOriginal error: loadVirtual requires existing shrinkwrap file"
+  }
+}
+npm error A complete log of this run can be found in: C:\Users\25399\AppData\Local\Doubao\User Data\sandbox_runtime\.ca
+che\node\npm-cache\_logs\2026-12-26T23_26_00_216Z-debug-0.log

@@ -1,0 +1,63 @@
+# ===== 环境 / 密钥 / 运行数据 =====
+.env
+.env.local
+.env.*.local
+**/.env
+**/.env.local
+**/.env.*.local
+.checkpoint/
+.gate_observations/
+05_代码/data/
+05_代码/backend/data/
+05_代码/backend/logs/
+logs/
+**/logs/
+*.log
+*.db
+*.sqlite
+*.sqlite3
+
+# ===== 依赖 =====
+node_modules/
+**/node_modules/
+__pycache__/
+**/__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+venv/
+.venv/
+**/.venv/
+
+# ===== 构建 / 测试产物 =====
+dist/
+**/dist/
+target/
+**/target/
+build/
+*.egg-info/
+.pytest_cache/
+**/.pytest_cache/
+.coverage
+htmlcov/
+allure-report/
+allure-results/
+**/allure-results/
+
+# ===== IDE / 编辑器 =====
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+*.iml
+
+# ===== 操作系统 / 临时文件 =====
+.DS_Store
+Thumbs.db
+desktop.ini
+*.tmp
+*.bak
+.cache/
+**/.cache/

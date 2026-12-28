@@ -1,0 +1,10 @@
+2026-12-26 20:30:09
+device_log	429
+state_event	130
+cmd_log	47
+device_credential	29
+ota_task	26
+ota_version	26
+asset_anim	24
+asset	24
+device	3

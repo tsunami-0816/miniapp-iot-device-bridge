@@ -1,0 +1,92 @@
+{
+  "generated_at": "2026-12-27 06:27:01",
+  "base_url": "http://127.0.0.1:8098",
+  "client": "Python3.11 requests + threading（同机回环）",
+  "seconds_per_level": 10,
+  "results": [
+    {
+      "endpoint": "/api/devices?page=1&size=10",
+      "concurrency": 10,
+      "seconds": 10.01,
+      "requests": 10187,
+      "tps": 1018.1,
+      "avg_ms": 9.78,
+      "p50_ms": 9.29,
+      "p95_ms": 14.83,
+      "p99_ms": 19.02,
+      "max_ms": 37.74,
+      "error_rate_pct": 0.0,
+      "name": "devices_list"
+    },
+    {
+      "endpoint": "/api/devices?page=1&size=10",
+      "concurrency": 20,
+      "seconds": 10.01,
+      "requests": 11531,
+      "tps": 1152.0,
+      "avg_ms": 17.29,
+      "p50_ms": 15.58,
+      "p95_ms": 32.38,
+      "p99_ms": 42.45,
+      "max_ms": 88.55,
+      "error_rate_pct": 0.0,
+      "name": "devices_list"
+    },
+    {
+      "endpoint": "/api/devices?page=1&size=10",
+      "concurrency": 50,
+      "seconds": 10.03,
+      "requests": 9947,
+      "tps": 991.8,
+      "avg_ms": 50.08,
+      "p50_ms": 44.27,
+      "p95_ms": 107.91,
+      "p99_ms": 142.56,
+      "max_ms": 233.48,
+      "error_rate_pct": 0.0,
+      "name": "devices_list"
+    },
+    {
+      "endpoint": "/api/ota/versions/latest?sn=device-001&currentVer=0.0.0",
+      "concurrency": 10,
+      "seconds": 10.0,
+      "requests": 12266,
+      "tps": 1226.0,
+      "avg_ms": 8.13,
+      "p50_ms": 7.37,
+      "p95_ms": 14.74,
+      "p99_ms": 19.08,
+      "max_ms": 30.04,
+      "error_rate_pct": 0.0,
+      "name": "ota_latest"
+    },
+    {
+      "endpoint": "/api/ota/versions/latest?sn=device-001&currentVer=0.0.0",
+      "concurrency": 20,
+      "seconds": 10.01,
+      "requests": 9630,
+      "tps": 961.7,
+      "avg_ms": 20.72,
+      "p50_ms": 18.61,
+      "p95_ms": 42.08,
+      "p99_ms": 55.3,
+      "max_ms": 88.01,
+      "error_rate_pct": 0.0,
+      "name": "ota_latest"
+    },
+    {
+      "endpoint": "/api/ota/versions/latest?sn=device-001&currentVer=0.0.0",
+      "concurrency": 50,
+      "seconds": 10.04,
+      "requests": 8515,
+      "tps": 848.5,
+      "avg_ms": 58.54,
+      "p50_ms": 52.85,
+      "p95_ms": 118.49,
+      "p99_ms": 157.8,
+      "max_ms": 250.78,
+      "error_rate_pct": 0.0,
+      "name": "ota_latest"
+    }
+  ]
+}

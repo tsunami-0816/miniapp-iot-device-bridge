@@ -1,0 +1,37 @@
+# miniapp-iot-device-bridge · 第 8 步全量测试配置（qa-automation）
+# 密码不写死：默认取环境变量，未设置时回落到本地 demo compose 默认值（05_代码/.env.example 同源）
+# 取值语法：${ENV_NAME:-default}
+base_url: "http://127.0.0.1:8098"
+ws_url: "ws://127.0.0.1:8098"
+mqtt:
+  host: "127.0.0.1"
+  port: 1883
+mysql:
+  host: "127.0.0.1"
+  port: 3310
+  user: "iot"
+  password: "${MYSQL_PASSWORD:-iot_bridge_pwd}"
+  database: "miniapp_iot"
+redis:
+  host: "127.0.0.1"
+  port: 6381
+  db: 0
+  password: "${REDIS_PASSWORD:-iot_bridge_pwd}"
+rabbitmq:
+  host: "127.0.0.1"
+  amqp_port: 5674
+  mgmt_url: "http://127.0.0.1:15674"
+  user: "${RABBITMQ_USER:-iot}"
+  password: "${RABBITMQ_PASSWORD:-iot_bridge_pwd}"
+  retry_queue: "iot.cmd.retry"
+  dlq: "iot.cmd.dlq"
+auth:
+  # 管理员白名单账号（seed 设备归属 dev001），mock code2session 确定性 openid=mock_openid_38811c92
+  admin_code: "dev001"
+  admin_openid: "mock_openid_38811c92"
+  # 普通用户（无设备、非管理员），用于越权/权限用例
+  user_code: "dev002"
+device:
+  sn: "device-001"
+  other_sn: "device-002"
+  baseline_firmware: "1.58.748"

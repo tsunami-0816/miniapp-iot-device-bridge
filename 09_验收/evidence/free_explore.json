@@ -1,0 +1,176 @@
+{
+  "finishedAt": "2026-12-29 03:35:27",
+  "base": "http://127.0.0.1:5188",
+  "observations": [
+    {
+      "step": "01_index",
+      "url": "http://127.0.0.1:5188/#/pages/index/index",
+      "detail": {
+        "cards": 3,
+        "current": "pages/index/index"
+      },
+      "text_excerpt": "设备 | 账号 mock_o••••1c92 · 共 3 台 | 刷新 | 配网 | device-003 | smart-screen-v1 | 离线 | 信号 | 90 dBm | 电量 | 100% | 固件 | 1.0.0 | 最近上报：— | 查看详情 | device-002 | smart-screen-v1 | 离线 | 信号 | 90 dBm | 电量 | 100% | 固件 | 1.0.0 | 最近上报：— | 查看详情 | device-001 | smart-screen-v1 | 在线 | 信号 | 88 dBm | 电量 | 96% | 固件 | 1.59.749 | 最近上报：2026-12-29 03:34:57 | 查看详"
+    },
+    {
+      "step": "02_index_refresh",
+      "url": "http://127.0.0.1:5188/#/pages/index/index",
+      "detail": {
+        "cards_after_refresh": 3
+      },
+      "text_excerpt": "设备 | 账号 mock_o••••1c92 · 共 3 台 | 刷新 | 配网 | device-003 | smart-screen-v1 | 离线 | 信号 | 90 dBm | 电量 | 100% | 固件 | 1.0.0 | 最近上报：— | 查看详情 | device-002 | smart-screen-v1 | 离线 | 信号 | 90 dBm | 电量 | 100% | 固件 | 1.0.0 | 最近上报：— | 查看详情 | device-001 | smart-screen-v1 | 在线 | 信号 | 88 dBm | 电量 | 96% | 固件 | 1.59.749 | 最近上报：2026-12-29 03:35:07 | 查看详"
+    },
+    {
+      "step": "03_device_detail",
+      "url": "http://127.0.0.1:5188/#/pages/index/index",
+      "detail": {
+        "head": "device-001 | smart-screen-v1 | 在线 | 实时推送：实时已连接 | · seq 5 | 信号强度 | 88 dBm | 电量 | 96% | 固件版本 | 1.59.749 | 当前素材 ID | 10 | 最近上报 | 2026-12-29 03:35:07 | 最近状态 | {\"sn\":\"device-001\",\"signa",
+        "route": "pages/device/index"
+      },
+      "text_excerpt": "device-001 | smart-screen-v1 | 在线 | 实时推送：实时已连接 | · seq 5 | 信号强度 | 88 dBm | 电量 | 96% | 固件版本 | 1.59.749 | 当前素材 ID | 10 | 最近上报 | 2026-12-29 03:35:07 | 最近状态 | {\"sn\":\"device-001\",\"signal\":88,\"battery\":96,\"firmwareVer\":\"1.59.749\"} | 配网 | 素材编辑 | OTA 升级 | 刷新 | 参数下发 | messageId 幂等 · ACK 5s×3 重试 | 亮度 brightness（0–1"
+    },
+    {
+      "step": "04_back_from_device",
+      "url": "http://127.0.0.1:5188/#/pages/index/index",
+      "detail": {
+        "route": "pages/index/index",
+        "stack": [
+          "pages/index/index"
+        ]
+      },
+      "text_excerpt": "设备 | 账号 mock_o••••1c92 · 共 3 台 | 刷新 | 配网 | device-003 | smart-screen-v1 | 离线 | 信号 | 90 dBm | 电量 | 100% | 固件 | 1.0.0 | 最近上报：— | 查看详情 | device-002 | smart-screen-v1 | 离线 | 信号 | 90 dBm | 电量 | 100% | 固件 | 1.0.0 | 最近上报：— | 查看详情 | device-001 | smart-screen-v1 | 在线 | 信号 | 88 dBm | 电量 | 96% | 固件 | 1.59.749 | 最近上报：2026-12-29 03:35:07 | 查看详"
+    },
+    {
+      "step": "05_provision",
+      "url": "http://127.0.0.1:5188/#/pages/index/index",
+      "detail": {
+        "nonce_changed": true,
+        "secret_len": 48
+      },
+      "text_excerpt": "配网进度 | 1 | 连接热点 | 2 | 写入凭证 | 3 | 等待上线 | 4 | 上线成功 | 该设备当前在线 | 100% | 配网成功：设备已上线（online=1）。 | 设备与 WiFi | 设备 SN | WiFi 名称（SSID） | WiFi 密码 | 配网 nonce（每次重试自动更换） | 换一个 | 设备凭证（一次性 secret） | 签发凭证 | b50d82ca5ea01debb4993d7709f0bd94540af1d33abc0ab6 | 签发时间：2026-12-29 03:35:12 · 仅本次显示，离开页面后需重新签发 | 开始配网 | Mock 说明：ESP3"
+    },
+    {
+      "step": "06_back_from_provision",
+      "url": "http://127.0.0.1:5188/#/pages/index/index",
+      "detail": {
+        "route": "pages/index/index"
+      },
+      "text_excerpt": "设备 | 账号 mock_o••••1c92 · 共 3 台 | 刷新 | 配网 | device-003 | smart-screen-v1 | 离线 | 信号 | 90 dBm | 电量 | 100% | 固件 | 1.0.0 | 最近上报：— | 查看详情 | device-002 | smart-screen-v1 | 离线 | 信号 | 90 dBm | 电量 | 100% | 固件 | 1.0.0 | 最近上报：— | 查看详情 | device-001 | smart-screen-v1 | 在线 | 信号 | 88 dBm | 电量 | 96% | 固件 | 1.59.749 | 最近上报：2026-12-29 03:35:07 | 查看详"
+    },
+    {
+      "step": "07_editor_initial",
+      "url": "http://127.0.0.1:5188/#/pages/device/index?sn=device-001",
+      "detail": {
+        "has_choose": true,
+        "assets": 3
+      },
+      "text_excerpt": "目标设备 | device-001 | 查看设备 | 选择图片 | 仅支持 jpg/png，单边 ≤4000px、≤2MB；选图后自动两档压缩（尺寸档 1080px / 质量档 65）。 | 最近素材 | 刷新 | #10 · 1080×810 · 4:3 | 117502B · translate 500ms · 2026-12-29 03:33:07 | #9 · 1080×810 · 4:3 | 117502B · translate 500ms · 2026-12-25 06:43:49 | #8 · 1080×810 · 4:3 | 117502B ·"
+    },
+    {
+      "step": "08_ota_initial",
+      "url": "http://127.0.0.1:5188/#/pages/device/index?sn=device-001",
+      "detail": {
+        "has_update": false,
+        "text": "设备 | 实时：实时已连接 | device-001 | 当前固件版本 | 1.59.749 | 在线 | 版本检查 | 重新检查 | 已是最新版本：1.59.749 （设备当前版本不低于可用版本（或无灰度名额）） | 升级进度 | 当前无可升级版本；若已在 OTA 流程中，进度仍会在下方显示。 | 立即升级 | 升级中按钮禁用（otaRunning）；重复点击不会发第二次请求。 | 历史任务 | 刷新 | 1.59.749(1.58."
+      },
+      "text_excerpt": "设备 | 实时：实时已连接 | device-001 | 当前固件版本 | 1.59.749 | 在线 | 版本检查 | 重新检查 | 已是最新版本：1.59.749 （设备当前版本不低于可用版本（或无灰度名额）） | 升级进度 | 当前无可升级版本；若已在 OTA 流程中，进度仍会在下方显示。 | 立即升级 | 升级中按钮禁用（otaRunning）；重复点击不会发第二次请求。 | 历史任务 | 刷新 | 1.59.749(1.58.748 → 1.59.749) | 升级完成 | 10e3695c… · 4/4 片 · 2026-12-29 03:33:08"
+    },
+    {
+      "step": "09_back_from_ota",
+      "url": "http://127.0.0.1:5188/#/pages/device/index?sn=device-001",
+      "detail": {
+        "route": "pages/device/index"
+      },
+      "text_excerpt": "← 返回设备列表 | device-001 | smart-screen-v1 | 在线 | 实时推送：实时已连接 | · seq 5 | 信号强度 | 88 dBm | 电量 | 96% | 固件版本 | 1.59.749 | 当前素材 ID | 10 | 最近上报 | 2026-12-29 03:35:07 | 最近状态 | 暂无上报 | 配网 | 素材编辑 | OTA 升级 | 刷新 | 参数下发 | messageId 幂等 · ACK 5s×3 重试 | 亮度 brightness（0–100） | 刷新间隔 refreshInterval（10–3600 秒） | 轮播开关 carousel | 下发参数 | 指"
+    },
+    {
+      "step": "10_mine",
+      "url": "http://127.0.0.1:5188/#/pages/mine/index",
+      "detail": {
+        "stats": [
+          "3",
+          "1",
+          "3"
+        ],
+        "logout_modal": true
+      },
+      "text_excerpt": "MQ | 脱敏账号（openid） | mock_o••••1c92 | 3 | 设备总数 | 1 | 当前在线 | 3 | 素材数 | 关于 | 版本号 | v1.0.0 | 接口地址 | http://127.0.0.1:8098 | 设备来源 | ESP32 软件模拟设备（非真机） | 蓝牙 BLE | 仅协议骨架，开发者工具不支持真机蓝牙 | 登录方式 | 本地 mock code2session | 诚实边界：本演示的「设备」为 Python 模拟设备；BLE 仅协议文档与降级骨架；小程序提审与发布不在本轮范围。 | 返回设备列表 | 退出登录"
+    },
+    {
+      "step": "11_mine_to_index",
+      "url": "http://127.0.0.1:5188/#/pages/mine/index",
+      "detail": {
+        "route": "pages/index/index"
+      },
+      "text_excerpt": "设备 | 账号 mock_o••••1c92 · 共 3 台 | 刷新 | 配网 | device-003 | smart-screen-v1 | 离线 | 信号 | 90 dBm | 电量 | 100% | 固件 | 1.0.0 | 最近上报：— | 查看详情 | device-002 | smart-screen-v1 | 离线 | 信号 | 90 dBm | 电量 | 100% | 固件 | 1.0.0 | 最近上报：— | 查看详情 | device-001 | smart-screen-v1 | 在线 | 信号 | 88 dBm | 电量 | 96% | 固件 | 1.59.749 | 最近上报：2026-12-29 03:35:17 | 查看详"
+    },
+    {
+      "step": "12_guard_notice",
+      "url": "http://127.0.0.1:5188/#/pages/index/index?guard=1&from=probe",
+      "detail": {
+        "route": "pages/index/index",
+        "stack": [
+          "pages/index/index"
+        ]
+      },
+      "text_excerpt": "受保护页面需要登录，已拦截回首页：登录失败，请重试 | 设备 | 账号 mock_o••••1c92 · 共 3 台 | 刷新 | 配网 | device-003 | smart-screen-v1 | 离线 | 信号 | 90 dBm | 电量 | 100% | 固件 | 1.0.0 | 最近上报：— | 查看详情 | device-002 | smart-screen-v1 | 离线 | 信号 | 90 dBm | 电量 | 100% | 固件 | 1.0.0 | 最近上报：— | 查看详情 | device-001 | smart-screen-v1 | 在线 | 信号 | 88 dBm | 电量 | 96% | 固件 | 1.59.749 | 最近"
+    },
+    {
+      "step": "13_device_no_sn",
+      "url": "http://127.0.0.1:5188/#/pages/device/index",
+      "detail": {
+        "route": "pages/device/index",
+        "stack": [
+          "pages/device/index"
+        ]
+      },
+      "text_excerpt": "← 返回设备列表 | 加载失败 | 缺少设备 SN 参数 | 重试"
+    },
+    {
+      "step": "14_ota_no_sn",
+      "url": "http://127.0.0.1:5188/#/pkg-media/ota/index",
+      "detail": {
+        "route": "pkg-media/ota/index",
+        "stack": [
+          "pkg-media/ota/index"
+        ]
+      },
+      "text_excerpt": "← 返回设备列表 | 设备 | 实时：实时已连接 | device-001 | 当前固件版本 | 1.59.749 | 在线 | 版本检查 | 重新检查 | 已是最新版本：1.59.749 （设备当前版本不低于可用版本（或无灰度名额）） | 升级进度 | 当前无可升级版本；若已在 OTA 流程中，进度仍会在下方显示。 | 立即升级 | 升级中按钮禁用（otaRunning）；重复点击不会发第二次请求。 | 历史任务 | 刷新 | 1.59.749(1.58.748 → 1.59.749) | 升级完成 | 10e3695c… · 4/4 片 · 2026-12-29 03:33:08"
+    },
+    {
+      "step": "15_editor_no_sn",
+      "url": "http://127.0.0.1:5188/#/pkg-media/editor/index",
+      "detail": {
+        "route": "pkg-media/editor/index",
+        "stack": [
+          "pkg-media/editor/index"
+        ]
+      },
+      "text_excerpt": "← 返回设备列表 | 目标设备 | device-001 | 查看设备 | 选择图片 | 仅支持 jpg/png，单边 ≤4000px、≤2MB；选图后自动两档压缩（尺寸档 1080px / 质量档 65）。 | 最近素材 | 刷新 | #10 · 1080×810 · 4:3 | 117502B · translate 500ms · 2026-12-29 03:33:07 | #9 · 1080×810 · 4:3 | 117502B · translate 500ms · 2026-12-25 06:43:49 | #8 · 1080×810 · 4:3 | "
+    },
+    {
+      "step": "17_bad_token_mine",
+      "url": "http://127.0.0.1:5188/#/pages/mine/index",
+      "detail": {
+        "route": "pages/mine/index",
+        "stack": [
+          "pages/mine/index"
+        ]
+      },
+      "text_excerpt": "无法加载账号信息 | token 无效或已过期 | 重试 | MQ | 脱敏账号（openid） | mock_o••••1c92 | 0 | 设备总数 | 0 | 当前在线 | 0 | 素材数 | 关于 | 版本号 | v1.0.0 | 接口地址 | http://127.0.0.1:8098 | 设备来源 | ESP32 软件模拟设备（非真机） | 蓝牙 BLE | 仅协议骨架，开发者工具不支持真机蓝牙 | 登录方式 | 本地 mock code2session | 诚实边界：本演示的「设备」为 Python 模拟设备；BLE 仅协议文档与降级骨架；小程序提审与发布不在本轮范围。 | 返回设备列表 | 退出登"
+    },
+    {
+      "step": "18_recover_index",
+      "url": "http://127.0.0.1:5188/#/pages/index/index",
+      "detail": {
+        "cards": 3
+      },
+      "text_excerpt": "设备 | 账号 mock_o••••1c92 · 共 3 台 | 刷新 | 配网 | device-003 | smart-screen-v1 | 离线 | 信号 | 90 dBm | 电量 | 100% | 固件 | 1.0.0 | 最近上报：— | 查看详情 | device-002 | smart-screen-v1 | 离线 | 信号 | 90 dBm | 电量 | 100% | 固件 | 1.0.0 | 最近上报：— | 查看详情 | device-001 | smart-screen-v1 | 在线 | 信号 | 88 dBm | 电量 | 96% | 固件 | 1.59.749 | 最近上报：2026-12-29 03:35:17 | 查看详"
+    }
+  ],
+  "runtimeErrors": [],
+  "consoleErrors": [
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+  ],
+  "pageErrors": []
+}

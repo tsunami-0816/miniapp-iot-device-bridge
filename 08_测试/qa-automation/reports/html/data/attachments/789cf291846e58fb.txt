@@ -1,0 +1,1 @@
+INFO     qa.http:request_util.py:47 GET http://127.0.0.1:8098/api/devices/device-001/snapshot -> HTTP 403 code=1003 6.6ms

@@ -1,0 +1,11 @@
+.mine-account { display: flex; align-items: center; gap: 24rpx; }
+.mine-avatar {
+  width: 96rpx; height: 96rpx; border-radius: 24rpx; background: #0f766e; color: #ffffff;
+  display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 32rpx; letter-spacing: 1rpx;
+}
+.mine-openid-label { margin-bottom: 6rpx; }
+.mine-openid { font-size: 34rpx; font-weight: 700; color: #111827; word-break: break-all; }
+.mine-stats { display: flex; gap: 16rpx; }
+.mine-stat { flex: 1; text-align: center; padding: 26rpx 12rpx; margin-bottom: 24rpx; }
+.mine-stat__num { font-size: 48rpx; font-weight: 700; color: #0f766e; line-height: 1.2; }
+.mine-stat__k { font-size: 24rpx; color: #6b7280; margin-top: 6rpx; }

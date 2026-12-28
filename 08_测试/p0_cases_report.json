@@ -1,0 +1,55 @@
+{
+  "total": 8,
+  "passed": 8,
+  "failed": 0,
+  "cases": [
+    {
+      "id": "P0-001",
+      "name": "登录成功：dev001 返回 token 与确定性 mock_openid（auth/login 正向）",
+      "passed": true,
+      "elapsed_ms": 2
+    },
+    {
+      "id": "P0-002",
+      "name": "健康检查：/api/health 白名单可达且 db/redis/mqtt/rabbitmq 全部 UP",
+      "passed": true,
+      "elapsed_ms": 27
+    },
+    {
+      "id": "P0-003",
+      "name": "未授权：无效 Bearer token 访问设备列表 → HTTP 401 / 业务码 1002",
+      "passed": true,
+      "elapsed_ms": 15
+    },
+    {
+      "id": "P0-004",
+      "name": "设备列表正向：管理员 dev001 看到 seed 设备 device-001/002/003 且字段齐全",
+      "passed": true,
+      "elapsed_ms": 19
+    },
+    {
+      "id": "P0-005",
+      "name": "设备详情正向：业务字段 sn/model/firmwareVer/online/currentAssetId/stateSeq 与契约一致",
+      "passed": true,
+      "elapsed_ms": 6
+    },
+    {
+      "id": "P0-006",
+      "name": "设备快照正向：返回 seq/serverSeq/state/stateTime（WS 断线补漏依据）",
+      "passed": true,
+      "elapsed_ms": 25
+    },
+    {
+      "id": "P0-007",
+      "name": "OTA latest 正向：当前版本 0.0.1 存在可升级版本（update=true 且带 sha256/chunkSize/chunkTotal）",
+      "passed": true,
+      "elapsed_ms": 4
+    },
+    {
+      "id": "P0-008",
+      "name": "OTA 创建任务业务失败：离线设备 device-001 创建任务 → HTTP 200 / 业务码 2001",
+      "passed": true,
+      "elapsed_ms": 27
+    }
+  ]
+}

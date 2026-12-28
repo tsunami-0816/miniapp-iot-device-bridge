@@ -1,0 +1,3 @@
+.crop-canvas { width: 100%; }
+.crop-canvas__node { display: block; width: 640rpx; height: 640rpx; margin: 0 auto; border-radius: 16rpx; background: #0b1220; }
+.crop-canvas__hint { text-align: center; font-size: 22rpx; color: #6b7280; margin-top: 8rpx; }

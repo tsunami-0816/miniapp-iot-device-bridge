@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "设备配网",
+  "usingComponents": {
+    "progress-bar": "../../components/progress-bar/index"
+  }
+}

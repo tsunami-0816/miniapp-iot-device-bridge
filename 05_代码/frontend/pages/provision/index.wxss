@@ -1,0 +1,12 @@
+.steps { display: flex; gap: 8rpx; }
+.step { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 8rpx; text-align: center; }
+.step__no {
+  width: 48rpx; height: 48rpx; border-radius: 50%; background: #e5e7eb; color: #6b7280;
+  display: flex; align-items: center; justify-content: center; font-size: 24rpx; font-weight: 700;
+}
+.step__label { font-size: 22rpx; color: #6b7280; }
+.step--done .step__no { background: #0f766e; color: #ffffff; }
+.step--done .step__label { color: #0f766e; }
+.step--active .step__no { background: #ccfbf1; color: #0f766e; border: 2rpx solid #0f766e; }
+.step--active .step__label { color: #111827; font-weight: 600; }
+.secret { background: #f0fdfa; border: 1rpx dashed #0f766e; border-radius: 12rpx; padding: 16rpx 18rpx; word-break: break-all; font-size: 26rpx; color: #134e4a; }

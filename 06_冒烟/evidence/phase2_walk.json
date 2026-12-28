@@ -1,0 +1,93 @@
+{
+  "all_ok": true,
+  "passed": 10,
+  "total": 10,
+  "results": [
+    {
+      "name": "P1 未登录 GET /api/devices → 401/1002",
+      "ok": true,
+      "detail": {
+        "status": 401,
+        "code": 1002
+      }
+    },
+    {
+      "name": "P2 管理员 dev001 设备列表 total=3",
+      "ok": true,
+      "detail": {
+        "status": 200,
+        "total": 3
+      }
+    },
+    {
+      "name": "P3 普通用户 dev002 设备列表 total=0（按 openid 隔离）",
+      "ok": true,
+      "detail": {
+        "status": 200,
+        "total": 0
+      }
+    },
+    {
+      "name": "P4 dev002 看他人设备 → 403/1003",
+      "ok": true,
+      "detail": {
+        "status": 403,
+        "code": 1003,
+        "msg": "无权访问该设备"
+      }
+    },
+    {
+      "name": "P5 dev002 向他人设备下发参数 → 禁止（403/1003/1004）",
+      "ok": true,
+      "detail": {
+        "status": 403,
+        "code": 1003,
+        "msg": "无权访问该设备"
+      }
+    },
+    {
+      "name": "P6 dev002 上传固件版本 → 403/1003 仅管理员",
+      "ok": true,
+      "detail": {
+        "status": 403,
+        "code": 1003,
+        "msg": "仅管理员可上传固件版本"
+      }
+    },
+    {
+      "name": "S2-a 我的页：脱敏 openid + 统计",
+      "ok": true,
+      "detail": {
+        "openid": "mock_o••••1c92",
+        "stats": [
+          "3",
+          "1",
+          "9"
+        ]
+      }
+    },
+    {
+      "name": "S2-b 点退出登录 → 弹确认框",
+      "ok": true,
+      "detail": {
+        "modal": "退出登录|将清除本机登录态（token/openid），下次进入需重新登录。|取消|退出"
+      }
+    },
+    {
+      "name": "S2-c 退出后 reLaunch 首页并自动重新登录（设备列表恢复）",
+      "ok": true,
+      "detail": {
+        "cards": 3,
+        "has_device_001": true
+      }
+    },
+    {
+      "name": "S2-d 重新登录后我的页 openid 恢复显示",
+      "ok": true,
+      "detail": {
+        "openid": "mock_o••••1c92"
+      }
+    }
+  ],
+  "console_or_page_errors": []
+}

@@ -1,0 +1,17 @@
+# step2 技术架构设计输入卡（step1 产出时生成，step2 开工前校验）
+step: "2"
+project: miniapp-iot-device-bridge
+updated_at: "2026-12-25"
+sources:
+  - 01_项目基线说明书.md
+  - 00_原始项目描述.md
+baseline_ref: 01_项目基线说明书.md
+hardware_limit: 本机单实例（RTX 2050 4GB / 16GB 内存）；MySQL 8 用共用容器 05_-mysql-1（宿主机 3310，database=miniapp_iot）；Redis 7.2 用共用容器 05_-redis-1（宿主机 6379，db index=9）；RabbitMQ 3.13（5673/15673）与 Mosquitto 2.0（1883）为本项目专属容器；后端 1 个容器 mem_limit 1g；模拟设备 ≤3 台；单机不拆微服务、不上 K8s
+ports:
+  backend: 8098
+  rabbitmq: 5673
+  rabbitmq_management: 15673
+  mqtt: 1883
+  mysql: 3310
+  redis: 6379
+note: 无 Web 前端（小程序走微信开发者工具，不走 Vite 端口），故不登记 frontend 端口

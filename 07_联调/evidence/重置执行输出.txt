@@ -1,0 +1,26 @@
+﻿== reset_test_data 2026-12-26 20:30:47 ==
+[1/6] 快照: db_snapshot_before_reset.sql (105683 bytes)
+[2/6] 重置前行数: device_log=0, state_event=0, cmd_log=0, device_credential=0, ota_task=0, ota_version=3, asset_anim=2, asset=2, device=3
+[3/6] 已清空 9 张业务表
+[4/6] 已回放 init.sql（建表 + 3 台设备种子）
+      已回放 seed/01_ota_version.sql
+      已回放 seed/02_asset.sql
+      已回放 seed/03_asset_anim.sql
+[5/6] device-001 已复位 firmware_ver=1.58.748, current_asset_id=9, online=0
+[6/6] Redis DBSIZE: 116 -> 0
+重置后行数: device_log=0, state_event=0, cmd_log=0, device_credential=0, ota_task=0, ota_version=3, asset_anim=2, asset=2, device=3
+device 行:
+1	device-001	smart-screen-v1	1.58.748	9	0	90	100	mock_openid_38811c92
+2	device-002	smart-screen-v1	1.0.0	NULL	0	90	100	mock_openid_38811c92
+3	device-003	smart-screen-v1	1.0.0	NULL	0	90	100	mock_openid_38811c92
+ota_version 行:
+7	1.58.748	active	NULL	firmware/1.58.748.bin
+8	1.59.749	active	NULL	firmware/1.59.749.bin
+9	1.60.750	active	["device-003"]	firmware/1.60.750.bin
+asset 行:
+8	mock_openid_38811c92	assets/b630f0fc228243c09c723bd7256ed0cd.jpg	assets/b630f0fc228243c09c723bd7256ed0cd_thumb.jpg	1080	810	active
+9	mock_openid_38811c92	assets/5ffc9268a1994214b1dcc683043b1062.jpg	assets/5ffc9268a1994214b1dcc683043b1062_thumb.jpg	1080	810	active
+asset_anim 行:
+8	8	translate	500
+9	9	translate	500
+RESET_OK

@@ -1,0 +1,1358 @@
+{
+  "returncode": 1,
+  "design_language": "default",
+  "allow_rules": [],
+  "data": {
+    "url": "http://127.0.0.1:5188",
+    "at": "2026-12-25T02:59:12.022Z",
+    "allow": [],
+    "viewports": [
+      {
+        "width": 1440,
+        "height": 900,
+        "load": "load",
+        "screens": 2,
+        "filled": [
+          0.26,
+          0.23
+        ],
+        "motion": {
+          "elements": 0,
+          "css": 0,
+          "transitions": 0,
+          "scripted": 0,
+          "videos": 0,
+          "playingVideos": 0
+        },
+        "metrics": {
+          "viewport": {
+            "w": 1440,
+            "h": 900
+          },
+          "page": {
+            "height": 940,
+            "screens": 1,
+            "words": 59,
+            "img": 0,
+            "video": 0,
+            "canvas": 0,
+            "svg": 0,
+            "sections": 0,
+            "horizontalOverflow": 0,
+            "overflowCulprits": [],
+            "uiFragments": 0,
+            "uiAbuse": false,
+            "realPictures": 0,
+            "videoCount": 0,
+            "uiPictures": 0,
+            "pictureSamples": [],
+            "blendText": 0,
+            "sideScrollers": 0,
+            "brokenImages": [],
+            "emoji": [],
+            "videosNoPoster": 0
+          },
+          "hero": {
+            "text": "设备",
+            "words": 1,
+            "chars": 2,
+            "lines": 1,
+            "size": 23,
+            "vw": 1.6,
+            "font": "-apple-system",
+            "weight": 700,
+            "tracking": 0.02,
+            "leading": 1.5,
+            "top": 104,
+            "tag": "div",
+            "kind": "heading",
+            "align": "left",
+            "position": "left"
+          },
+          "h1": null,
+          "headings": [],
+          "headingSummary": {
+            "count": 0,
+            "maxLines": 0,
+            "over2Lines": 0,
+            "statements": 0,
+            "centered": 0,
+            "medianWords": null,
+            "mixedFontHeadings": 0
+          },
+          "type": {
+            "families": [
+              {
+                "family": "-apple-system",
+                "share": 0.74,
+                "mono": false
+              },
+              {
+                "family": "PingFang SC",
+                "share": 0.15,
+                "mono": false
+              },
+              {
+                "family": "ui-monospace",
+                "share": 0.1,
+                "mono": false
+              },
+              {
+                "family": "Arial",
+                "share": 0.01,
+                "mono": false
+              }
+            ],
+            "familyCount": 4,
+            "sizes": [
+              11,
+              12,
+              13,
+              15,
+              17,
+              23
+            ],
+            "sizeCount": 6,
+            "notLoaded": [],
+            "body": null,
+            "measureChars": null,
+            "max": {
+              "size": 22.9,
+              "vw": 1.6,
+              "font": "-apple-system",
+              "text": "设备"
+            },
+            "monoShare": 0.1,
+            "monoProseShare": 0.1,
+            "monoFamilies": [
+              "ui-monospace"
+            ],
+            "monoSamples": [
+              "device-003",
+              "device-002",
+              "device-001"
+            ],
+            "microLabels": 0,
+            "microLabelShare": 0,
+            "microSamples": [],
+            "upperShare": 0,
+            "centerShare": 0.17,
+            "smallText": 7
+          },
+          "eyebrows": [],
+          "numbered": [],
+          "color": {
+            "bodyBg": "#0b1220",
+            "bodyBgHsl": {
+              "h": 220,
+              "s": 0.49,
+              "l": 0.08
+            },
+            "dark": true,
+            "sectionBgs": [],
+            "textColors": [
+              {
+                "color": "#9ca3af",
+                "share": 0.36
+              },
+              {
+                "color": "#111827",
+                "share": 0.25
+              },
+              {
+                "color": "#94a3b8",
+                "share": 0.15
+              },
+              {
+                "color": "#6b7280",
+                "share": 0.15
+              },
+              {
+                "color": "#0f766e",
+                "share": 0.05
+              }
+            ],
+            "button": null,
+            "lowContrast": [
+              {
+                "text": "账号 mock_o••••1c92 · 共 3 台",
+                "ratio": 2.3,
+                "need": 4.5,
+                "size": 12.5,
+                "fg": "#9ca3af",
+                "bg": "#f4f5f7"
+              },
+              {
+                "text": "已加载全部 3 台设备",
+                "ratio": 2.3,
+                "need": 4.5,
+                "size": 12.5,
+                "fg": "#9ca3af",
+                "bg": "#f4f5f7"
+              },
+              {
+                "text": "最近刷新：2026-12-25 10:59:12",
+                "ratio": 2.3,
+                "need": 4.5,
+                "size": 12.5,
+                "fg": "#9ca3af",
+                "bg": "#f4f5f7"
+              },
+              {
+                "text": "最近上报：—",
+                "ratio": 2.5,
+                "need": 4.5,
+                "size": 12.5,
+                "fg": "#9ca3af",
+                "bg": "#ffffff"
+              },
+              {
+                "text": "最近上报：—",
+                "ratio": 2.5,
+                "need": 4.5,
+                "size": 12.5,
+                "fg": "#9ca3af",
+                "bg": "#ffffff"
+              },
+              {
+                "text": "最近上报：2026-12-25 10:59:04",
+                "ratio": 2.5,
+                "need": 4.5,
+                "size": 12.5,
+                "fg": "#9ca3af",
+                "bg": "#ffffff"
+              }
+            ]
+          },
+          "buttons": {
+            "count": 3,
+            "inHero": 3,
+            "radius": 6,
+            "height": 33,
+            "withShadow": 0,
+            "withGradient": 0,
+            "mono": 0,
+            "upper": 0,
+            "heroLabels": [
+              "查看详情",
+              "查看详情",
+              "查看详情"
+            ]
+          },
+          "surfaces": {
+            "shadowStatic": 1,
+            "shadowOverlay": 0,
+            "shadowSamples": [
+              "div#mp-shell → rgba(0, 0, 0, 0.55) 0px 18px 50px 0px, rgba(148, 163, 184, 0.25) 0px 0px 0px 1px"
+            ],
+            "gradients": 0,
+            "scrims": 0,
+            "gradientSamples": [],
+            "gradientText": 0,
+            "hairlines": 7,
+            "hairlineSamples": [
+              "div.device-card.mp-view 361px",
+              "div.device-card__metrics.mp-view 327px",
+              "div.device-card.mp-view 361px",
+              "div.device-card__metrics.mp-view 327px",
+              "div.device-card.device-card--online 361px"
+            ],
+            "outlinedBoxes": 0,
+            "dashed": 0,
+            "blurred": 0,
+            "roundedBoxes": 4,
+            "boxRadius": 10,
+            "squareMedia": 0,
+            "roundedMedia": 0,
+            "mediaRadius": 0,
+            "textShadow": 0,
+            "cardRows": []
+          },
+          "heroMedia": [],
+          "nav": null,
+          "fontsLoaded": []
+        },
+        "layout": {
+          "viewport": {
+            "w": 1440,
+            "h": 900
+          },
+          "pageH": 940,
+          "margins": {
+            "left": 525,
+            "right": 525
+          },
+          "sections": [],
+          "gaps": [],
+          "h1s": [],
+          "edgeText": [],
+          "edges": [],
+          "leftBlocks": 0,
+          "bodySize": 12,
+          "stage": false,
+          "explains": false,
+          "slivers": [],
+          "voidShare": 0.29,
+          "voidBox": {
+            "x": 0,
+            "y": 120,
+            "w": 480,
+            "h": 780
+          }
+        },
+        "app": {
+          "viewport": {
+            "w": 1440,
+            "h": 900
+          },
+          "dark": true,
+          "ground": "#0b1220",
+          "sidebar": null,
+          "topbar": null,
+          "canvas": {
+            "left": 525,
+            "right": 467
+          },
+          "hero": {
+            "text": "设备",
+            "words": 1,
+            "chars": 2,
+            "lines": 1,
+            "size": 23,
+            "vw": 1.6,
+            "font": "-apple-system",
+            "weight": 700,
+            "tracking": 0.02,
+            "leading": 1.5,
+            "top": 104,
+            "tag": "div",
+            "kind": "heading",
+            "align": "left",
+            "position": "left"
+          },
+          "charts": 0,
+          "layout": {
+            "panels": 1,
+            "firstScreen": 1,
+            "ragged": [],
+            "voids": []
+          },
+          "tiles": 0,
+          "panels": {
+            "count": 4,
+            "radii": [
+              [
+                10,
+                3
+              ],
+              [
+                30,
+                1
+              ]
+            ],
+            "heavyBorders": 0,
+            "borderSamples": [],
+            "heavyShadows": 1,
+            "softShadows": 1,
+            "shadowSamples": [
+              "rgba(0, 0, 0, 0.55) 0px 18px 50px 0px"
+            ],
+            "glass": 0
+          },
+          "chips": {
+            "count": 0,
+            "hues": 0,
+            "samples": []
+          },
+          "numbers": {
+            "cells": 0,
+            "leftAligned": 0,
+            "figures": 6,
+            "tabularShare": 0,
+            "kpiMax": 14.56
+          },
+          "rows": null,
+          "chartHues": 0,
+          "placeholders": [],
+          "type": {
+            "under13": 0.72,
+            "tiny": 0,
+            "tinySamples": [],
+            "sizes": [
+              11,
+              12,
+              13,
+              15,
+              17,
+              23
+            ]
+          },
+          "title": null,
+          "colourShare": 0.014
+        },
+        "consoleErrors": []
+      },
+      {
+        "width": 768,
+        "height": 1024,
+        "load": "load",
+        "screens": 2,
+        "filled": [
+          0.44,
+          0.4
+        ],
+        "motion": {
+          "elements": 0,
+          "css": 0,
+          "transitions": 0,
+          "scripted": 0,
+          "videos": 0,
+          "playingVideos": 0
+        },
+        "metrics": {
+          "viewport": {
+            "w": 768,
+            "h": 1024
+          },
+          "page": {
+            "height": 1064,
+            "screens": 1,
+            "words": 59,
+            "img": 0,
+            "video": 0,
+            "canvas": 0,
+            "svg": 0,
+            "sections": 0,
+            "horizontalOverflow": 0,
+            "overflowCulprits": [],
+            "uiFragments": 0,
+            "uiAbuse": false,
+            "realPictures": 0,
+            "videoCount": 0,
+            "uiPictures": 0,
+            "pictureSamples": [],
+            "blendText": 0,
+            "sideScrollers": 0,
+            "brokenImages": [],
+            "emoji": [],
+            "videosNoPoster": 0
+          },
+          "hero": {
+            "text": "设备",
+            "words": 1,
+            "chars": 2,
+            "lines": 1,
+            "size": 23,
+            "vw": 3,
+            "font": "-apple-system",
+            "weight": 700,
+            "tracking": 0.02,
+            "leading": 1.5,
+            "top": 104,
+            "tag": "div",
+            "kind": "heading",
+            "align": "left",
+            "position": "left"
+          },
+          "h1": null,
+          "headings": [],
+          "headingSummary": {
+            "count": 0,
+            "maxLines": 0,
+            "over2Lines": 0,
+            "statements": 0,
+            "centered": 0,
+            "medianWords": null,
+            "mixedFontHeadings": 0
+          },
+          "type": {
+            "families": [
+              {
+                "family": "-apple-system",
+                "share": 0.74,
+                "mono": false
+              },
+              {
+                "family": "PingFang SC",
+                "share": 0.15,
+                "mono": false
+              },
+              {
+                "family": "ui-monospace",
+                "share": 0.1,
+                "mono": false
+              },
+              {
+                "family": "Arial",
+                "share": 0.01,
+                "mono": false
+              }
+            ],
+            "familyCount": 4,
+            "sizes": [
+              11,
+              12,
+              13,
+              15,
+              17,
+              23
+            ],
+            "sizeCount": 6,
+            "notLoaded": [],
+            "body": null,
+            "measureChars": null,
+            "max": {
+              "size": 22.9,
+              "vw": 3,
+              "font": "-apple-system",
+              "text": "设备"
+            },
+            "monoShare": 0.1,
+            "monoProseShare": 0.1,
+            "monoFamilies": [
+              "ui-monospace"
+            ],
+            "monoSamples": [
+              "device-003",
+              "device-002",
+              "device-001"
+            ],
+            "microLabels": 0,
+            "microLabelShare": 0,
+            "microSamples": [],
+            "upperShare": 0,
+            "centerShare": 0.17,
+            "smallText": 7
+          },
+          "eyebrows": [],
+          "numbered": [],
+          "color": {
+            "bodyBg": "#0b1220",
+            "bodyBgHsl": {
+              "h": 220,
+              "s": 0.49,
+              "l": 0.08
+            },
+            "dark": true,
+            "sectionBgs": [
+              {
+                "color": "#f4f5f7",
+                "top": 42,
+                "hsl": {
+                  "h": 220,
+                  "s": 0.16,
+                  "l": 0.96
+                }
+              }
+            ],
+            "textColors": [
+              {
+                "color": "#9ca3af",
+                "share": 0.36
+              },
+              {
+                "color": "#111827",
+                "share": 0.25
+              },
+              {
+                "color": "#94a3b8",
+                "share": 0.15
+              },
+              {
+                "color": "#6b7280",
+                "share": 0.15
+              },
+              {
+                "color": "#0f766e",
+                "share": 0.05
+              }
+            ],
+            "button": null,
+            "lowContrast": [
+              {
+                "text": "账号 mock_o••••1c92 · 共 3 台",
+                "ratio": 2.3,
+                "need": 4.5,
+                "size": 12.5,
+                "fg": "#9ca3af",
+                "bg": "#f4f5f7"
+              },
+              {
+                "text": "已加载全部 3 台设备",
+                "ratio": 2.3,
+                "need": 4.5,
+                "size": 12.5,
+                "fg": "#9ca3af",
+                "bg": "#f4f5f7"
+              },
+              {
+                "text": "最近刷新：2026-12-25 10:59:16",
+                "ratio": 2.3,
+                "need": 4.5,
+                "size": 12.5,
+                "fg": "#9ca3af",
+                "bg": "#f4f5f7"
+              },
+              {
+                "text": "最近上报：—",
+                "ratio": 2.5,
+                "need": 4.5,
+                "size": 12.5,
+                "fg": "#9ca3af",
+                "bg": "#ffffff"
+              },
+              {
+                "text": "最近上报：—",
+                "ratio": 2.5,
+                "need": 4.5,
+                "size": 12.5,
+                "fg": "#9ca3af",
+                "bg": "#ffffff"
+              },
+              {
+                "text": "最近上报：2026-12-25 10:59:14",
+                "ratio": 2.5,
+                "need": 4.5,
+                "size": 12.5,
+                "fg": "#9ca3af",
+                "bg": "#ffffff"
+              }
+            ]
+          },
+          "buttons": {
+            "count": 3,
+            "inHero": 3,
+            "radius": 6,
+            "height": 33,
+            "withShadow": 0,
+            "withGradient": 0,
+            "mono": 0,
+            "upper": 0,
+            "heroLabels": [
+              "查看详情",
+              "查看详情",
+              "查看详情"
+            ]
+          },
+          "surfaces": {
+            "shadowStatic": 1,
+            "shadowOverlay": 0,
+            "shadowSamples": [
+              "div#mp-shell → rgba(0, 0, 0, 0.55) 0px 18px 50px 0px, rgba(148, 163, 184, 0.25) 0px 0px 0px 1px"
+            ],
+            "gradients": 0,
+            "scrims": 0,
+            "gradientSamples": [],
+            "gradientText": 0,
+            "hairlines": 7,
+            "hairlineSamples": [
+              "div.device-card.mp-view 361px",
+              "div.device-card__metrics.mp-view 327px",
+              "div.device-card.mp-view 361px",
+              "div.device-card__metrics.mp-view 327px",
+              "div.device-card.device-card--online 361px"
+            ],
+            "outlinedBoxes": 0,
+            "dashed": 0,
+            "blurred": 0,
+            "roundedBoxes": 4,
+            "boxRadius": 10,
+            "squareMedia": 0,
+            "roundedMedia": 0,
+            "mediaRadius": 0,
+            "textShadow": 0,
+            "cardRows": []
+          },
+          "heroMedia": [],
+          "nav": null,
+          "fontsLoaded": []
+        },
+        "layout": {
+          "viewport": {
+            "w": 768,
+            "h": 1024
+          },
+          "pageH": 1064,
+          "margins": {
+            "left": 189,
+            "right": 189
+          },
+          "sections": [],
+          "gaps": [],
+          "h1s": [],
+          "edgeText": [],
+          "edges": [],
+          "leftBlocks": 0,
+          "bodySize": 12,
+          "stage": false,
+          "explains": false,
+          "slivers": [],
+          "voidShare": 0,
+          "voidBox": null
+        },
+        "app": {
+          "viewport": {
+            "w": 768,
+            "h": 1024
+          },
+          "dark": true,
+          "ground": "#0b1220",
+          "sidebar": null,
+          "topbar": null,
+          "canvas": {
+            "left": 189,
+            "right": 131
+          },
+          "hero": {
+            "text": "设备",
+            "words": 1,
+            "chars": 2,
+            "lines": 1,
+            "size": 23,
+            "vw": 3,
+            "font": "-apple-system",
+            "weight": 700,
+            "tracking": 0.02,
+            "leading": 1.5,
+            "top": 104,
+            "tag": "div",
+            "kind": "heading",
+            "align": "left",
+            "position": "left"
+          },
+          "charts": 0,
+          "layout": {
+            "panels": 1,
+            "firstScreen": 1,
+            "ragged": [],
+            "voids": []
+          },
+          "tiles": 0,
+          "panels": {
+            "count": 4,
+            "radii": [
+              [
+                10,
+                3
+              ],
+              [
+                30,
+                1
+              ]
+            ],
+            "heavyBorders": 0,
+            "borderSamples": [],
+            "heavyShadows": 1,
+            "softShadows": 1,
+            "shadowSamples": [
+              "rgba(0, 0, 0, 0.55) 0px 18px 50px 0px"
+            ],
+            "glass": 0
+          },
+          "chips": {
+            "count": 0,
+            "hues": 0,
+            "samples": []
+          },
+          "numbers": {
+            "cells": 0,
+            "leftAligned": 0,
+            "figures": 6,
+            "tabularShare": 0,
+            "kpiMax": 14.56
+          },
+          "rows": null,
+          "chartHues": 0,
+          "placeholders": [],
+          "type": {
+            "under13": 0.72,
+            "tiny": 0,
+            "tinySamples": [],
+            "sizes": [
+              11,
+              12,
+              13,
+              15,
+              17,
+              23
+            ]
+          },
+          "title": null,
+          "colourShare": 0.027
+        },
+        "consoleErrors": []
+      },
+      {
+        "width": 390,
+        "height": 844,
+        "load": "load",
+        "screens": 2,
+        "filled": [
+          1,
+          0.99
+        ],
+        "motion": {
+          "elements": 0,
+          "css": 0,
+          "transitions": 0,
+          "scripted": 0,
+          "videos": 0,
+          "playingVideos": 0
+        },
+        "metrics": {
+          "viewport": {
+            "w": 390,
+            "h": 844
+          },
+          "page": {
+            "height": 926,
+            "screens": 1.1,
+            "words": 59,
+            "img": 0,
+            "video": 0,
+            "canvas": 0,
+            "svg": 0,
+            "sections": 0,
+            "horizontalOverflow": 0,
+            "overflowCulprits": [],
+            "uiFragments": 0,
+            "uiAbuse": false,
+            "realPictures": 0,
+            "videoCount": 0,
+            "uiPictures": 0,
+            "pictureSamples": [],
+            "blendText": 0,
+            "sideScrollers": 0,
+            "brokenImages": [],
+            "emoji": [],
+            "videosNoPoster": 0
+          },
+          "hero": {
+            "text": "设备",
+            "words": 1,
+            "chars": 2,
+            "lines": 1,
+            "size": 23,
+            "vw": 5.9,
+            "font": "-apple-system",
+            "weight": 700,
+            "tracking": 0.02,
+            "leading": 1.5,
+            "top": 120,
+            "tag": "div",
+            "kind": "heading",
+            "align": "left",
+            "position": "left"
+          },
+          "h1": null,
+          "headings": [
+            {
+              "text": "设备",
+              "words": 1,
+              "chars": 2,
+              "lines": 1,
+              "size": 22.9,
+              "vw": 5.9,
+              "font": "-apple-system",
+              "weight": 700,
+              "tracking": 0.023,
+              "leading": 1.5,
+              "upper": false,
+              "italic": false,
+              "mono": false,
+              "align": "left",
+              "position": "left",
+              "widthRatio": 0.45,
+              "top": 120,
+              "tag": "div",
+              "kind": "heading"
+            }
+          ],
+          "headingSummary": {
+            "count": 1,
+            "maxLines": 1,
+            "over2Lines": 0,
+            "statements": 0,
+            "centered": 0,
+            "medianWords": null,
+            "mixedFontHeadings": 0
+          },
+          "type": {
+            "families": [
+              {
+                "family": "-apple-system",
+                "share": 0.74,
+                "mono": false
+              },
+              {
+                "family": "PingFang SC",
+                "share": 0.15,
+                "mono": false
+              },
+              {
+                "family": "ui-monospace",
+                "share": 0.1,
+                "mono": false
+              },
+              {
+                "family": "Arial",
+                "share": 0.01,
+                "mono": false
+              }
+            ],
+            "familyCount": 4,
+            "sizes": [
+              11,
+              12,
+              13,
+              15,
+              17,
+              23
+            ],
+            "sizeCount": 6,
+            "notLoaded": [],
+            "body": null,
+            "measureChars": null,
+            "max": {
+              "size": 22.9,
+              "vw": 5.9,
+              "font": "-apple-system",
+              "text": "设备"
+            },
+            "monoShare": 0.1,
+            "monoProseShare": 0.1,
+            "monoFamilies": [
+              "ui-monospace"
+            ],
+            "monoSamples": [
+              "device-003",
+              "device-002",
+              "device-001"
+            ],
+            "microLabels": 0,
+            "microLabelShare": 0,
+            "microSamples": [],
+            "upperShare": 0,
+            "centerShare": 0.17,
+            "smallText": 7
+          },
+          "eyebrows": [],
+          "numbered": [],
+          "color": {
+            "bodyBg": "#0b1220",
+            "bodyBgHsl": {
+              "h": 220,
+              "s": 0.49,
+              "l": 0.08
+            },
+            "dark": true,
+            "sectionBgs": [
+              {
+                "color": "#f4f5f7",
+                "top": 58,
+                "hsl": {
+                  "h": 220,
+                  "s": 0.16,
+                  "l": 0.96
+                }
+              }
+            ],
+            "textColors": [
+              {
+                "color": "#9ca3af",
+                "share": 0.36
+              },
+              {
+                "color": "#111827",
+                "share": 0.25
+              },
+              {
+                "color": "#94a3b8",
+                "share": 0.15
+              },
+              {
+                "color": "#6b7280",
+                "share": 0.15
+              },
+              {
+                "color": "#0f766e",
+                "share": 0.05
+              }
+            ],
+            "button": null,
+            "lowContrast": [
+              {
+                "text": "账号 mock_o••••1c92 · 共 3 台",
+                "ratio": 2.3,
+                "need": 4.5,
+                "size": 12.5,
+                "fg": "#9ca3af",
+                "bg": "#f4f5f7"
+              },
+              {
+                "text": "已加载全部 3 台设备",
+                "ratio": 2.3,
+                "need": 4.5,
+                "size": 12.5,
+                "fg": "#9ca3af",
+                "bg": "#f4f5f7"
+              },
+              {
+                "text": "最近刷新：2026-12-25 10:59:19",
+                "ratio": 2.3,
+                "need": 4.5,
+                "size": 12.5,
+                "fg": "#9ca3af",
+                "bg": "#f4f5f7"
+              },
+              {
+                "text": "最近上报：—",
+                "ratio": 2.5,
+                "need": 4.5,
+                "size": 12.5,
+                "fg": "#9ca3af",
+                "bg": "#ffffff"
+              },
+              {
+                "text": "最近上报：—",
+                "ratio": 2.5,
+                "need": 4.5,
+                "size": 12.5,
+                "fg": "#9ca3af",
+                "bg": "#ffffff"
+              },
+              {
+                "text": "最近上报：2026-12-25 10:59:14",
+                "ratio": 2.5,
+                "need": 4.5,
+                "size": 12.5,
+                "fg": "#9ca3af",
+                "bg": "#ffffff"
+              }
+            ]
+          },
+          "buttons": {
+            "count": 3,
+            "inHero": 3,
+            "radius": 6,
+            "height": 33,
+            "withShadow": 0,
+            "withGradient": 0,
+            "mono": 0,
+            "upper": 0,
+            "heroLabels": [
+              "查看详情",
+              "查看详情",
+              "查看详情"
+            ]
+          },
+          "surfaces": {
+            "shadowStatic": 1,
+            "shadowOverlay": 0,
+            "shadowSamples": [
+              "div#mp-shell → rgba(0, 0, 0, 0.55) 0px 18px 50px 0px, rgba(148, 163, 184, 0.25) 0px 0px 0px 1px"
+            ],
+            "gradients": 0,
+            "scrims": 0,
+            "gradientSamples": [],
+            "gradientText": 0,
+            "hairlines": 7,
+            "hairlineSamples": [
+              "div.device-card.mp-view 361px",
+              "div.device-card__metrics.mp-view 327px",
+              "div.device-card.mp-view 361px",
+              "div.device-card__metrics.mp-view 327px",
+              "div.device-card.device-card--online 361px"
+            ],
+            "outlinedBoxes": 0,
+            "dashed": 0,
+            "blurred": 0,
+            "roundedBoxes": 4,
+            "boxRadius": 10,
+            "squareMedia": 0,
+            "roundedMedia": 0,
+            "mediaRadius": 0,
+            "textShadow": 0,
+            "cardRows": []
+          },
+          "heroMedia": [],
+          "nav": null,
+          "fontsLoaded": []
+        },
+        "layout": {
+          "viewport": {
+            "w": 390,
+            "h": 844
+          },
+          "pageH": 926,
+          "margins": {
+            "left": 15,
+            "right": 15
+          },
+          "sections": [
+            {
+              "sel": "div#mp-body",
+              "tag": "div",
+              "top": 110,
+              "height": 738,
+              "words": 51,
+              "media": 0,
+              "middle": 0,
+              "heading": {
+                "text": "设备",
+                "size": 23,
+                "tag": "div"
+              },
+              "left": 15,
+              "right": 15,
+              "textLeft": 15,
+              "textRight": 28,
+              "fullBleed": false,
+              "footer": false,
+              "hero": true,
+              "continues": false,
+              "pinned": false
+            },
+            {
+              "sel": "div#mp-layer",
+              "tag": "div",
+              "top": 58,
+              "height": 844,
+              "words": 0,
+              "media": 0,
+              "middle": 0,
+              "heading": null,
+              "left": null,
+              "right": null,
+              "textLeft": null,
+              "textRight": null,
+              "fullBleed": false,
+              "footer": true,
+              "hero": true,
+              "continues": false,
+              "pinned": false
+            }
+          ],
+          "gaps": [],
+          "h1s": [],
+          "edgeText": [
+            {
+              "text": "原生小程序源码 · 自研 H5 预览运行时（仅本地走查用，不等于微信真机/开发者工具编译结果）",
+              "side": "left",
+              "px": 0
+            },
+            {
+              "text": "账号 mock_o••••1c92 · 共 3 台",
+              "side": "left",
+              "px": 15
+            }
+          ],
+          "edges": [],
+          "leftBlocks": 0,
+          "bodySize": 12,
+          "stage": false,
+          "explains": false,
+          "slivers": [],
+          "voidShare": 0,
+          "voidBox": null
+        },
+        "app": {
+          "viewport": {
+            "w": 390,
+            "h": 844
+          },
+          "dark": true,
+          "ground": "#0b1220",
+          "sidebar": null,
+          "topbar": null,
+          "canvas": {
+            "left": 0,
+            "right": 0
+          },
+          "hero": {
+            "text": "设备",
+            "words": 1,
+            "chars": 2,
+            "lines": 1,
+            "size": 23,
+            "vw": 5.9,
+            "font": "-apple-system",
+            "weight": 700,
+            "tracking": 0.02,
+            "leading": 1.5,
+            "top": 120,
+            "tag": "div",
+            "kind": "heading",
+            "align": "left",
+            "position": "left"
+          },
+          "charts": 0,
+          "layout": {
+            "panels": 3,
+            "firstScreen": 3,
+            "ragged": [],
+            "voids": []
+          },
+          "tiles": 0,
+          "panels": {
+            "count": 3,
+            "radii": [
+              [
+                10,
+                3
+              ]
+            ],
+            "heavyBorders": 0,
+            "borderSamples": [],
+            "heavyShadows": 0,
+            "softShadows": 0,
+            "shadowSamples": [],
+            "glass": 0
+          },
+          "chips": {
+            "count": 0,
+            "hues": 0,
+            "samples": []
+          },
+          "numbers": {
+            "cells": 0,
+            "leftAligned": 0,
+            "figures": 6,
+            "tabularShare": 0,
+            "kpiMax": 14.56
+          },
+          "rows": null,
+          "chartHues": 0,
+          "placeholders": [],
+          "type": {
+            "under13": 0.72,
+            "tiny": 0,
+            "tinySamples": [],
+            "sizes": [
+              11,
+              12,
+              13,
+              15,
+              17,
+              23
+            ]
+          },
+          "title": null,
+          "colourShare": 0.064
+        },
+        "consoleErrors": []
+      }
+    ],
+    "findings": [
+      {
+        "level": "FAIL",
+        "id": "contrast",
+        "width": 1440,
+        "message": "Unreadable text: \"账号 mock_o••••1c92 · 共 3 台\" 2.3:1 (#9ca3af on #f4f5f7); \"已加载全部 3 台设备\" 2.3:1 (#9ca3af on #f4f5f7); \"最近刷新：2026-12-25 10:59:12\" 2.3:1 (#9ca3af on #f4f5f7); \"最近上报：—\" 2.5:1 (#9ca3af on #ffffff)",
+        "fix": "Raise contrast to at least 4.5:1 for text, 3:1 for large display.",
+        "alsoAt": [
+          768,
+          390
+        ]
+      },
+      {
+        "level": "WARN",
+        "id": "font-count",
+        "width": 1440,
+        "message": "3 typefaces in use (-apple-system, PingFang SC, ui-monospace).",
+        "fix": "Two at most.",
+        "alsoAt": [
+          768,
+          390
+        ]
+      },
+      {
+        "level": "WARN",
+        "id": "hero-void",
+        "width": 1440,
+        "message": "29% of the first screen is one empty block (480×780px at 0,120).",
+        "fix": "Place the void on purpose or fill it: move the picture, the film or one fact into it, grow the headline to meet it, or shrink the screen to its content. A void reads as placed only when something closes it on the far side and it is the screen's one rest."
+      },
+      {
+        "level": "FAIL",
+        "id": "heavy-shadow",
+        "width": 1440,
+        "message": "1 panel shadow(s) heavy enough to read as floating: rgba(0, 0, 0, 0.55) 0px 18px 50px 0px",
+        "fix": "Panels sit on the ground: separate them with a fill one step from the ground or a quiet 1px border. A shadow, if any, is under 8% black with a small blur. Real overlays (menus, dialogs, popovers) may float.",
+        "alsoAt": [
+          768
+        ]
+      },
+      {
+        "level": "WARN",
+        "id": "tabular",
+        "width": 1440,
+        "message": "Only 0% of the figures use tabular numerals.",
+        "fix": "Set font-variant-numeric: tabular-nums on tables, KPIs and anything that updates, so digits keep their width.",
+        "alsoAt": [
+          768,
+          390
+        ]
+      },
+      {
+        "level": "WARN",
+        "id": "tiny-text",
+        "width": 1440,
+        "message": "72% of the text is under 13px.",
+        "fix": "Data and labels read at 13–14px; keep 11–12px for sublines and axis ticks.",
+        "alsoAt": [
+          768,
+          390
+        ]
+      },
+      {
+        "level": "FAIL",
+        "id": "no-title",
+        "width": 1440,
+        "message": "The screen has no h1.",
+        "fix": "Name the screen in an h1 at the top of the canvas (18–28px): \"Overview\", \"Payouts\", the project's name.",
+        "alsoAt": [
+          768,
+          390
+        ]
+      },
+      {
+        "level": "FAIL",
+        "id": "edge-text",
+        "width": 390,
+        "message": "1 text block(s) sit within 12px of the screen edge: \"原生小程序源码 · 自研 H5 预览运行时（仅本地走查用，不\" (0px from the left)",
+        "fix": "Keep text inside the page margin (16–20px). Only display type deliberately bled past the edge may touch it."
+      }
+    ],
+    "images": [
+      {
+        "viewport": "desktop",
+        "width": 1440,
+        "fold": "D:\\lg\\project\\工作流测试\\.taste-skill\\inspect\\desktop-fold.jpg",
+        "pages": [
+          "D:\\lg\\project\\工作流测试\\.taste-skill\\inspect\\desktop-page-01.jpg"
+        ],
+        "film": []
+      },
+      {
+        "viewport": "tablet",
+        "width": 768,
+        "fold": "D:\\lg\\project\\工作流测试\\.taste-skill\\inspect\\tablet-fold.jpg",
+        "pages": [
+          "D:\\lg\\project\\工作流测试\\.taste-skill\\inspect\\tablet-page-01.jpg"
+        ],
+        "film": []
+      },
+      {
+        "viewport": "mobile",
+        "width": 390,
+        "fold": "D:\\lg\\project\\工作流测试\\.taste-skill\\inspect\\mobile-fold.jpg",
+        "pages": [
+          "D:\\lg\\project\\工作流测试\\.taste-skill\\inspect\\mobile-page-01.jpg"
+        ],
+        "film": []
+      }
+    ]
+  },
+  "stderr": ""
+}

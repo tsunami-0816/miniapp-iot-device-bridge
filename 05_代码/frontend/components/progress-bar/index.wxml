@@ -1,0 +1,9 @@
+<view class="progress-bar progress-bar--{{ status || 'active' }}">
+  <view class="progress-bar__track">
+    <view class="progress-bar__fill progress-bar__fill--{{ status || 'active' }}" style="width: {{ percent < 0 ? 0 : (percent > 100 ? 100 : percent) }}%"></view>
+  </view>
+  <view class="progress-bar__meta">
+    <text class="progress-bar__label">{{ label || (status === 'failed' || status === 'rollback' ? '升级失败' : (status === 'success' ? '已完成' : '进行中')) }}</text>
+    <text class="progress-bar__pct">{{ percent < 0 ? 0 : (percent > 100 ? 100 : percent) }}%</text>
+  </view>
+</view>

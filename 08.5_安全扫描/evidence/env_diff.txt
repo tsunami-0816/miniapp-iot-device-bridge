@@ -1,0 +1,31 @@
+﻿declared=26 referenced=25
+--- 代码/配置引用但 .env.example 未声明（漏）---
+  (无)
+--- .env.example 声明但未发现引用（多）---
+  NO_PROXY
+--- 全部引用清单 ---
+  ADMIN_OPENIDS: 05_代码\backend\src\main\resources\application.yml
+  APP_PORT: 05_代码\backend\src\main\resources\application.yml
+  AUTH_MOCK_LOGIN: 05_代码\backend\src\main\resources\application.yml
+  DATA_DIR: 05_代码\backend\src\main\resources\application.yml
+  E2E_BASE: 05_代码\simulator\e2e_bridge.py, 05_代码\simulator\health_check.py
+  E2E_SKIP_BROKER_RESTART: 05_代码\simulator\e2e_bridge.py
+  E2E_WS: 05_代码\simulator\e2e_bridge.py
+  JMETER_BAT: 08_测试\qa-automation\jmeter\run_jmeter.py
+  MQTT_HOST: 05_代码\backend\src\main\resources\application.yml
+  MQTT_PORT: 05_代码\backend\src\main\resources\application.yml
+  MYSQL_DB: 05_代码\backend\src\main\resources\application.yml
+  MYSQL_HOST: 05_代码\backend\src\main\resources\application.yml
+  MYSQL_PASSWORD: 05_代码\backend\src\main\resources\application.yml, 05_代码\docker-compose.yml
+  MYSQL_PORT: 05_代码\backend\src\main\resources\application.yml
+  MYSQL_ROOT_PASSWORD: 05_代码\docker-compose.yml
+  MYSQL_USER: 05_代码\backend\src\main\resources\application.yml, 05_代码\docker-compose.yml
+  RABBITMQ_HOST: 05_代码\backend\src\main\resources\application.yml
+  RABBITMQ_PASSWORD: 05_代码\backend\src\main\resources\application.yml, 05_代码\docker-compose.yml
+  RABBITMQ_PORT: 05_代码\backend\src\main\resources\application.yml
+  RABBITMQ_USER: 05_代码\backend\src\main\resources\application.yml, 05_代码\docker-compose.yml
+  REDIS_DB: 05_代码\backend\src\main\resources\application.yml
+  REDIS_HOST: 05_代码\backend\src\main\resources\application.yml
+  REDIS_PASSWORD: 05_代码\backend\src\main\resources\application.yml, 05_代码\docker-compose.yml
+  REDIS_PORT: 05_代码\backend\src\main\resources\application.yml
+  SPRING_PROFILES_ACTIVE: 05_代码\backend\src\main\resources\application.yml, 05_代码\docker-compose.yml

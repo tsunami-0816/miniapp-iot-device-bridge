@@ -1,0 +1,3 @@
+INFO     qa.http:request_util.py:47 POST http://127.0.0.1:8098/api/ota/versions -> HTTP 200 code=0 44.8ms
+INFO     qa.http:request_util.py:47 GET http://127.0.0.1:8098/api/ota/versions/latest -> HTTP 200 code=0 6.8ms
+INFO     qa.http:request_util.py:47 GET http://127.0.0.1:8098/api/ota/versions/latest -> HTTP 200 code=0 4.9ms

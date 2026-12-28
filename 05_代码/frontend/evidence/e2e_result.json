@@ -1,0 +1,142 @@
+{
+ "ok": true,
+ "base": "http://127.0.0.1:5188",
+ "finishedAt": "2026-12-28 19:45:28",
+ "steps": [
+  {
+   "name": "01 首页设备列表（公开页·已登录）",
+   "ok": true,
+   "seconds": 2.56,
+   "detail": {
+    "cards": 3
+   }
+  },
+  {
+   "name": "02 我的页（受保护页·已登录，openid 脱敏+统计）",
+   "ok": true,
+   "seconds": 1.6,
+   "detail": {
+    "stats": [
+     "3",
+     "1",
+     "2"
+    ]
+   }
+  },
+  {
+   "name": "03 路由守卫：公开页·未登录失败→错误态+重新登录",
+   "ok": true,
+   "seconds": 1.43,
+   "detail": {
+    "text": "设备|刷新|配网|加载失败|网络异常，请检查服务是否启动|重新登录|重试"
+   }
+  },
+  {
+   "name": "04 路由守卫：受保护页·未登录失败→reLaunch 首页带守卫提示",
+   "ok": true,
+   "seconds": 1.44,
+   "detail": {
+    "stack": [
+     "pages/index/index"
+    ]
+   }
+  },
+  {
+   "name": "05 设备详情：WS 实时连接+在线徽标+指标",
+   "ok": true,
+   "seconds": 1.49,
+   "detail": {
+    "badge": "在线"
+   }
+  },
+  {
+   "name": "06 参数越界前端拦截（亮度 150）",
+   "ok": true,
+   "seconds": 0.66,
+   "detail": {
+    "fieldError": "亮度需为 0–100 的整数（越界会被后端拒绝 1001）"
+   }
+  },
+  {
+   "name": "07 参数下发成功链路（WS cmd_result acked + 指令日志）",
+   "ok": true,
+   "seconds": 1.05,
+   "detail": {
+    "logs": 1
+   }
+  },
+  {
+   "name": "08 素材编辑：选图+两档压缩+canvas 预览",
+   "ok": true,
+   "seconds": 2.01,
+   "detail": {
+    "px": [
+     163,
+     163,
+     139
+    ]
+   }
+  },
+  {
+   "name": "09 素材导出：4:3→1080×810 且 ≤200KB",
+   "ok": true,
+   "seconds": 1.0,
+   "detail": {
+    "w": 1080,
+    "h": 810,
+    "sizeBytes": 117502,
+    "attempts": 2,
+    "quality": "0.6"
+   }
+  },
+  {
+   "name": "10 动画预览：translate 200–2000ms",
+   "ok": true,
+   "seconds": 0.91,
+   "detail": {
+    "anim": "translate"
+   }
+  },
+  {
+   "name": "11 保存并下发：multipart 上传+deploy+ACK",
+   "ok": true,
+   "seconds": 2.14,
+   "detail": {
+    "assetRows": 3
+   }
+  },
+  {
+   "name": "12 OTA 页：版本检查发现 1.59.749",
+   "ok": true,
+   "seconds": 0.8,
+   "detail": {
+    "target": "1.59.749"
+   }
+  },
+  {
+   "name": "13 OTA 成功链路：立即升级→升级完成→固件 1.59.749",
+   "ok": true,
+   "seconds": 0.95,
+   "detail": {
+    "firmware": "1.59.749"
+   }
+  },
+  {
+   "name": "14 OTA 回滚分支展示：CHECKSUM_MISMATCH+重试按钮",
+   "ok": true,
+   "seconds": 2.01,
+   "detail": {
+    "rollback": "CHECKSUM_MISMATCH"
+   }
+  },
+  {
+   "name": "15 运行时零错误/零 console error",
+   "ok": true,
+   "seconds": 0.04,
+   "detail": {
+    "runtimeErrors": 0
+   }
+  }
+ ],
+ "consoleErrors": []
+}

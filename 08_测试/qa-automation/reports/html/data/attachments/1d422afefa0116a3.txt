@@ -1,0 +1,2 @@
+INFO     qa.http:request_util.py:47 GET http://127.0.0.1:8098/api/devices/device-001/logs -> HTTP 200 code=0 8.3ms
+INFO     qa.http:request_util.py:47 GET http://127.0.0.1:8098/api/devices/device-001/logs -> HTTP 200 code=0 8.3ms

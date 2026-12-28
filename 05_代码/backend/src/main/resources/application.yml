@@ -1,0 +1,87 @@
+server:
+  port: ${APP_PORT:8098}
+  servlet:
+    encoding:
+      charset: UTF-8
+      force: true
+
+spring:
+  application:
+    name: miniapp-iot-device-bridge
+  profiles:
+    active: ${SPRING_PROFILES_ACTIVE:demo}
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://${MYSQL_HOST:127.0.0.1}:${MYSQL_PORT:3310}/${MYSQL_DB:miniapp_iot}?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&useSSL=false&allowPublicKeyRetrieval=true
+    username: ${MYSQL_USER:iot}
+    password: ${MYSQL_PASSWORD:iot_bridge_pwd}
+    hikari:
+      maximum-pool-size: 8
+      connection-timeout: 5000
+  data:
+    redis:
+      host: ${REDIS_HOST:127.0.0.1}
+      port: ${REDIS_PORT:6381}
+      database: ${REDIS_DB:0}
+      password: ${REDIS_PASSWORD:iot_bridge_pwd}
+      timeout: 3s
+  rabbitmq:
+    host: ${RABBITMQ_HOST:127.0.0.1}
+    port: ${RABBITMQ_PORT:5674}
+    username: ${RABBITMQ_USER:iot}
+    password: ${RABBITMQ_PASSWORD:iot_bridge_pwd}
+    listener:
+      simple:
+        acknowledge-mode: auto
+        retry:
+          enabled: false
+  servlet:
+    multipart:
+      max-file-size: 25MB
+      max-request-size: 30MB
+
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true
+  global-config:
+    banner: false
+    db-config:
+      id-type: auto
+
+app:
+  mqtt:
+    broker: tcp://${MQTT_HOST:127.0.0.1}:${MQTT_PORT:1883}
+    client-id: iot-bridge-api
+  auth:
+    mock-login: ${AUTH_MOCK_LOGIN:true}
+    token-ttl-days: 7
+    # I-04 返工：管理员 openid 白名单（逗号分隔）；演示默认只给 seed 归属账号 dev001（mock_openid_38811c92）
+    admin-openids: ${ADMIN_OPENIDS:mock_openid_38811c92}
+  data-dir: ${DATA_DIR:./data}
+  ports:
+    mqtt-topic-prefix: iot/dev
+  rabbit:
+    cmd-retry: iot.cmd.retry
+    cmd-dlq: iot.cmd.dlq
+    retry-ttl-ms: 30000
+    retry-max: 3
+
+logging:
+  level:
+    root: INFO
+    com.iot.devicebridge: INFO
+
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,metrics,info
+  endpoint:
+    health:
+      show-details: always

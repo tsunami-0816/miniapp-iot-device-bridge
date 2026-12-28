@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "素材编辑",
+  "usingComponents": {
+    "crop-canvas": "../../components/crop-canvas/index"
+  }
+}

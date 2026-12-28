@@ -1,0 +1,393 @@
+{
+  "openapi_paths": 18,
+  "openapi_ops": 23,
+  "versions": {
+    "success": "1.35.725",
+    "reordered": "1.36.726",
+    "checksum_bad": "1.37.727",
+    "gray": "1.38.728"
+  },
+  "tasks": {
+    "success": "74ac5a92-141a-4767-91fb-7515cdbab008",
+    "reordered": "ea29a141-5e39-4461-b683-733b7ee86f83",
+    "rollback": "942e8575-bc70-4e9a-8e71-b57d5636998e"
+  },
+  "total": 62,
+  "passed": 62,
+  "failed": 0,
+  "elapsed": 63.2,
+  "steps": [
+    {
+      "name": "L1.1 登录成功返回 token/openid",
+      "ok": true,
+      "detail": "mock_openid_38811c92",
+      "elapsed": 0.03
+    },
+    {
+      "name": "L1.2 空 code 返回 1001",
+      "ok": true,
+      "detail": "code 不能为空且长度不超过 128",
+      "elapsed": 0.06
+    },
+    {
+      "name": "L1.3 未登录 401/1002",
+      "ok": true,
+      "detail": "1002",
+      "elapsed": 0.07
+    },
+    {
+      "name": "L1.4 设备列表=3 台 seed",
+      "ok": true,
+      "detail": "3",
+      "elapsed": 0.08
+    },
+    {
+      "name": "L1.5 越权访问他人设备 403/1003",
+      "ok": true,
+      "detail": "1003",
+      "elapsed": 0.11
+    },
+    {
+      "name": "L1.6 不存在设备 404/1004",
+      "ok": true,
+      "detail": "1004",
+      "elapsed": 0.14
+    },
+    {
+      "name": "L1.7 OpenAPI 接口操作数=23",
+      "ok": true,
+      "detail": "paths=18 ops=23",
+      "elapsed": 0.15
+    },
+    {
+      "name": "L2.1 凭证签发返回一次性 secret",
+      "ok": true,
+      "detail": "{'credentialId': 28, 'deviceId': 'device-001', 'algorithm': 'HMAC-SHA256', 'signRule': 'X-Sign = HMAC-SHA256(key, X-Device-Id + X-Timestamp + X-Nonce)，key = SHA-256_HEX(secret)', 'issuedAt': '2026-12-26T20:23:45.5726407', 'expireAt': None}",
+      "elapsed": 0.18
+    },
+    {
+      "name": "L2.2 设备上线 online=true",
+      "ok": true,
+      "detail": "seq=122",
+      "elapsed": 0.2
+    },
+    {
+      "name": "L2.3 配网错误签名 2002",
+      "ok": true,
+      "detail": "2002",
+      "elapsed": 0.21
+    },
+    {
+      "name": "L2.4 配网正确签名通过（PENDING）",
+      "ok": true,
+      "detail": "{'sn': 'device-001', 'state': 'PENDING', 'expireSeconds': 30, 'expireAt': 1798287855638, 'mqttSent': True}",
+      "elapsed": 0.24
+    },
+    {
+      "name": "L2.5 nonce 重放被拒 2002",
+      "ok": true,
+      "detail": "(0, 2002, 'nonce 已使用，疑似重放请求，已拒绝')",
+      "elapsed": 0.3
+    },
+    {
+      "name": "L2.6 设备列表 online 过滤 total 按过滤后重算",
+      "ok": true,
+      "detail": "all=3 online=1 onlineTotal=1 onlineItems=1 offlineTotal=2",
+      "elapsed": 0.36
+    },
+    {
+      "name": "L3.1 WS 连接成功并收到 state 快照",
+      "ok": true,
+      "detail": "devices=3",
+      "elapsed": 0.45
+    },
+    {
+      "name": "L3.2 快照 seq 与 serverSeq 可读",
+      "ok": true,
+      "detail": "(124, 124)",
+      "elapsed": 0.47
+    },
+    {
+      "name": "L4.1 参数越界 brightness=200 → 400/1001",
+      "ok": true,
+      "detail": "brightness 需为 0-100 的整数",
+      "elapsed": 0.47
+    },
+    {
+      "name": "L4.2 参数越界 refreshInterval=3 → 1001",
+      "ok": true,
+      "detail": "refreshInterval 需为 10-3600 的整数（秒）",
+      "elapsed": 0.48
+    },
+    {
+      "name": "L4.2b 指令通道直发 ota/asset 被拒 → 400/1001（走专用业务接口）",
+      "ok": true,
+      "detail": "asset/ota 指令请走专用业务接口（POST /api/assets/{id}/deploy 或 POST /api/ota/tasks）",
+      "elapsed": 0.51
+    },
+    {
+      "name": "L4.3 参数下发成功 pending",
+      "ok": true,
+      "detail": "pending",
+      "elapsed": 0.56
+    },
+    {
+      "name": "L4.4 设备 ACK 后状态 acked",
+      "ok": true,
+      "detail": "2026-12-26T20:23:46",
+      "elapsed": 0.86
+    },
+    {
+      "name": "L4.5 同 messageId 幂等返回原记录",
+      "ok": true,
+      "detail": "True",
+      "elapsed": 0.87
+    },
+    {
+      "name": "L4.6 设备指令记录分页可查",
+      "ok": true,
+      "detail": "44",
+      "elapsed": 0.89
+    },
+    {
+      "name": "L4.7 离线设备下发 → 200/2001",
+      "ok": true,
+      "detail": "2001",
+      "elapsed": 0.91
+    },
+    {
+      "name": "L4.8 WS 收到 cmd_result + state 推送",
+      "ok": true,
+      "detail": "cmd_result=True state=True",
+      "elapsed": 0.91
+    },
+    {
+      "name": "L4.9 设备日志有事件流水",
+      "ok": true,
+      "detail": "352",
+      "elapsed": 0.94
+    },
+    {
+      "name": "L5.1 上传 png 成功并生成缩略图",
+      "ok": true,
+      "detail": "{'id': 23, 'imageUrl': '/files/assets/99770703cdbc49d9b8a0a5261632cf48.png', 'thumbUrl': '/files/assets/99770703cdbc49d9b8a0a5261632cf48_thumb.jpg', 'width': 1280, 'height': 720, 'sizeBytes': 4370, 'ratio': '16:9', 'status': 'active', 'anim': {'type': 'fade', 'durationMs': 600, 'params': None}, 'createdAt': '2026-12-26T20:23:46.8710345'}",
+      "elapsed": 1.48
+    },
+    {
+      "name": "L5.2 返回 imageUrl/thumbUrl",
+      "ok": true,
+      "detail": "/files/assets/99770703cdbc49d9b8a0a5261632cf48.png",
+      "elapsed": 1.48
+    },
+    {
+      "name": "L5.3 静态图片 HTTP 可下载",
+      "ok": true,
+      "detail": "(200, 200)",
+      "elapsed": 1.49
+    },
+    {
+      "name": "L5.4 超过 2MB → 400/4001",
+      "ok": true,
+      "detail": "4001",
+      "elapsed": 1.52
+    },
+    {
+      "name": "L5.5 非图片类型 → 4001",
+      "ok": true,
+      "detail": "4001",
+      "elapsed": 1.56
+    },
+    {
+      "name": "L5.6 素材列表包含新素材",
+      "ok": true,
+      "detail": "11",
+      "elapsed": 1.59
+    },
+    {
+      "name": "L5.7 素材详情含 anim",
+      "ok": true,
+      "detail": "{'type': 'fade', 'durationMs': 600, 'params': None}",
+      "elapsed": 1.62
+    },
+    {
+      "name": "L5.8 素材下发成功（pending，设备尚未 ACK）",
+      "ok": true,
+      "detail": "pending",
+      "elapsed": 1.65
+    },
+    {
+      "name": "L5.9a 下发后未 ACK：currentAssetId 不变（不提前改）",
+      "ok": true,
+      "detail": "None",
+      "elapsed": 2.69
+    },
+    {
+      "name": "L5.9b 设备 ACK 后 currentAssetId 更新为新素材",
+      "ok": true,
+      "detail": "('acked', 23, 1)",
+      "elapsed": 3.03
+    },
+    {
+      "name": "L5.9c 设备 ACK(ok=false) 后 currentAssetId 保持旧素材",
+      "ok": true,
+      "detail": "('failed', 23)",
+      "elapsed": 3.98
+    },
+    {
+      "name": "L5.10 删除素材 200",
+      "ok": true,
+      "detail": "0",
+      "elapsed": 4.05
+    },
+    {
+      "name": "L5.11 软删后详情 404",
+      "ok": true,
+      "detail": "1004",
+      "elapsed": 4.05
+    },
+    {
+      "name": "L6.1 非法版本号 1001",
+      "ok": true,
+      "detail": "1001",
+      "elapsed": 4.09
+    },
+    {
+      "name": "L6.1b 非管理员上传固件 → 403/1003",
+      "ok": true,
+      "detail": "(403, 1003, '仅管理员可上传固件版本')",
+      "elapsed": 4.13
+    },
+    {
+      "name": "L6.2 上传固件 1.35.725 成功",
+      "ok": true,
+      "detail": "8",
+      "elapsed": 4.18
+    },
+    {
+      "name": "L6.3 重复版本号 409/1005",
+      "ok": true,
+      "detail": "1005",
+      "elapsed": 4.21
+    },
+    {
+      "name": "L6.4 版本列表可查",
+      "ok": true,
+      "detail": "23",
+      "elapsed": 4.25
+    },
+    {
+      "name": "L6.5 latest 返回可升级版本",
+      "ok": true,
+      "detail": "1.35.725",
+      "elapsed": 4.3
+    },
+    {
+      "name": "L6.6 创建 OTA 任务 pending",
+      "ok": true,
+      "detail": "74ac5a92-141a-4767-91fb-7515cdbab008",
+      "elapsed": 4.34
+    },
+    {
+      "name": "L6.7 同设备并发建任务被防重锁拦截 409/1005",
+      "ok": true,
+      "detail": "(409, 1005)",
+      "elapsed": 4.35
+    },
+    {
+      "name": "L6.8 [drop_once] OTA 重发后 success 且 8/8",
+      "ok": true,
+      "detail": "('success', 8)",
+      "elapsed": 7.91
+    },
+    {
+      "name": "L6.9 设备 firmwareVer 升级为 1.35.725",
+      "ok": true,
+      "detail": "1.35.725",
+      "elapsed": 7.95
+    },
+    {
+      "name": "L6.10 上传固件 1.36.726",
+      "ok": true,
+      "detail": "6",
+      "elapsed": 8.01
+    },
+    {
+      "name": "L6.11 [out_of_order] expected 回退续发后 success",
+      "ok": true,
+      "detail": "('success', None)",
+      "elapsed": 8.7
+    },
+    {
+      "name": "L6.12 设备 firmwareVer=1.36.726",
+      "ok": true,
+      "detail": "1.36.726",
+      "elapsed": 8.73
+    },
+    {
+      "name": "L6.13 [bad_checksum] 校验失败 → rollback + CHECKSUM_MISMATCH",
+      "ok": true,
+      "detail": "('rollback', 'CHECKSUM_MISMATCH')",
+      "elapsed": 9.18
+    },
+    {
+      "name": "L6.14 回滚后旧固件保留 1.36.726",
+      "ok": true,
+      "detail": "1.36.726",
+      "elapsed": 9.2
+    },
+    {
+      "name": "L6.15 任务列表可查",
+      "ok": true,
+      "detail": "26",
+      "elapsed": 9.22
+    },
+    {
+      "name": "L6.16 灰度版本上传（仅 device-003）",
+      "ok": true,
+      "detail": "['device-003']",
+      "elapsed": 9.31
+    },
+    {
+      "name": "L6.17 device-001 不在灰度名单 → 不推 1.38.728",
+      "ok": true,
+      "detail": "1.37.727",
+      "elapsed": 9.32
+    },
+    {
+      "name": "L6.18 device-003 在灰度名单 → 推 1.38.728",
+      "ok": true,
+      "detail": "1.38.728",
+      "elapsed": 9.33
+    },
+    {
+      "name": "L6.19 broker 重启后 MQTT 自动重连并重订阅（上行 state 继续入库）",
+      "ok": true,
+      "detail": "docker_rc=0 seq 128→129 round=1",
+      "elapsed": 10.96
+    },
+    {
+      "name": "L7.0 设备刚停但仍在线（心跳顶满 TTL）→ 指令进入 pending 而非 2001",
+      "ok": true,
+      "detail": "(200, 0)",
+      "elapsed": 12.31
+    },
+    {
+      "name": "L7.1 ACK 丢失：5s×4 → timeout（retry=3）",
+      "ok": true,
+      "detail": "('timeout', 3)",
+      "elapsed": 32.6
+    },
+    {
+      "name": "L7.2 RabbitMQ 延迟队列 30s 后转 failed",
+      "ok": true,
+      "detail": "failed",
+      "elapsed": 63.24
+    },
+    {
+      "name": "L8.1 配网 30s 未上线 → 服务端 PROVISION_TIMEOUT(WARN,2003)；窗内重复提交复用会话不重发",
+      "ok": true,
+      "detail": "reuse=True log={'id': 426, 'deviceId': 2, 'level': 'WARN', 'event': 'PROVISION_TIMEOUT', 'detail': 'code=2003 30s 内未收到 up/online', 'createdAt': '2026-12-26T20:24:15.864'}",
+      "elapsed": 63.24
+    }
+  ]
+}

@@ -1,0 +1,105 @@
+{
+  "project": "miniapp-iot-device-bridge",
+  "step": "8",
+  "generated_at": "2026-12-27 06:33",
+  "note": "P0 核心接口回归（JSON-only，供 scripts/p0_regression_test.py 独立回归）。与 pytest @pytest.mark.p0 的对应：本文件覆盖 L2 里 HTTP/JSON 可表达的 8 条（登录/健康检查/未授权/设备列表/设备详情/设备快照/OTA latest 可升级/离线创建任务 2001）；其余 P0（multipart 上传 4 条 + L4 端到端 WS 推送/同 messageId 幂等/素材 ACK 时序/OTA 200 片 4 条）依赖 multipart、MQTT/WS/SimDevice，由 pytest 分层用例覆盖（见 08_测试/全量测试用例清单.md 的 P0 标记与 08_测试/测试报告.md）。",
+  "auth": {
+    "admin": {
+      "url": "http://127.0.0.1:8098/api/auth/login",
+      "body": {"code": "dev001"},
+      "token_path": "data.token"
+    },
+    "user": {
+      "url": "http://127.0.0.1:8098/api/auth/login",
+      "body": {"code": "dev002"},
+      "token_path": "data.token"
+    }
+  },
+  "cases": [
+    {
+      "id": "P0-001",
+      "name": "登录成功：dev001 返回 token 与确定性 mock_openid（auth/login 正向）",
+      "method": "POST",
+      "url": "http://127.0.0.1:8098/api/auth/login",
+      "headers": {"Content-Type": "application/json"},
+      "body": {"code": "dev001"},
+      "expect_status": 200,
+      "expect_json_contains": ["\"code\":0", "token", "mock_openid"]
+    },
+    {
+      "id": "P0-002",
+      "name": "健康检查：/api/health 白名单可达且 db/redis/mqtt/rabbitmq 全部 UP",
+      "method": "GET",
+      "url": "http://127.0.0.1:8098/api/health",
+      "headers": {"Authorization": ""},
+      "body": null,
+      "expect_status": 200,
+      "expect_json_contains": ["\"db\":\"UP\"", "\"redis\":\"UP\"", "\"mqtt\":\"UP\"", "\"rabbitmq\":\"UP\""]
+    },
+    {
+      "id": "P0-003",
+      "name": "未授权：无效 Bearer token 访问设备列表 → HTTP 401 / 业务码 1002",
+      "method": "GET",
+      "url": "http://127.0.0.1:8098/api/devices?page=1&size=10",
+      "headers": {"Authorization": "Bearer invalid-token-for-p0-check"},
+      "body": null,
+      "expect_status": 401,
+      "expect_json_contains": ["1002"]
+    },
+    {
+      "id": "P0-004",
+      "name": "设备列表正向：管理员 dev001 看到 seed 设备 device-001/002/003 且字段齐全",
+      "method": "GET",
+      "url": "http://127.0.0.1:8098/api/devices?page=1&size=100",
+      "headers": {},
+      "auth_as": "admin",
+      "body": null,
+      "expect_status": 200,
+      "expect_json_contains": ["device-001", "device-002", "device-003", "firmwareVer", "online", "battery"]
+    },
+    {
+      "id": "P0-005",
+      "name": "设备详情正向：业务字段 sn/model/firmwareVer/online/currentAssetId/stateSeq 与契约一致",
+      "method": "GET",
+      "url": "http://127.0.0.1:8098/api/devices/device-001",
+      "headers": {},
+      "auth_as": "admin",
+      "body": null,
+      "expect_status": 200,
+      "expect_json_contains": ["device-001", "smart-screen-v1", "firmwareVer", "online", "currentAssetId", "stateSeq"]
+    },
+    {
+      "id": "P0-006",
+      "name": "设备快照正向：返回 seq/serverSeq/state/stateTime（WS 断线补漏依据）",
+      "method": "GET",
+      "url": "http://127.0.0.1:8098/api/devices/device-001/snapshot",
+      "headers": {},
+      "auth_as": "admin",
+      "body": null,
+      "expect_status": 200,
+      "expect_json_contains": ["seq", "serverSeq", "state", "stateTime"]
+    },
+    {
+      "id": "P0-007",
+      "name": "OTA latest 正向：当前版本 0.0.1 存在可升级版本（update=true 且带 sha256/chunkSize/chunkTotal）",
+      "method": "GET",
+      "url": "http://127.0.0.1:8098/api/ota/versions/latest?sn=device-001&currentVer=0.0.1",
+      "headers": {},
+      "auth_as": "admin",
+      "body": null,
+      "expect_status": 200,
+      "expect_json_contains": ["\"update\":true", "sha256", "chunkSize", "chunkTotal"]
+    },
+    {
+      "id": "P0-008",
+      "name": "OTA 创建任务业务失败：离线设备 device-001 创建任务 → HTTP 200 / 业务码 2001",
+      "method": "POST",
+      "url": "http://127.0.0.1:8098/api/ota/tasks",
+      "headers": {"Content-Type": "application/json"},
+      "auth_as": "admin",
+      "body": {"sn": "device-001", "ver": "1.59.749"},
+      "expect_status": 200,
+      "expect_json_contains": ["2001", "离线"]
+    }
+  ]
+}

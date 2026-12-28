@@ -1,0 +1,77 @@
+{
+  "1": {
+    "result": "pass",
+    "at": "2026-12-25 04:53",
+    "note": "step_gate_check --step 1 通过；input_card_check step1 通过"
+  },
+  "3": {
+    "result": "pass",
+    "at": "2026-12-25 05:09",
+    "note": "G3 架构闸 通过：P0=0；依赖真实性 rc=0（14 依赖 0 问题）+ env_preflight rc=0（6 端口全空闲，内存警告 1）+ JD 对账 must_have 15/15 真实落地 + C01–C11 指标→机制映射全支撑 + 模块无遗漏；P1×3 不阻塞交第 4 步吸收"
+  },
+  "4": {
+    "result": "pass",
+    "at": "2026-12-25 05:24",
+    "note": "第4步扫漏闸门 R20 通过：step_gate_check --step 4 退出 0（角色权限矩阵/异常分支 4类/边界输入 3类 全覆盖）；G1 input_card_check 4 --strict 通过；映射表 design_impl_check --stage 4 通过（61 行 D-01~D-61，C01~C11 无悬空）"
+  },
+  "5A": {
+    "result": "pass",
+    "at": "2026-12-25 05:55",
+    "note": "5A backend done: mvn test 25 pass; pytest 20 pass; e2e 53/53; smoke 200; env coverage 0 missing; sast 0 hit; depend 0 problem"
+  },
+  "5B": {
+    "result": "pass",
+    "at": "2026-12-25 06:49",
+    "note": "input_card_check 5B rc=0；node tools/build.mjs ok(53文件128891B)；e2e 15/15(自研H5预览运行时+Playwright，evidence/e2e_result.json)；映射表回填 ✅48/⚠️12/❌1(D-55属07)；security_scan SAST 0（2条password形状误报已豁免 Q-010）；api_contract_validator 2条模板拼接误报人工复核通过(Q-011)；env_preflight smoke 3/3 200（rc=1仅因本轮8098/5188自占用）；design_impl_check stage6 仅D-55未实现；如实边界：无微信开发者工具未真机走查(Q-005)"
+  },
+  "5.5": {
+    "result": "pass",
+    "at": "2026-12-25 10:53",
+    "note": "R2 独立复核通过：I-01~I-05 全修并实测（L2.5/L2.6/L4.2b/L5.9a-c/L6.1b/L6.7/L6.19/L7.0/L8.1）；独立重跑 JUnit 31/pytest 20/e2e 62/62(63.7s)/H5 15/15/design_impl_check stage4 rc=0；报告 05.5_代码Review/代码Review报告_R2复核.md"
+  },
+  "6": {
+    "result": "pass",
+    "at": "2026-12-26 20:18",
+    "note": "阶段二 Agent 代走全部完成：e2e_preview 15/15 + walk_provision 4/4（19:14）+ walk_phase2 10/10（20:16，S2 退出登录 + ④ 权限矩阵 6 项）；0 产品代码改动"
+  },
+  "6.5": {
+    "result": "pass",
+    "at": "2026-12-26 20:19",
+    "note": "api_contract_validator check：契约 18 路径/23 操作（=api.md=后端 23 路由）；前端 8 个调用 6 ✅、2 条为字符串拼接分片误报（/api/commands、/commands 实为 /api/commands/{messageId} 与 /api/devices/{sn}/commands，契约与后端均有且第6步e2e实测调通）→ 0 真实臆造接口"
+  },
+  "7": {
+    "result": "pass",
+    "at": "2026-12-26 20:26",
+    "note": "全链路联调 e2e_bridge 62/62 PASS（63.2s，真实 HTTP+MQTT+WS+MySQL/Redis/RabbitMQ）；查库抽查 5 项一致；跨角色 4 类核对符合预期；0 新缺陷，台账 P0/P1 无 open/fixed 残留；证据 07_联调/evidence/ + 联调检查清单.md"
+  },
+  "7.5": {
+    "result": "pass",
+    "at": "2026-12-26 20:31",
+    "note": "7.5白名单5条全满足：reset_test_data.py位于项目内仅TRUNCATE+回放init.sql与演示种子，专属库miniapp_iot，重置前mysqldump快照105683B+行数证据在07_联调/evidence，重置后3设备+3版本+2素材+Redis0键 RESET_OK"
+  },
+  "8": {
+    "result": "pass",
+    "at": "2026-12-27 06:37",
+    "note": "全量 132 条: 131 passed+1 xfailed+0 failed(25.04s); p0_cases.json 独立回归 8/8; perf+JMeter 0错误 拐点>=20并发; Allure HTML+截图; 输入卡 --strict rc=0; 0 产品代码改动, 无P0/P1, Q-025 P2 deferred"
+  },
+  "8.5": {
+    "result": "pass",
+    "at": "2026-12-28 19:48",
+    "note": "R2 复扫：Q-026 按方案 A 升 Spring Boot 4.2.1 + Jackson 3 + AMQP 4 修复；OSV deps=126 hits=0（CRITICAL/HIGH/MODERATE/LOW=0）；mvn test 31 / e2e 62/62 / H5 15/15 / pytest 131+xfail / 渗透 88 例 0 FAIL；P0=0 P1=0 自动过闸"
+  },
+  "9": {
+    "result": "pass",
+    "at": "2026-12-29 03:36",
+    "note": "AI 预走 56 PASS/0 FAIL/1 N/A（Q-031 修复 verified）；SQL 3/3；C09 6/6；基线 C01-C11 实测或未验证风险；open P0/P1=0"
+  },
+  "10": {
+    "result": "pass",
+    "at": "2026-12-29 05:25",
+    "note": "第10步交付复盘：5数结果卡/7条失败日志归因/映射61=57✅+4✂️/JD回填must 11真实+4降级+0纸面/选题准确率不适用/10.7环境收尾留证"
+  },
+  "10.0": {
+    "result": "pass",
+    "at": "2026-12-29 05:25",
+    "note": "workflow_completion_check.py --stage 10 全绿；失败日志7条无缺口；design_impl_check --stage 10 rc=0；看板同步"
+  }
+}

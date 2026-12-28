@@ -1,0 +1,4 @@
+<view class="status-badge {{ (online === 1 || online === true) ? 'status-badge--online' : ((status === 'upgrading' || status === 'ota') ? 'status-badge--upgrading' : ((online === 0 || online === false) ? 'status-badge--offline' : 'status-badge--unknown')) }}">
+  <view class="status-badge__dot"></view>
+  <text class="status-badge__text">{{ (online === 1 || online === true) ? '在线' : ((status === 'upgrading' || status === 'ota') ? '升级中' : ((online === 0 || online === false) ? '离线' : '未知')) }}</text>
+</view>

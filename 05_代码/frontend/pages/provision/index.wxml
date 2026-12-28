@@ -1,0 +1,65 @@
+<view class="page provision-page">
+  <view class="banner banner--info" wx:if="{{standalone}}">
+    <button class="btn btn--ghost btn--sm" bindtap="goHome">← 返回设备列表</button>
+  </view>
+  <view class="card">
+    <view class="section-title">配网进度</view>
+    <view class="steps">
+      <view class="step {{index < stepIndex || status === 'success' ? 'step--done' : (index === stepIndex ? 'step--active' : '')}}" wx:for="{{steps}}" wx:key="*this" wx:for-index="index" wx:for-item="label">
+        <view class="step__no">{{index + 1}}</view>
+        <text class="step__label">{{label}}</text>
+      </view>
+    </view>
+    <view class="mt-16">
+      <progress-bar percent="{{percent}}" status="{{status}}" label="{{statusHint}}" />
+    </view>
+    <view class="banner banner--error mt-16" wx:if="{{errorText}}">
+      <view class="strong">错误码 {{errorCode}}</view>
+      <view class="mt-8">{{errorText}}</view>
+      <view class="row gap-12 mt-16">
+        <button class="btn btn--sm btn--primary" bindtap="retry" disabled="{{busy || retryCount >= maxRetry}}">重试（{{retryCount}}/{{maxRetry}}）</button>
+        <text class="faint" wx:if="{{retryCount >= maxRetry}}">重试次数已用完，请检查设备与凭证后重新配网</text>
+      </view>
+    </view>
+    <view class="banner banner--ok mt-16" wx:if="{{status === 'success'}}">配网成功：设备已上线（online=1）。</view>
+  </view>
+
+  <view class="card">
+    <view class="section-title">设备与 WiFi</view>
+    <view class="field">
+      <text class="label">设备 SN</text>
+      <input class="input mono" value="{{sn}}" bindinput="onSnInput" placeholder="device-001" />
+    </view>
+    <view class="field">
+      <text class="label">WiFi 名称（SSID）</text>
+      <input class="input" value="{{form.ssid}}" data-field="ssid" bindinput="onFieldInput" placeholder="例如 HomeWiFi-2.4G" />
+    </view>
+    <view class="field">
+      <text class="label">WiFi 密码</text>
+      <input class="input" password="{{true}}" value="{{form.password}}" data-field="password" bindinput="onFieldInput" placeholder="输入 WiFi 密码（不会上传到后端）" />
+    </view>
+    <view class="field">
+      <text class="label">配网 nonce（每次重试自动更换）</text>
+      <view class="row gap-12">
+        <input class="input mono grow" value="{{form.nonce}}" data-field="nonce" bindinput="onFieldInput" />
+        <button class="btn btn--ghost btn--sm" bindtap="refreshNonce">换一个</button>
+      </view>
+    </view>
+    <view class="field-error" wx:if="{{fieldError}}">{{fieldError}}</view>
+  </view>
+
+  <view class="card">
+    <view class="section-title">设备凭证（一次性 secret） <button class="btn btn--ghost btn--sm" bindtap="issueCredential" disabled="{{credentialBusy}}">{{credentialBusy ? '签发中…' : '签发凭证'}}</button></view>
+    <view class="faint" wx:if="{{!credentialSecret}}">配网接口需要设备签名：key=SHA-256_HEX(secret)，X-Sign=HMAC-SHA256(key, SN+timestamp+nonce)。secret 仅本次响应显示，库内只存哈希。</view>
+    <block wx:else>
+      <view class="secret mono">{{credentialSecret}}</view>
+      <view class="faint mt-8">签发时间：{{credentialIssuedAt}} · 仅本次显示，离开页面后需重新签发</view>
+    </block>
+  </view>
+
+  <button class="btn btn--primary btn-block" bindtap="start" disabled="{{busy}}">{{busy ? '配网进行中…' : '开始配网'}}</button>
+
+  <view class="banner banner--info mt-24">
+    Mock 说明：ESP32 为软件模拟设备（05_代码/simulator/sim_device.py）；开发者工具不支持真机蓝牙，配网页走 MQTT 模拟通道；提审发布不在本步范围。
+  </view>
+</view>

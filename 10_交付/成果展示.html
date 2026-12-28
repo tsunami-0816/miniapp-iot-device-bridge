@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>miniapp-iot-device-bridge · 成果展示</title>
+<style>
+  :root{
+    --bg:#f5f2ea; --card:#fffdf8; --ink:#1d2b27; --muted:#5d6b65;
+    --line:#d9d2c4; --brand:#0f5b4f; --brand2:#0b7a67; --accent:#c96a2b;
+    --ok:#177245; --okbg:#e4f3e8; --cut:#7a4a16; --cutbg:#fbebd8;
+    --soft:#eef4f0; --shadow:0 10px 28px rgba(29,43,39,.08);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:linear-gradient(180deg,#f9f7f1 0,#f3efe5 260px,#f5f2ea 100%);color:var(--ink);font-family:"Segoe UI","Microsoft YaHei","PingFang SC",Arial,sans-serif;line-height:1.72;font-size:15px}
+  a{color:var(--brand)}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+  header.hero{padding:46px 0 28px;border-bottom:1px solid var(--line);background:radial-gradient(900px 260px at 85% 0,#dcece5 0,transparent 65%)}
+  .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--brand);font-weight:700}
+  .eyebrow:before{content:"";width:28px;height:2px;background:var(--accent);display:inline-block}
+  h1{font-size:34px;line-height:1.25;margin:12px 0 8px;letter-spacing:-.02em}
+  .sub{font-size:17px;color:var(--muted);max-width:880px;margin:0}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+  .chip{border:1px solid var(--line);background:rgba(255,253,248,.8);padding:5px 11px;border-radius:999px;font-size:12.5px;color:var(--muted)}
+  .chip strong{color:var(--ink)}
+  main{padding:24px 0 10px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:26px 28px;margin:18px 0;box-shadow:var(--shadow)}
+  .sec-head{display:flex;align-items:baseline;gap:12px;margin:0 0 14px;border-bottom:1px dashed var(--line);padding-bottom:10px}
+  .sec-no{font-size:13px;letter-spacing:.12em;color:var(--accent);font-weight:800}
+  h2{font-size:22px;margin:0;letter-spacing:-.01em}
+  h3{font-size:16px;margin:20px 0 8px;color:var(--brand)}
+  p{margin:8px 0}
+  .lead{font-size:18px;font-weight:600;line-height:1.75}
+  .note{color:var(--muted);font-size:13px}
+  .callout{border-left:4px solid var(--brand2);background:var(--soft);padding:12px 16px;border-radius:0 10px 10px 0;margin:14px 0}
+  .callout b{color:var(--brand)}
+  .st{display:inline-block;padding:1px 8px;border-radius:999px;font-size:12px;font-weight:700;white-space:nowrap}
+  .st.ok{background:var(--okbg);color:var(--ok)}
+  .st.cut{background:var(--cutbg);color:var(--cut)}
+  .st.bad{background:#fde7e2;color:#a4321f}
+  .st.info{background:#e9eef8;color:#2e4e85}
+  .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:14px}
+  figure{margin:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}
+  figure img{display:block;width:100%;height:330px;object-fit:contain;background:#f1f4f0}
+  figcaption{padding:9px 12px;font-size:12.5px;color:var(--muted);border-top:1px solid var(--line);min-height:42px}
+  figcaption b{color:var(--ink)}
+  table{width:100%;border-collapse:collapse;margin:12px 0;font-size:13.5px}
+  th,td{border:1px solid var(--line);padding:9px 10px;vertical-align:top;text-align:left}
+  th{background:#f0ebe0;font-weight:700;color:#33443f}
+  tr:nth-child(even) td{background:#fdfbf6}
+  code{font-family:Consolas,"SFMono-Regular",Menlo,monospace;background:#eef1ec;border:1px solid #dde4dc;padding:1px 5px;border-radius:4px;font-size:12.5px;word-break:break-word}
+  pre{margin:10px 0;background:#1f2e29;color:#e9f2ed;padding:14px 16px;border-radius:10px;overflow:auto;font-size:12.8px;line-height:1.6}
+  pre code{background:transparent;border:0;color:inherit;padding:0;font-size:inherit}
+  .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:12px 0 16px}
+  .kpi{background:linear-gradient(180deg,#fff 0,#f5f8f4 100%);border:1px solid var(--line);border-radius:12px;padding:14px 15px}
+  .kpi b{display:block;font-size:25px;letter-spacing:-.02em;color:var(--brand);line-height:1.2}
+  .kpi span{font-size:12.5px;color:var(--muted);display:block;margin-top:5px}
+  .two-col{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  ul,ol{margin:8px 0 8px 20px;padding:0}
+  li{margin:6px 0}
+  .footer{margin:26px 0 40px;border-top:1px solid var(--line);padding-top:16px;color:var(--muted);font-size:12.5px}
+  .tag{font-family:Consolas,monospace;font-size:12px;color:var(--brand)}
+  .src{color:#7a6a55;font-size:12px}
+  @media(max-width:860px){
+    h1{font-size:27px}.card{padding:20px 17px}.gallery{grid-template-columns:repeat(2,1fr)}
+    .kpis{grid-template-columns:repeat(2,1fr)}.two-col{grid-template-columns:1fr}
+    figure img{height:280px}
+  }
+  @media(max-width:560px){
+    .gallery{grid-template-columns:1fr}.kpis{grid-template-columns:1fr 1fr}
+    .wrap{padding:0 14px}.sub{font-size:15px}
+    figure img{height:300px}
+  }
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow">工作流项目 · 成果展示</div>
+    <h1>miniapp-iot-device-bridge</h1>
+    <p class="sub">微信小程序 + IoT 智能屏设备桥接：配网、参数下发、素材编辑、OTA 升级走一条真实链路，设备侧 MQTT 上下行，小程序侧 WebSocket 实时看状态。</p>
+    <div class="chips">
+      <span class="chip"><strong>当前阶段：</strong>第 10 步 · 交付复盘</span>
+      <span class="chip"><strong>创建：</strong>2026-12-24</span>
+      <span class="chip"><strong>本页快照：</strong>2026-12-29</span>
+      <span class="chip"><strong>验收：</strong>第 9 步通过</span>
+      <span class="chip"><strong>台账：</strong>open P0/P1 = 0</span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="card">
+    <div class="sec-head"><span class="sec-no">01</span><h2>一句话</h2></div>
+    <p class="lead">把每台智能屏设备从配网、参数下发、素材编辑到 OTA 升级的全过程搬进小程序；本机用模拟设备和 H5 预览把整条链路跑通，并留下可复跑的验收证据。</p>
+    <div class="callout"><b>一句话结论：</b>第 9 步最终验收通过——AI 预走 56 PASS / 0 FAIL / 1 N/A，SQL 反射 3/3，C09 排障演练 6/6，open P0/P1 = 0；可以在本机模拟设备 + H5 预览口径下交付。</div>
+    <p class="note">说明：页面为第 10 步交付复盘时的静态快照，进度以项目根目录 <code>_项目状态.md</code> 为准；10.5 GitHub 推送、10.6 简历适配、11 自迭代归后续步骤。</p>
+  </section>
+
+  <section class="card">
+    <div class="sec-head"><span class="sec-no">02</span><h2>看到样子</h2></div>
+    <p class="note">以下均为 2026-12-29 第 9 步修后最终验收截图（H5 预览运行时实测，不是微信开发者工具/真机截图）。</p>
+    <div class="gallery">
+      <figure>
+        <img src="../09_验收/evidence/acceptance/index_normal.png" alt="首页：3 台设备卡片">
+        <figcaption><b>首页</b>：3 台 seed 设备卡片，状态与入口一眼可见。</figcaption>
+      </figure>
+      <figure>
+        <img src="../09_验收/evidence/acceptance/device_normal.png" alt="设备详情：WebSocket 已连接">
+        <figcaption><b>设备详情</b>：在线状态、实时 WS 连接、参数下发入口。</figcaption>
+      </figure>
+      <figure>
+        <img src="../09_验收/evidence/acceptance/provision_normal.png" alt="配网页：凭证与 nonce">
+        <figcaption><b>配网</b>：凭证签发、secret 长度 48、nonce 换新与 30 秒窗口。</figcaption>
+      </figure>
+      <figure>
+        <img src="../09_验收/evidence/acceptance/editor_normal.png" alt="素材编辑：3 张素材与画布">
+        <figcaption><b>素材编辑</b>：3 张素材可见，canvas 裁切、动画与导出。</figcaption>
+      </figure>
+      <figure>
+        <img src="../09_验收/evidence/acceptance/core_ota_success.png" alt="OTA 升级成功：1.59.749">
+        <figcaption><b>OTA 升级</b>：1.58.748 → 1.59.749，进度 100%、status=success。</figcaption>
+      </figure>
+      <figure>
+        <img src="../09_验收/evidence/acceptance/mine_normal.png" alt="我的页：设备、素材、指令统计">
+        <figcaption><b>我的页</b>：脱敏账号与统计 3 台设备 / 1 份素材 / 3 条指令。</figcaption>
+      </figure>
+    </div>
+    <p class="note">截图出处：<code>09_验收/evidence/acceptance/</code>；自由探索截图另存 <code>09_验收/evidence/free_explore/</code>（17 条观察，0 运行时错误）。</p>
+  </section>
+
+  <section class="card">
+    <div class="sec-head"><span class="sec-no">03</span><h2>做完的功能</h2></div>
+    <p>设计实施映射表共 <strong>61 行</strong>：<span class="st ok">✅ 已验证 57</span>、<span class="st cut">✂️ 明确砍掉 4</span>、<span class="st bad">⚠️ 0</span>、<span class="st bad">❌ 0</span>。按 6 个模块翻译成人话（每条都带 D 编号与状态；完整证据见 <code>_设计实施映射表.md</code>）：</p>
+    <table>
+      <thead><tr><th>模块</th><th>用户能感知的功能</th><th>D 编号与状态</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><strong>M1 小程序原生工程</strong><br><span class="note">6 页 + 4 组件</span></td>
+          <td>首页设备卡、设备详情、4 步配网、我的页脱敏账号/统计、全局未授权/过期兜底；6 页 × 6 前置态矩阵全通过（36/36）；四页直链栈=1 也补了「← 返回设备列表」按钮。</td>
+          <td><code>D-01~D-15</code><br><span class="st ok">✅ 15</span></td>
+        </tr>
+        <tr>
+          <td><strong>M2 设备通信</strong><br><span class="note">配网 / WS / 指令</span></td>
+          <td>设备配网凭证签发与签名校验、在线过滤、WebSocket 状态推送与重连重订阅、参数越界拦截、ACK 确认、指令超时重试与死信；后台可跑模拟设备故障注入。</td>
+          <td><code>D-16~D-25</code> <span class="st ok">✅ 10</span><br><code>D-26</code> <span class="st cut">✂️ BLE 真机配对</span></td>
+        </tr>
+        <tr>
+          <td><strong>M3 素材编辑器</strong><br><span class="note">canvas</span></td>
+          <td>选图、16:9 / 4:3 裁切、fade 淡入与 translate 位移预览、导出、保存并下发到设备；后端上传压缩、入库、素材下发。</td>
+          <td><code>D-27~D-33</code><br><span class="st ok">✅ 7</span></td>
+        </tr>
+        <tr>
+          <td><strong>M4 OTA 升级</strong><br><span class="note">分片 / 回滚</span></td>
+          <td>版本检查、升级进度、分片 ACK、断网/乱序续传、校验失败自动回滚保留旧固件；H5 实测 1.58.748 → 1.59.749 成功。</td>
+          <td><code>D-34~D-41</code><br><span class="st ok">✅ 8</span></td>
+        </tr>
+        <tr>
+          <td><strong>M5 Java 后端 + 联调</strong><br><span class="note">Spring Boot 4.2.1</span></td>
+          <td>23 个接口/9 张表、鉴权与管理员固件上传权限、参数幂等、OTA 状态机、WS 推送、统一错误码；全链路 e2e 62 步通过；SQL 反射 3/3。</td>
+          <td><code>D-42~D-52</code>、<code>D-54~D-55</code> <span class="st ok">✅ 13</span><br><code>D-53</code> <span class="st cut">✂️ 10k 慢查询前后对比</span></td>
+        </tr>
+        <tr>
+          <td><strong>M6 部署与排障</strong><br><span class="note">本机演示</span></td>
+          <td>4 个专属中间件容器、一键起停脚本、<code>/api/health</code> 四组件健康、6 类排障手册 + 演练 6/6、监控指标、环境模板与安全扫描。</td>
+          <td><code>D-58~D-61</code> <span class="st ok">✅ 4</span><br><code>D-56~D-57</code> <span class="st cut">✂️ API 容器化 / compose build</span></td>
+        </tr>
+      </tbody>
+    </table>
+    <p class="note">未到步骤：10.5 GitHub 推送、10.6 简历适配、11 工作流自迭代归后续步骤；本页不把它们写成已完成。</p>
+  </section>
+
+  <section class="card">
+    <div class="sec-head"><span class="sec-no">04</span><h2>实测数字</h2></div>
+    <div class="kpis">
+      <div class="kpi"><b>56 / 0 / 1</b><span>第 9 步 AI 预走：PASS / FAIL / N/A（共 57 条）</span></div>
+      <div class="kpi"><b>130,641 B</b><span>小程序构建产物：53 文件 ≈127.6KB，远低于 1.5MB</span></div>
+      <div class="kpi"><b>62 / 62</b><span>全链路 e2e_bridge（63.2s）</span></div>
+      <div class="kpi"><b>3 / 3</b><span>SQL 反射断言；C09 排障演练 6/6</span></div>
+    </div>
+    <table>
+      <thead><tr><th>指标</th><th>实测数字</th><th>说明 / 出处</th></tr></thead>
+      <tbody>
+        <tr><td>AI 预走 + 前置态矩阵</td><td>57 条：56 PASS / 0 FAIL / 1 N/A；U 矩阵 36/36</td><td><code>09_验收/evidence/acceptance_ui.json</code></td></tr>
+        <tr><td>AI 自由探索</td><td>17 条观察；runtimeErrors=0、pageErrors=0；仅 2 条预期 401 console</td><td><code>09_验收/evidence/free_explore.json</code></td></tr>
+        <tr><td>canvas 导出</td><td>16:9 1080×608 / 82,319B；4:3 1080×810 / 117,502B；fade/translate naturalWidth=1080</td><td>F-06~F-10 截图 <code>core_export_*.png</code>、<code>core_preview_*.png</code></td></tr>
+        <tr><td>OTA</td><td>H5 1.58.748→1.59.749 进度 100% success；第 8 步 200/200 片；回滚/乱序/断网均通过</td><td>SQL-02、C06、e2e L6</td></tr>
+        <tr><td>后端自动化</td><td>pytest 132 条：131 passed + 1 xfailed + 0 failed（25.04s）；JUnit 31 passed；p0 回归 8/8</td><td>第 8 步 / 8.5 复跑；<code>08_测试/基线指标验证表.md</code></td></tr>
+        <tr><td>前端 H5 走查</td><td>15/15 passed；Edge 无头冒烟 ok=true（3 卡、直链返回按钮可见）</td><td><code>frontend/evidence/</code>、<code>09_验收/evidence/edge_smoke.json</code></td></tr>
+        <tr><td>状态推送</td><td>24 次采样 avg 13.9ms / P95 15.6ms / max 20.3ms；重连 0 丢失</td><td>第 8 步全量实测（C03）</td></tr>
+        <tr><td>安全</td><td>OSV 126 个依赖 0 命中；渗透 88 例 0 FAIL；SAST 0 命中</td><td><code>08.5_安全扫描/docs/安全扫描报告.md</code></td></tr>
+        <tr><td>验收/门禁</td><td>SQL 3/3；C09 6/6；open P0/P1=0；design_impl_check --stage 10 rc=0（61 行 57✅/4✂️）</td><td><code>_闸门登记.json</code>、<code>_设计实施映射表.md</code></td></tr>
+        <tr><td>项目耗时</td><td>5 个自然日；run_log 分钟合计约 392 分钟（≈6.5 小时）</td><td><code>10_交付/交付复盘.md</code> 结果卡</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="card">
+    <div class="sec-head"><span class="sec-no">05</span><h2>怎么自己看一遍</h2></div>
+    <p>当前环境已停、端口全空（8098 / 5188 / 3310 / 6381 / 5674 / 15674 / 1883）。按下面 6 步可复现；第 10.7 已清掉 <code>backend/target</code>，重启前需先打包。</p>
+    <ol>
+      <li><strong>准备：</strong>Docker Desktop、JDK 17、Python 3.11、Node.js、Maven 3.9；环境变量模板在 <code>05_代码\.env.example</code>，演示可用默认值。</li>
+      <li><strong>重建后端 jar：</strong>
+<pre><code>cd D:\lg\project\工作流测试\projects\miniapp-iot-device-bridge\05_代码\backend
+$env:JAVA_HOME='D:\java\jdk-17'
+& 'D:\Maven\apache-maven-3.9.16\bin\mvn.cmd' -o -B -DskipTests package</code></pre></li>
+      <li><strong>一键起演示环境</strong>（4 个容器 + 后端 8098 + H5 预览 5188 + 模拟设备 device-001）：
+<pre><code>powershell -ExecutionPolicy Bypass -File "D:\lg\project\工作流测试\projects\miniapp-iot-device-bridge\06_冒烟\scripts\start_demo.ps1"</code></pre></li>
+      <li><strong>打开页面：</strong><code>http://127.0.0.1:5188/#/pages/index/index</code>（建议 F12 切手机宽度）；健康检查 <code>http://127.0.0.1:8098/api/health</code>；Swagger <code>http://127.0.0.1:8098/swagger-ui/index.html</code>。走一遍首页→设备详情→配网→素材编辑→OTA→我的。</li>
+      <li><strong>看证据/复跑验收：</strong>主报告 <code>09_验收\最终验收清单与报告.md</code>；结果 JSON <code>09_验收\evidence\acceptance_ui.json</code>；截图 <code>09_验收\evidence\acceptance\</code> 与 <code>free_explore\</code>；需要重跑验收时先设置 <code>NO_PROXY=127.0.0.1,localhost</code> 和小写 <code>no_proxy</code>，再运行 <code>py -3.11 09_验收\scripts\acceptance_ui.py</code>。</li>
+      <li><strong>停环境（看完务必执行）：</strong>
+<pre><code>powershell -ExecutionPolicy Bypass -File "D:\lg\project\工作流测试\projects\miniapp-iot-device-bridge\06_冒烟\scripts\stop_demo.ps1"</code></pre>
+      只停本项目 4 个 <code>iot-bridge-*</code> 容器和本地进程，不删数据卷、不动其他项目。</li>
+    </ol>
+  </section>
+
+  <section class="card">
+    <div class="sec-head"><span class="sec-no">06</span><h2>诚实边界</h2></div>
+    <ul>
+      <li><strong>微信工具/真机未验证（Q-005）：</strong>本机无微信开发者工具与企业主体，未做微信开发者工具包体分析截图、开发版/体验版各连本地服务 1 次、微信真机 canvas 导出；页面证据来自 H5 预览运行时，不等于微信原生真机结论。提审发布归 G9。</li>
+      <li><strong>设备是模拟器，不是真 ESP32：</strong>设备是 Python 模拟器（MQTT 上下行、断网/乱序/校验失败注入），配网、参数、OTA 都是和模拟设备对跑。</li>
+      <li><strong>BLE 真机明确砍掉（D-26 ✂️）：</strong>只保留协议对照文档与降级提示骨架，没有做真机蓝牙配对。</li>
+      <li><strong>容器化未全验（D-56/D-57 ✂️）：</strong>实际跑的是「4 个中间件容器 + 本地 <code>java -jar</code> 8098」，<code>iot-bridge-api</code> 未容器化运行，<code>docker compose build</code> 未实测。</li>
+      <li><strong>慢查询 50% 目标未验证（D-53 ✂️）：</strong>没有造 ≥1 万行数据、无优化前基线；只做了 3 条 SQL 的 EXPLAIN 复核与索引断言，不冒充实测耗时下降。</li>
+      <li><strong>测试不是“全绿”：</strong>pytest 132 条为 131 passed + 1 strict xfailed（Q-025 非 multipart 异常码 P2 deferred）；演示默认口令、mock 登录、WS/安全头加固仍待生产化（Q-028/Q-030，<code>AUTH_MOCK_LOGIN=true</code> 仅本地演示）。</li>
+      <li><strong>验收口径：</strong>第 9 步 AI 预走 56 PASS / 0 FAIL / 1 N/A；Q-043 无独立登录表单标 N/A；用户走查未进行（不阻塞放行），没有伪称用户验收通过。</li>
+      <li><strong>进度：</strong>当前第 10 步交付复盘；10.5 GitHub 推送、10.6 简历适配、11 自迭代尚未完成，本页不提前写成已完成。</li>
+    </ul>
+  </section>
+
+  <footer class="footer">
+    数据出处：<code>_项目状态.md</code>、<code>09_验收/最终验收清单与报告.md</code>、<code>09_验收/evidence/{acceptance_ui,free_explore,c09_drill,edge_smoke}.json</code>、<code>_设计实施映射表.md</code>（61 行：57✅/4✂️/0⚠️/0❌）、<code>_失败日志.md</code>、<code>_运行度量.md</code>、<code>10_交付/{交付复盘.md,交付包与上线方案.md}</code>。本页为 2026-12-29 静态快照，进度以项目根目录 <code>_项目状态.md</code> 为准。
+  </footer>
+</main>
+</body>
+</html>

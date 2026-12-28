@@ -1,0 +1,26 @@
+# 本地运行产物
+target/
+data/
+logs/
+*.log
+
+# 环境与密钥（只留 .env.example）
+.env
+.env.local
+
+# 前端依赖
+node_modules/
+miniprogram_npm/
+
+# IDE / 系统
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/

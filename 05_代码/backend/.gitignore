@@ -1,0 +1,18 @@
+# 后端：密钥 / 构建 / 日志 / 测试缓存不入库
+.env
+.env.local
+.env.*.local
+target/
+build/
+dist/
+data/
+logs/
+*.log
+node_modules/
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+.idea/
+.vscode/
+*.iml

@@ -1,0 +1,41 @@
+# step7 全链路联调验证输入卡
+step: "7"
+project: miniapp-iot-device-bridge
+updated_at: 2026-12-26 20:25
+sources:
+  - 06_冒烟/冒烟记录.md
+  - 06.5_契约/契约校验记录.md
+  - _问题台账.md
+  - _设计实施映射表.md
+  - 05_代码/simulator/e2e_bridge.py
+ledger_ref: _问题台账.md
+contract_ref: 06.5_契约/openapi.json
+scope:
+  files_in_scope:
+    - "07_联调/**"
+    - "_问题台账.md"
+    - "_项目状态.md"
+    - "_设计实施映射表.md"
+  out_of_scope:
+    - "02_架构设计/**"
+    - "03_评审报告/**"
+    - "04_任务拆解与开发规范.md"
+    - "05_代码/**"
+    - "06_冒烟/**"
+    - "06.5_契约/**"
+    - "08_测试/**"
+    - "08.5_安全扫描/**"
+    - "09_验收/**"
+    - "10_交付/**"
+    - "prompts/**"
+    - "scripts/**"
+    - "WORKFLOW_*.md"
+limits:
+  max_files: 12
+  max_attempts: 5
+  timeout_min: 120
+notes: >-
+  本轮（2026-12-26 白天10 轮）承接第 6/6.5 步收口后的第 7 步全链路联调：
+  起环境（4 容器 + 后端 -Xmx384m + 预览）→ 停手动模拟器、device-001 固件复位种子 1.0.0 →
+  跑 05_代码/simulator/e2e_bridge.py（真实 HTTP + MQTT + WS + MySQL/Redis/RabbitMQ，62 步，63.2s）→
+  MySQL/Redis 查库一致性取证 → stop_demo 收尾；本轮 0 产品代码改动、0 新缺陷。

@@ -1,0 +1,25 @@
+﻿== 10.7 环境收尾端口复查 2026-12-29 05:21:17 ==
+PORT 8098 FREE
+PORT 5188 FREE
+PORT 3310 FREE
+PORT 6381 FREE
+PORT 5674 FREE
+PORT 15674 FREE
+PORT 1883 FREE
+
+== docker ps -a --filter name=iot-bridge ==
+NAMES                  STATUS                     PORTS
+iot-bridge-mosquitto   Exited (0) 2 hours ago     
+iot-bridge-mysql       Exited (137) 2 hours ago   
+iot-bridge-redis       Exited (0) 2 hours ago     
+iot-bridge-rabbitmq    Exited (137) 2 hours ago   
+
+== 空间回收 ==
+backend/target removed: True (53,369,999 bytes ≈ 50.90 MB)
+frontend/dist retained: files=53 bytes=130641
+
+== 上一轮停止留痕（06_冒烟/evidence/logs）==
+stopped sim.pid pid=23096 (start_demo pid file)
+stopped web.pid pid=29372 (start_demo pid file)
+stopped api.pid pid=32488 (start_demo pid file)
+stopped iot-bridge-* 4 containers

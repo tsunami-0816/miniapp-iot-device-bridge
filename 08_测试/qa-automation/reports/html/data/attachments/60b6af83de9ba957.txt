@@ -1,0 +1,4 @@
+INFO     qa.http:request_util.py:47 POST http://127.0.0.1:8098/api/devices/device-001/commands -> HTTP 200 code=0 19.1ms
+INFO     qa.http:request_util.py:47 GET http://127.0.0.1:8098/api/commands/ca874515-a08c-435c-8316-ad41e9dc5206 -> HTTP 200 code=0 5.5ms
+INFO     qa.http:request_util.py:47 GET http://127.0.0.1:8098/api/commands/ca874515-a08c-435c-8316-ad41e9dc5206 -> HTTP 200 code=0 6.4ms
+INFO     qa.http:request_util.py:47 GET http://127.0.0.1:8098/api/devices/device-001/snapshot -> HTTP 200 code=0 7.7ms

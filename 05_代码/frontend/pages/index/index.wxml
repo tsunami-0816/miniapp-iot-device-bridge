@@ -1,0 +1,44 @@
+<view class="page index-page">
+  <view class="banner banner--warn" wx:if="{{guardNotice}}">
+    <text>{{guardNotice}}</text>
+  </view>
+
+  <view class="index-header">
+    <view>
+      <view class="index-title">设备</view>
+      <view class="faint" wx:if="{{openidMasked}}">账号 {{openidMasked}} · 共 {{total}} 台</view>
+    </view>
+    <view class="row gap-12">
+      <button class="btn btn--ghost btn--sm" bindtap="refresh">刷新</button>
+      <button class="btn btn--primary btn--sm" bindtap="goProvision">配网</button>
+    </view>
+  </view>
+
+  <view class="banner banner--error" wx:if="{{error}}">
+    <view class="strong mb-12">加载失败</view>
+    <view>{{error}}</view>
+    <view class="row gap-12 mt-16">
+      <button class="btn btn--sm btn--primary" bindtap="manualLogin" wx:if="{{error && devices.length === 0 && !openidMasked}}">重新登录</button>
+      <button class="btn btn--sm btn--ghost" bindtap="refresh">重试</button>
+    </view>
+  </view>
+
+  <view class="card center index-loading" wx:if="{{loading && devices.length === 0 && !error}}">
+    <view class="row gap-12" style="justify-content:center"><view class="spinner"></view><text class="muted">正在加载设备…</text></view>
+  </view>
+
+  <view class="card empty" wx:elif="{{!loading && !error && devices.length === 0}}">
+    <view class="empty__title">还没有设备</view>
+    <view class="muted">输入设备 SN 与 WiFi 完成配网后，设备会自动出现在这里。</view>
+    <view class="mt-24"><button class="btn btn--primary" bindtap="goProvision">去配网</button></view>
+  </view>
+
+  <block wx:else>
+    <device-card wx:for="{{devices}}" wx:key="sn" device="{{item}}" bind:tap="onDeviceTap">
+      <button class="btn btn--ghost btn--sm" data-sn="{{item.sn}}" catchtap="onDeviceTap">查看详情</button>
+    </device-card>
+    <view class="index-more faint center" wx:if="{{loadingMore}}">正在加载更多…</view>
+    <view class="index-more faint center" wx:elif="{{devices.length > 0 && !hasMore}}">已加载全部 {{total}} 台设备</view>
+    <view class="index-more faint center" wx:if="{{lastUpdated}}">最近刷新：{{lastUpdated}}</view>
+  </block>
+</view>

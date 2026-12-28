@@ -1,0 +1,164 @@
+step: "4"
+project: miniapp-iot-device-bridge
+updated_at: 2026-12-25 05:25
+sources:
+  - 02_架构设计/第一轮技术架构设计文档.md
+  - 03_评审报告/第一轮架构评审报告.md
+  - 01_项目基线说明书.md
+  - 00_JD对账表.md
+  - 00_原始项目描述.md
+arch_ref: 02_架构设计/第一轮技术架构设计文档.md#4
+d_list_range: D-01..D-61
+mapping_table: _设计实施映射表.md
+d_item_count: 61
+tasks:
+  - task_id: T01
+    desc: 后端 Maven 工程骨架 + Result/12错误码/全局异常 + 9 表 init.sql + MyBatis-Plus 分层
+    risk: 关键
+    criterion_ref: C07,C10
+  - task_id: T02
+    desc: 登录鉴权（mock code2session + AuthInterceptor）与设备/凭证/日志接口
+    risk: 关键
+    criterion_ref: C07
+  - task_id: T03
+    desc: 小程序工程骨架 + request 封装 + 自动登录 + 首页设备列表 + device-card/status-badge 组件
+    risk: 高
+    criterion_ref: C01
+  - task_id: T04
+    desc: OpenAPI /v3/api-docs + docs/api.md + Swagger 管理端最小视图
+    risk: 中
+    criterion_ref: —
+  - task_id: T05
+    desc: 原生↔uni-app 对照文档 + 性能兼容清单 + 组件 README
+    risk: 低
+    criterion_ref: C01
+  - task_id: T06
+    desc: 模拟设备 device_sim.py：3 台并起、上线/10s 心跳/参数 ACK、故障注入
+    risk: 高
+    criterion_ref: C02,C03,C04
+  - task_id: T07
+    desc: MQTT 网关 + 配网状态机/接口 + 设备 HMAC 签名校验
+    risk: 关键
+    criterion_ref: C02
+  - task_id: T08
+    desc: 小程序配网页 pages/provision（4 步进度 + 3 类错误码重试）
+    risk: 高
+    criterion_ref: C01,C02
+  - task_id: T09
+    desc: BLE 协议对照文档 + utils/ble.js 骨架与降级提示
+    risk: 中
+    criterion_ref: —
+  - task_id: T10
+    desc: 上线/心跳处理 + state_event(seq) + 快照接口 snapshot
+    risk: 高
+    criterion_ref: C03
+  - task_id: T11
+    desc: WebSocket 推送 /ws/device（握手鉴权、有界队列+最新 seq 合并、心跳、断线清理）
+    risk: 关键
+    criterion_ref: C03
+  - task_id: T12
+    desc: 参数下发幂等 + ACK 超时重试 + RabbitMQ iot.cmd.retry(TTL 30s+DLX) + 指令查询
+    risk: 关键
+    criterion_ref: C04
+  - task_id: T13
+    desc: 小程序设备详情页 pages/device（状态实时刷新 + 参数表单 + 指令日志）
+    risk: 高
+    criterion_ref: C01
+  - task_id: T14
+    desc: 素材上传/列表/详情/删除后端（白名单/2MB/4000px + 缩略图 + 软删）
+    risk: 高
+    criterion_ref: C11
+  - task_id: T15
+    desc: 小程序素材编辑页：选图压缩 + canvas 裁切 + 导出校验 + fade/translate 动画预览
+    risk: 高
+    criterion_ref: C05
+  - task_id: T16
+    desc: 素材下发 /api/assets/{id}/deploy（走指令通道 + 更新 current_asset_id）
+    risk: 高
+    criterion_ref: C11
+  - task_id: T17
+    desc: OTA 版本管理 POST/GET 与版本检查 latest（灰度判定 + 1024B 分片计算）
+    risk: 高
+    criterion_ref: C06
+  - task_id: T18
+    desc: OTA 任务状态机 + OtaChunkSender 逐片 ACK + 进度回报 + 防重锁（看门狗续期）
+    risk: 关键
+    criterion_ref: C06
+  - task_id: T19
+    desc: 模拟设备 OTA 分片接收 + out_of_order/drop/bad_checksum 故障注入
+    risk: 高
+    criterion_ref: C06
+  - task_id: T20
+    desc: 小程序 OTA 页 pages/ota + progress-bar 组件（进度/失败原因/防重点）
+    risk: 高
+    criterion_ref: C06
+  - task_id: T21
+    desc: OTA 乱序丢弃/断点续传 + 校验失败回滚（status=rollback 保旧固件版本）
+    risk: 高
+    criterion_ref: C06
+  - task_id: T22
+    desc: docker-compose 5 服务(8098/3310/6381/5674+15674/1883) + healthcheck + Dockerfile + .env.example
+    risk: 关键
+    criterion_ref: C10
+  - task_id: T23
+    desc: health_check.py 5 组件探活 + README + troubleshooting 6 类 + monitoring 指标
+    risk: 低
+    criterion_ref: C09,C10
+  - task_id: T24
+    desc: e2e_bridge.py 6 条链路联调脚本 + 联调清单 L-01~L-06（L-04 拆前后端两段）
+    risk: 高
+    criterion_ref: C11
+  - task_id: T25
+    desc: JUnit 5 + pytest ≥20 条（设备/指令/素材/OTA/鉴权/幂等 6 类）
+    risk: 高
+    criterion_ref: C07
+  - task_id: T26
+    desc: 2 条慢查询 EXPLAIN 前后对比与索引优化（docs/sql-optimization.md）
+    risk: 中
+    criterion_ref: C08
+review_absorbed:
+  P1-1: T18/D-41 OTA 防重锁看门狗续期（每 120s 续 TTL 300s）
+  P1-2: T11/D-22 WS 每会话有界队列 + 只留最新 seq 合并 + 超限断开快照补齐
+  P1-3: T15+T24/D-55 L-04 拆后端段 e2e 日志 + 小程序段截图/导出实测
+  P2-1: T01 首次 mvn package 复验 7 starter 版本
+  P2-3: T12/D-24 写死 iot.cmd.retry x-message-ttl=30000 + DLX→iot.cmd.dlq
+  P2-4: T22 起栈实测内存（mem_limit 1g + 模拟设备 ≤3 台）
+  P2-5: T09/T23 诚实边界（模拟设备/蓝牙未真机/提审归 G9）
+ports:
+  backend: 8098
+  mysql: 3310
+  redis: 6381
+  rabbitmq_amqp: 5674
+  rabbitmq_management: 15674
+  mqtt: 1883
+scope:
+  files_in_scope:
+    - "05_代码/backend/**"
+    - "05_代码/frontend/**"
+    - "05_代码/simulator/**"
+    - "05_代码/docs/**"
+    - "05_代码/docker-compose.yml"
+    - "05_代码/docker/**"
+    - "05_代码/.env.example"
+    - "05_代码/README.md"
+    - ".gitignore"
+    - "04_任务拆解与开发规范.md"
+    - "_设计实施映射表.md"
+  out_of_scope:
+    - "02_架构设计/**"
+    - "03_评审报告/**"
+    - "01_项目基线说明书.md"
+    - "00_原始项目描述.md"
+    - "00_JD对账表.md"
+    - "prompts/**"
+    - "scripts/**"
+    - "WORKFLOW_*.md"
+    - "07_联调/**"
+    - "08_测试/**"
+    - "08.5_安全扫描/**"
+    - "09_验收/**"
+    - "10_交付/**"
+limits:
+  max_files: 125
+  max_attempts: 3
+  timeout_min: 600

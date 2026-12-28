@@ -1,0 +1,4 @@
+<view class="crop-canvas">
+  <canvas type="2d" id="cropCanvas" class="crop-canvas__node" bindtouchstart="onTouchStart" bindtouchmove="onTouchMove" bindtouchend="onTouchEnd" bindtouchcancel="onTouchEnd"></canvas>
+  <view class="crop-canvas__hint" wx:if="{{src}}">单指拖拽 / 双指缩放 / 滑块微调；裁切框 {{ratio}}</view>
+</view>

@@ -1,0 +1,87 @@
+<view class="page ota-page">
+  <view class="banner banner--info" wx:if="{{standalone}}">
+    <button class="btn btn--ghost btn--sm" bindtap="goHome">← 返回设备列表</button>
+  </view>
+  <view class="banner banner--error" wx:if="{{error}}">
+    <view class="strong">加载失败</view><view class="mt-8">{{error}}</view>
+    <view class="mt-16"><button class="btn btn--sm btn--ghost" bindtap="refreshAll">重试</button></view>
+  </view>
+
+  <block wx:if="{{!error}}">
+    <view class="card">
+      <view class="section-title">设备 <text class="faint">实时：{{wsLabel}}</text></view>
+      <view class="between">
+        <view>
+          <view class="strong mono ota-sn">{{device.sn || sn}}</view>
+          <view class="faint">当前固件版本</view>
+        </view>
+        <view class="row gap-12">
+          <text class="ota-ver">{{device.firmwareVer || '—'}}</text>
+          <status-badge online="{{device.online}}" status="{{otaRunning ? 'upgrading' : ''}}" />
+        </view>
+      </view>
+    </view>
+
+    <view class="card">
+      <view class="section-title">版本检查 <button class="btn btn--ghost btn--sm" bindtap="onRecheck">重新检查</button></view>
+      <view class="row gap-12" wx:if="{{latestLoading}}"><view class="spinner"></view><text class="muted">正在检查最新固件…</text></view>
+      <view class="banner banner--error" wx:elif="{{latestError}}">{{latestError}}</view>
+      <block wx:elif="{{latest}}">
+        <view class="banner banner--ok" wx:if="{{latest.update}}">
+          <view class="strong">发现新版本 {{latest.ver}}</view>
+          <view class="mt-8">更新说明：{{latest.releaseNote || '无'}}</view>
+        </view>
+        <view class="banner banner--info" wx:else>已是最新版本：{{device.firmwareVer || latest.currentVer}}
+          <text wx:if="{{latest.reason}}">（{{latest.reason}}）</text>
+        </view>
+        <view wx:if="{{latest.update}}">
+          <view class="kv"><text class="kv__k">目标版本</text><text class="kv__v">{{latest.ver}}</text></view>
+          <view class="kv"><text class="kv__k">分片总数</text><text class="kv__v">{{latest.chunkTotal}} 片 × {{latest.chunkSize}}B</text></view>
+          <view class="kv"><text class="kv__k">固件大小</text><text class="kv__v">{{latest.packageSize}} B</text></view>
+          <view class="kv"><text class="kv__k">SHA-256</text><text class="kv__v mono">{{latest.sha256}}</text></view>
+        </view>
+      </block>
+    </view>
+
+    <view class="card">
+      <view class="section-title">升级进度</view>
+      <view wx:if="{{!latest || !latest.update}}">
+        <view class="faint">当前无可升级版本；若已在 OTA 流程中，进度仍会在下方显示。</view>
+      </view>
+      <view wx:if="{{task || otaRunning}}">
+        <view class="row between mb-12">
+          <text class="strong">{{taskLabel || '准备中…'}}</text>
+          <text class="tag tag--{{task.status === 'success' ? 'ok' : ((task.status === 'rollback' || task.status === 'failed') ? 'error' : 'info')}}">{{task.status}}</text>
+        </view>
+        <progress-bar percent="{{task.percent}}" status="{{task.status === 'success' ? 'success' : ((task.status === 'rollback' || task.status === 'failed') ? 'rollback' : 'active')}}" label="{{taskLabel}}" />
+        <view class="faint mt-8">任务 ID：{{task.taskId}} · 版本 {{task.fromVer}} → {{task.ver}}</view>
+      </view>
+      <view class="banner banner--ok mt-16" wx:if="{{actionMsg && task && task.status === 'success'}}">{{actionMsg}}（当前固件 {{device.firmwareVer}}）</view>
+      <view class="banner banner--error mt-16" wx:if="{{actionMsg && task && (task.status === 'rollback' || task.status === 'failed')}}">
+        <view class="strong">{{actionMsg}}</view>
+        <view class="faint mt-8">设备固件版本保持为 {{device.firmwareVer}}</view>
+      </view>
+      <view class="banner banner--warn mt-16" wx:if="{{actionMsg && (!task || (task.status !== 'success' && task.status !== 'rollback' && task.status !== 'failed'))}}">{{actionMsg}}</view>
+
+      <view class="row gap-12 mt-16">
+        <button class="btn btn--primary grow" bindtap="startUpgrade" disabled="{{otaRunning || !latest.update || !online}}">{{otaRunning ? '升级中…请稍候' : '立即升级'}}</button>
+        <button class="btn btn--danger grow" bindtap="retryUpgrade" wx:if="{{actionMsg && task && (task.status === 'rollback' || task.status === 'failed')}}" disabled="{{otaRunning}}">重试升级</button>
+      </view>
+      <view class="faint mt-8">升级中按钮禁用（otaRunning）；重复点击不会发第二次请求。</view>
+    </view>
+
+    <view class="card">
+      <view class="section-title">历史任务 <button class="btn btn--ghost btn--sm" bindtap="loadHistory">刷新</button></view>
+      <view class="banner banner--error" wx:if="{{historyError}}">{{historyError}}</view>
+      <view class="empty" wx:if="{{!historyError && history.length === 0}}"><view class="muted">暂无 OTA 任务记录。</view></view>
+      <view class="ota-task" wx:for="{{history}}" wx:key="taskId">
+        <view class="between">
+          <text class="strong">{{item.ver}} <text class="faint">({{item.fromVer}} → {{item.ver}})</text></text>
+          <text class="tag tag--{{item.status === 'success' ? 'ok' : ((item.status === 'rollback' || item.status === 'failed') ? 'error' : 'info')}}">{{item.statusText}}</text>
+        </view>
+        <view class="faint mt-8 mono">{{item.shortId}} · {{item.confirmed}}/{{item.total}} 片 · {{item.timeText}}</view>
+        <view class="faint" wx:if="{{item.errorMsg}}">原因：{{item.errorMsg}}</view>
+      </view>
+    </view>
+  </block>
+</view>

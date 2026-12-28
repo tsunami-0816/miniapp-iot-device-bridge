@@ -1,0 +1,9 @@
+INFO     qa.http:request_util.py:47 GET http://127.0.0.1:8098/api/devices/device-001 -> HTTP 200 code=0 7.4ms
+INFO     qa.http:request_util.py:47 POST http://127.0.0.1:8098/api/assets -> HTTP 200 code=0 40.6ms
+INFO     qa.http:request_util.py:47 POST http://127.0.0.1:8098/api/assets/21/deploy -> HTTP 200 code=0 20.9ms
+INFO     qa.http:request_util.py:47 GET http://127.0.0.1:8098/api/devices/device-001 -> HTTP 200 code=0 10.9ms
+INFO     qa.http:request_util.py:47 GET http://127.0.0.1:8098/api/commands/b0c1daa8-4960-49a2-bc6b-493896124370 -> HTTP 200 code=0 7.2ms
+INFO     qa.http:request_util.py:47 GET http://127.0.0.1:8098/api/commands/b0c1daa8-4960-49a2-bc6b-493896124370 -> HTTP 200 code=0 7.7ms
+INFO     qa.http:request_util.py:47 GET http://127.0.0.1:8098/api/commands/b0c1daa8-4960-49a2-bc6b-493896124370 -> HTTP 200 code=0 7.0ms
+INFO     qa.http:request_util.py:47 GET http://127.0.0.1:8098/api/devices/device-001 -> HTTP 200 code=0 7.5ms
+INFO     qa.http:request_util.py:47 DELETE http://127.0.0.1:8098/api/assets/21 -> HTTP 200 code=0 10.7ms

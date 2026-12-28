@@ -1,0 +1,18 @@
+.device-card {
+  background: #ffffff;
+  border: 1rpx solid #e5e7eb;
+  border-left: 8rpx solid #cbd5e1;
+  border-radius: 20rpx;
+  padding: 26rpx 28rpx;
+  margin-bottom: 20rpx;
+}
+.device-card--online { border-left-color: #0f766e; }
+.device-card__head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16rpx; }
+.device-card__sn { font-size: 32rpx; font-weight: 700; color: #111827; }
+.device-card__model { font-size: 24rpx; color: #6b7280; margin-top: 4rpx; }
+.device-card__metrics { display: flex; gap: 0; margin-top: 22rpx; border-top: 1rpx solid #f1f2f4; border-bottom: 1rpx solid #f1f2f4; }
+.metric { flex: 1; padding: 16rpx 0; display: flex; flex-direction: column; gap: 4rpx; }
+.metric__k { font-size: 22rpx; color: #9ca3af; }
+.metric__v { font-size: 28rpx; font-weight: 600; color: #111827; }
+.device-card__foot { display: flex; align-items: center; justify-content: space-between; margin-top: 16rpx; gap: 12rpx; }
+.device-card__actions { display: flex; gap: 12rpx; }

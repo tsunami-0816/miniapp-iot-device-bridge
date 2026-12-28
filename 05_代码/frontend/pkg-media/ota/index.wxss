@@ -1,0 +1,4 @@
+.ota-sn { font-size: 32rpx; }
+.ota-ver { font-size: 40rpx; font-weight: 700; color: #0f766e; }
+.ota-task { padding: 16rpx 0; border-bottom: 1rpx solid #f1f2f4; }
+.ota-task:last-child { border-bottom: none; }

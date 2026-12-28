@@ -1,0 +1,73 @@
+step: "5A"
+project: miniapp-iot-device-bridge
+updated_at: 2026-12-25 05:30
+sources:
+  - 02_架构设计/第一轮技术架构设计文档.md
+  - 04_任务拆解与开发规范.md
+  - _设计实施映射表.md
+arch_ref: 02_架构设计/第一轮技术架构设计文档.md#2
+tasks:
+  - {task_id: T01, desc: 后端 Maven 工程骨架 + Result/错误码/全局异常 + 9 表 init.sql + MyBatis-Plus 分层, risk: 关键, criterion_ref: "C07,C10"}
+  - {task_id: T02, desc: 登录鉴权 mock code2session + AuthInterceptor + 设备/凭证/日志接口, risk: 关键, criterion_ref: C07}
+  - {task_id: T04, desc: OpenAPI /v3/api-docs + docs/api.md + Swagger 最小视图, risk: 中, criterion_ref: "—"}
+  - {task_id: T06, desc: 模拟设备 device_sim.py（3 台并起、心跳、ACK、故障注入）, risk: 高, criterion_ref: "C02,C03,C04"}
+  - {task_id: T07, desc: MQTT 网关 + 配网状态机 + 设备 HMAC 签名校验, risk: 关键, criterion_ref: C02}
+  - {task_id: T10, desc: 上线/心跳处理 + state_event(seq) + snapshot 快照接口, risk: 高, criterion_ref: C03}
+  - {task_id: T11, desc: WebSocket /ws/device 握手鉴权 + 有界队列/最新seq合并 + 心跳, risk: 关键, criterion_ref: C03}
+  - {task_id: T12, desc: 参数下发幂等 + ACK 超时重试 + RabbitMQ iot.cmd.retry(TTL30s+DLX) + 指令查询, risk: 关键, criterion_ref: C04}
+  - {task_id: T14, desc: 素材上传/列表/详情/删除后端（白名单/2MB/4000px/缩略图/软删）, risk: 高, criterion_ref: C11}
+  - {task_id: T16, desc: "素材下发 /api/assets/{id}/deploy 走指令通道更新 current_asset_id", risk: 高, criterion_ref: C11}
+  - {task_id: T17, desc: OTA 版本管理 POST/GET 与 latest 版本检查（灰度判定）, risk: 高, criterion_ref: C06}
+  - {task_id: T18, desc: OTA 任务状态机 + OtaChunkSender 逐片ACK + 进度回报 + 防重锁看门狗, risk: 关键, criterion_ref: C06}
+  - {task_id: T19, desc: 模拟设备 OTA 分片接收 + out_of_order/drop/bad_checksum 故障注入, risk: 高, criterion_ref: C06}
+  - {task_id: T21, desc: OTA 乱序/断点续传 + 校验失败回滚, risk: 高, criterion_ref: C06}
+  - {task_id: T22, desc: docker-compose 5 服务 + healthcheck + Dockerfile 多阶段 + .env.example, risk: 关键, criterion_ref: C10}
+  - {task_id: T23, desc: health_check.py + README + troubleshooting 6 类 + monitoring 说明, risk: 低, criterion_ref: "C09,C10"}
+  - {task_id: T24, desc: e2e_bridge.py 6 条链路联调脚本 + JSON 证据（清单第7步回填）, risk: 高, criterion_ref: C11}
+  - {task_id: T25, desc: JUnit5 + pytest ≥20 条（设备/指令/素材/OTA/鉴权/幂等 6 类）, risk: 高, criterion_ref: C07}
+  - {task_id: T26, desc: 2 条慢查询 EXPLAIN 前后对比与索引优化, risk: 中, criterion_ref: C08}
+mock_policy: >-
+  仅外部依赖走 Mock，不 Mock 本项目自身业务逻辑：① wx.login code2session → 本地
+  mock（code → 确定性 mock_openid_<hash8>，代码注释 # MOCK: 替代微信 code2session，
+  上线前换成真实 AppID/Secret 并只放 .env，AUTH_MOCK_LOGIN=false 关闭）；
+  ② 真实 ESP32/固件烧写 → 05_代码/simulator/device_sim.py 软件模拟设备（代码注释
+  # MOCK: 替代真实 ESP32，上线前换真机联调）；蓝牙 BLE 仅协议文档+代码骨架（诚实边界）。
+  所有 mock 点登记 _问题台账.md（deferred）与 README 诚实边界。
+ports:
+  backend: 8098
+  mysql: 3310
+  redis: 6381
+  rabbitmq_amqp: 5674
+  rabbitmq_management: 15674
+  mqtt: 1883
+scope:
+  files_in_scope:
+    - "05_代码/backend/**"
+    - "05_代码/simulator/**"
+    - "05_代码/docs/**"
+    - "05_代码/docker-compose.yml"
+    - "05_代码/docker/**"
+    - "05_代码/.env.example"
+    - "05_代码/README.md"
+    - ".gitignore"
+    - "04_任务拆解与开发规范.md"
+    - "_设计实施映射表.md"
+  out_of_scope:
+    - "05_代码/frontend/**"
+    - "02_架构设计/**"
+    - "03_评审报告/**"
+    - "01_项目基线说明书.md"
+    - "00_原始项目描述.md"
+    - "00_JD对账表.md"
+    - "prompts/**"
+    - "scripts/**"
+    - "WORKFLOW_*.md"
+    - "07_联调/**"
+    - "08_测试/**"
+    - "08.5_安全扫描/**"
+    - "09_验收/**"
+    - "10_交付/**"
+limits:
+  max_files: 80
+  max_attempts: 3
+  timeout_min: 600
