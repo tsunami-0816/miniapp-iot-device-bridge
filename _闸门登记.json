@@ -73,5 +73,15 @@
     "result": "pass",
     "at": "2026-12-29 05:25",
     "note": "workflow_completion_check.py --stage 10 全绿；失败日志7条无缺口；design_impl_check --stage 10 rc=0；看板同步"
+  },
+  "10.5": {
+    "result": "pass",
+    "at": "2026-12-29 11:49",
+    "note": ""
+  },
+  "10.6": {
+    "result": "pass",
+    "at": "2026-12-29 11:59",
+    "note": "体检三件套 0 红灯，两份简历/面试文档落盘，反向回写佳其 JD 与 PROJECT_INDEX #29；表述待用户过目后再用于投递"
   }
 }
